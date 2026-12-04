@@ -13,6 +13,20 @@ const RANGE = MAX_YEAR - MIN_YEAR
 const isDragging = ref(false)
 const timelineRef = ref<HTMLDivElement | null>(null)
 
+// 前/后切换按钮的可用状态
+const hasPrevYear = computed(() => {
+  const smaller = historyStore.availableYears.filter(
+    (y) => y < historyStore.currentYear,
+  )
+  return smaller.length > 0
+})
+const hasNextYear = computed(() => {
+  const larger = historyStore.availableYears.filter(
+    (y) => y > historyStore.currentYear,
+  )
+  return larger.length > 0
+})
+
 /** 年份转百分比位置 */
 function yearToPercent(year: number): number {
   return ((year - MIN_YEAR) / RANGE) * 100
@@ -107,32 +121,31 @@ watch(
 
 <template>
   <div class="timeline-wrapper">
-    <!-- 预设年份快捷按钮 -->
-    <div class="preset-years">
-      <span class="label">快速跳转：</span>
-      <button
-        v-for="y in historyStore.availableYears"
-        :key="y"
-        class="year-btn"
-        :class="{ active: historyStore.currentYear === y }"
-        @click="goToYear(y)"
-      >
-        {{ y < 0 ? `前${Math.abs(y)}` : y }}
-      </button>
-    </div>
+    <!-- 顶部控制栏 -->
+    <div class="top-bar">
+      <!-- 预设年份快捷按钮 -->
+      <div class="preset-years">
+        <button
+          v-for="y in historyStore.availableYears"
+          :key="y"
+          class="year-btn"
+          :class="{ active: historyStore.currentYear === y }"
+          @click="goToYear(y)"
+        >
+          {{ y < 0 ? `前${Math.abs(y)}` : y }}
+        </button>
+      </div>
 
-    <!-- 年份显示 -->
-    <div class="year-display">
-      <el-input-number
-        v-model="historyStore.currentYear"
-        :min="MIN_YEAR"
-        :max="MAX_YEAR"
-        :step="50"
-        size="small"
-        controls-position="right"
-        @change="historyStore.setYear(historyStore.currentYear)"
-      />
-      <span class="year-label">{{ historyStore.currentYearDisplay }}</span>
+      <!-- 年份显示 + 前后切换 -->
+      <div class="year-display">
+        <button class="nav-btn" @click="historyStore.prevYear()" :disabled="!hasPrevYear" title="上一个年份">
+          <el-icon><ArrowLeft /></el-icon>
+        </button>
+        <span class="year-label">{{ historyStore.currentYearDisplay }}</span>
+        <button class="nav-btn" @click="historyStore.nextYear()" :disabled="!hasNextYear" title="下一个年份">
+          <el-icon><ArrowRight /></el-icon>
+        </button>
+      </div>
     </div>
 
     <!-- 时间轴主体 -->
@@ -179,21 +192,24 @@ watch(
 <style scoped>
 .timeline-wrapper {
   height: 100%;
-  padding: 12px 24px;
+  padding: 10px 24px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .preset-years {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.preset-years .label {
-  font-size: 13px;
-  color: var(--text-muted);
+  flex-wrap: wrap;
 }
 
 .year-btn {
@@ -221,18 +237,38 @@ watch(
 .year-display {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.year-display .el-input-number {
-  width: 120px;
+.nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn:hover:not(:disabled) {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .year-label {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--accent-primary);
   letter-spacing: 0.5px;
+  min-width: 130px;
+  text-align: center;
 }
 
 .timeline-track {
@@ -241,7 +277,7 @@ watch(
   background: var(--bg-tertiary);
   border-radius: 8px;
   cursor: pointer;
-  min-height: 32px;
+  min-height: 28px;
 }
 
 .ticks {
@@ -268,7 +304,7 @@ watch(
 
 .tick-label {
   position: absolute;
-  top: 4px;
+  top: 2px;
   left: 50%;
   transform: translateX(-50%);
   font-size: 10px;
@@ -278,8 +314,8 @@ watch(
 
 .year-indicator {
   position: absolute;
-  top: -4px;
-  bottom: -4px;
+  top: -2px;
+  bottom: -2px;
   width: 2px;
   transform: translateX(-50%);
   cursor: grab;
@@ -304,8 +340,8 @@ watch(
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   background: var(--accent-primary);
   border: 2px solid var(--bg-primary);
   border-radius: 50%;
@@ -315,9 +351,9 @@ watch(
 
 .event-dot {
   position: absolute;
-  bottom: 6px;
-  width: 6px;
-  height: 6px;
+  bottom: 4px;
+  width: 5px;
+  height: 5px;
   background: var(--accent-secondary);
   border-radius: 50%;
   transform: translateX(-50%);

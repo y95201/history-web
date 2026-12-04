@@ -192,3 +192,94 @@ export function getPersonDetail(id: number): Promise<HistoricalPerson> {
 export function searchHistory(keyword: string): Promise<Record<string, any>> {
   return request.get('/history/search', { params: { q: keyword } })
 }
+
+// ============ 历史区域（带 GeoJSON） ============
+
+/** GeoJSON Polygon 几何 */
+export interface GeoJSONPolygon {
+  type: 'Polygon'
+  coordinates: number[][][]     // [[[lng, lat], [lng, lat], ...]]
+}
+
+export interface GeoJSONMultiPolygon {
+  type: 'MultiPolygon'
+  coordinates: number[][][][]   // [[[[lng, lat], ...]]]
+}
+
+export type GeoJSONGeometry = GeoJSONPolygon | GeoJSONMultiPolygon
+
+/** 历史区域 */
+export interface HistoricalRegion {
+  id: number
+  name: string
+  region_type: 'political_territory' | 'cultural_influence' | 'activity_area' | 'disputed_area'
+  start_year: number
+  end_year: number
+  start_precision?: string
+  end_precision?: string
+  geometry: GeoJSONGeometry | null
+  geometry_type?: string
+  control_status: 'controlled' | 'claimed' | 'influenced' | 'disputed' | 'approximate'
+  confidence_level: 'exact' | 'high' | 'medium' | 'low' | 'approximate'
+  source_reference?: string
+  notes?: string
+  display_color?: string
+  display_opacity: number
+  civilization?: { id: number; name: string } | null
+  political_entity?: { id: number; name: string; type?: string } | null
+}
+
+/** 文明 */
+export interface Civilization {
+  id: number
+  name: string
+  name_en?: string
+  description?: string
+  start_year?: number
+  end_year?: number
+}
+
+/** 政权 */
+export interface PoliticalEntity {
+  id: number
+  name: string
+  name_en?: string
+  type?: string
+  start_year?: number
+  end_year?: number
+  civilization?: Civilization
+}
+
+/** 获取指定年份有效的历史区域 */
+export async function getHistoricalRegionsByYear(year: number): Promise<HistoricalRegion[]> {
+  const result: unknown = await request.get('/history/historical-regions', { params: { year } })
+  let items: HistoricalRegion[] = []
+  if (result && typeof result === 'object') {
+    const obj = result as any
+    if (Array.isArray(obj.data)) items = obj.data
+    else if (Array.isArray(obj)) items = obj
+  }
+  return items
+}
+
+/** 获取所有历史区域（不带年份过滤） */
+export async function getAllHistoricalRegions(): Promise<HistoricalRegion[]> {
+  const result: unknown = await request.get('/history/historical-regions')
+  let items: HistoricalRegion[] = []
+  if (result && typeof result === 'object') {
+    const obj = result as any
+    if (Array.isArray(obj.data)) items = obj.data
+    else if (Array.isArray(obj)) items = obj
+  }
+  return items
+}
+
+/** 获取文明列表 */
+export function getCivilizations(): Promise<Civilization[]> {
+  return request.get('/history/civilizations')
+}
+
+/** 获取政权列表 */
+export function getPoliticalEntities(): Promise<PoliticalEntity[]> {
+  return request.get('/history/political-entities')
+}

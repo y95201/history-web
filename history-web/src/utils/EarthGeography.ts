@@ -283,3 +283,162 @@ function hexToRgba(hex: number, alpha: number): string {
   const b = hex & 0xff
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
+
+// ==================== GeoJSON → 球面几何体 ====================
+// 核心思路：GeoJSON 的每个 (lng, lat) 顶点直接投到球面 → 扇形三角剖分 → 天然贴合球面
+
+/**
+ * GeoJSON Polygon → 球面 BufferGeometry（带 UV，用于填充）
+ *
+ * 简化多边形（< 20 顶点）用扇形三角剖分：以第一个顶点为共享扇心，
+ * 把 N 顶点多边形拆成 N-2 个三角形。每个顶点直接用 latLngToVector3 投到球面。
+ * 这样天然贴合球面，不需要 earcut 等平面三角剖分库。
+ *
+ * @param ring GeoJSON coordinates 的外环（[[lng,lat], ...]）
+ * @param radius  地球半径
+ * @param surfaceOffset  区域层在地表上方的高度（防 z-fighting）
+ */
+export function geoJsonPolygonToSphereGeometry(
+  ring: number[][],
+  radius: number = EARTH_RADIUS,
+  surfaceOffset: number = 0.02,
+): THREE.BufferGeometry {
+  const r = radius + surfaceOffset
+
+  // 顶点：每个 [lng, lat] → 球面坐标
+  const verts: THREE.Vector3[] = ring.map(([lng, lat]) => latLngToVector3(lat, lng, r))
+
+  // 扇形三角剖分（从第二个顶点开始）
+  const indices: number[] = []
+  for (let i = 1; i < verts.length - 1; i++) {
+    indices.push(0, i, i + 1)
+  }
+
+  // 检查最后一个三角形方向是否为逆时针（确保法线朝外）
+  // 如果法线朝内，反转 index 顺序
+  const v0 = verts[0], v1 = verts[1], v2 = verts[2]
+  const cross = new THREE.Vector3().subVectors(v1, v0).cross(new THREE.Vector3().subVectors(v2, v0))
+  // 叉积应该和 v0 同方向（因为 v0 是球面上的点，向外）
+  if (cross.dot(v0) < 0) {
+    // 法线朝内，反转三角形顺序
+    for (let i = 1; i < verts.length - 1; i++) {
+      const idx = (i - 1) * 3
+      ;[indices[idx + 1], indices[idx + 2]] = [indices[idx + 2], indices[idx + 1]]
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(
+      verts.flatMap((v) => [v.x, v.y, v.z]),
+      3,
+    ),
+  )
+  geometry.setIndex(indices)
+  geometry.computeVertexNormals()
+
+  return geometry
+}
+
+/**
+ * GeoJSON Polygon → 边界线 Geometry（用 LineSegments 描边）
+ */
+export function geoJsonPolygonToLineGeometry(
+  ring: number[][],
+  radius: number = EARTH_RADIUS,
+  surfaceOffset: number = 0.025,
+): THREE.BufferGeometry {
+  const r = radius + surfaceOffset
+  const verts: THREE.Vector3[] = ring.map(([lng, lat]) => latLngToVector3(lat, lng, r))
+
+  const positions = new Float32Array(verts.length * 3)
+  for (let i = 0; i < verts.length; i++) {
+    positions[i * 3] = verts[i].x
+    positions[i * 3 + 1] = verts[i].y
+    positions[i * 3 + 2] = verts[i].z
+  }
+
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  return geometry
+}
+
+/**
+ * 完整的 GeoJSONGeometry → 一个或多个 THREE.Mesh（填充+边界）
+ *
+ * 对 MultiPolygon 支持：每个子 Polygon 独立渲染。
+ * 返回的 Mesh 都是 EarthGroup 本地坐标系，可以直接 add 到 EarthGroup 的子 Group 里。
+ */
+export interface RegionMeshBundle {
+  /** 半透明填充 Mesh（可点击） */
+  fill: THREE.Mesh
+  /** 边界线 Line */
+  border: THREE.Line
+}
+
+export interface RegionBuildOptions {
+  color?: string       // hex 字符串，例如 '#d4a853'
+  opacity?: number     // 0-1
+  radius?: number
+  surfaceOffset?: number
+}
+
+const DEFAULT_REGION_OPTS: Required<RegionBuildOptions> = {
+  color: '#88aacc',
+  opacity: 0.35,
+  radius: EARTH_RADIUS,
+  surfaceOffset: 0.025,
+}
+
+export function buildRegionMeshes(
+  geometry: any,   // GeoJSON Polygon 或 MultiPolygon geometry 对象
+  options: RegionBuildOptions = {},
+): RegionMeshBundle[] {
+  const opts = { ...DEFAULT_REGION_OPTS, ...options }
+  const bundles: RegionMeshBundle[] = []
+
+  if (!geometry || !geometry.type) return bundles
+
+  const colorHex = parseInt(opts.color.replace('#', ''), 16)
+  const isMulti = geometry.type === 'MultiPolygon'
+  // MultiPolygon: coordinates 层级 [[[[lng,lat], ...]]]
+  // Polygon:       coordinates 层级 [[[lng,lat], ...]]
+  const rings = isMulti
+    ? (geometry.coordinates as number[][][][]).map((polygon) => polygon[0])
+    : [geometry.coordinates[0] as number[][]]
+
+  for (const ring of rings) {
+    if (ring.length < 3) continue // 跳过无效多边形
+
+    // 填充几何体
+    const fillGeo = geoJsonPolygonToSphereGeometry(ring, opts.radius, opts.surfaceOffset)
+    const fillMat = new THREE.MeshStandardMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: opts.opacity,
+      roughness: 0.9,
+      metalness: 0.0,
+      depthTest: true,
+      depthWrite: false,     // 让半透明层不遮挡自身
+      side: THREE.DoubleSide, // 球面三角形很小，允许双面避免某些角度边缘消失
+    })
+    const fillMesh = new THREE.Mesh(fillGeo, fillMat)
+
+    // 边界线
+    const lineGeo = geoJsonPolygonToLineGeometry(ring, opts.radius, opts.surfaceOffset + 0.005)
+    const lineMat = new THREE.LineBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: Math.min(opts.opacity + 0.35, 0.9),
+      depthTest: true,
+      depthWrite: false,
+      linewidth: 2,
+    })
+    const borderLine = new THREE.Line(lineGeo, lineMat)
+
+    bundles.push({ fill: fillMesh, border: borderLine })
+  }
+
+  return bundles
+}

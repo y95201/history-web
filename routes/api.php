@@ -43,4 +43,16 @@ Route::controller(HistoryApiController::class)->prefix('history')->group(functio
 
     // ============ 搜索 ============
     Route::get('/search', 'search')->name('api.search');
+
+    // ============ 历史区域（带时间版本 + GeoJSON）============
+    Route::get('/historical-regions', 'historicalRegions')->name('api.historical-regions.index');
+    Route::get('/historical-regions/{id}', 'historicalRegionDetail')->name('api.historical-regions.show');
+
+    // ============ 文明 ============
+    Route::get('/civilizations', 'civilizations')->name('api.civilizations.index');
+    Route::get('/civilizations/{id}', 'civilizationDetail')->name('api.civilizations.show');
+
+    // ============ 政权 ============
+    Route::get('/political-entities', 'politicalEntities')->name('api.political-entities.index');
+    Route::get('/political-entities/{id}', 'politicalEntityDetail')->name('api.political-entities.show');
 });

@@ -8,6 +8,9 @@ use App\Models\History\HistoricalPeriod;
 use App\Models\History\HistoricalPerson;
 use App\Models\History\HistoricalPlace;
 use App\Models\History\HistoricalWork;
+use App\Models\History\HistoricalRegion;
+use App\Models\History\Civilization;
+use App\Models\History\PoliticalEntity;
 use App\Models\History\Region;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -330,5 +333,73 @@ class HistoryApiController extends Controller
             'events' => $person->events()->orderBy('start_year')->get(['historical_events.id', 'title', 'start_year']),
             'works' => $person->works()->get(['historical_works.id', 'title', 'work_type']),
         ]);
+    }
+
+    // ============ 历史区域 ============
+
+    /**
+     * GET /api/history/historical-regions?year=&type=
+     *
+     * 支持按年份过滤：只返回 start_year <= year <= end_year 的区域
+     * 支持按 region_type 过滤
+     */
+    public function historicalRegions(Request $request): JsonResponse
+    {
+        $query = HistoricalRegion::query()->active()
+            ->with(['civilization:id,name', 'politicalEntity:id,name,type']);
+
+        if ($year = $request->integer('year')) {
+            $query->where('start_year', '<=', $year)->where('end_year', '>=', $year);
+        }
+        if ($type = $request->input('type')) {
+            $query->where('region_type', $type);
+        }
+
+        $regions = $query->orderBy('start_year')->get();
+
+        return $this->success($regions->map->toApiArray()->values()->all());
+    }
+
+    public function historicalRegionDetail(int $id): JsonResponse
+    {
+        $region = HistoricalRegion::query()->with(['civilization', 'politicalEntity'])->find($id);
+        if (!$region) return $this->error('历史区域不存在', 404, 404);
+        return $this->success($region->toApiArray());
+    }
+
+    // ============ 文明 ============
+
+    public function civilizations(): JsonResponse
+    {
+        return $this->success(
+            Civilization::query()->where('status', 1)->orderBy('sort_order')->get(['id', 'name', 'name_en', 'description', 'start_year', 'end_year']),
+        );
+    }
+
+    public function civilizationDetail(int $id): JsonResponse
+    {
+        $civ = Civilization::query()->find($id);
+        if (!$civ) return $this->error('文明不存在', 404, 404);
+        return $this->success($civ);
+    }
+
+    // ============ 政权 ============
+
+    public function politicalEntities(): JsonResponse
+    {
+        return $this->success(
+            PoliticalEntity::query()
+                ->where('status', 1)
+                ->with(['civilization:id,name'])
+                ->orderBy('sort_order')
+                ->get(['id', 'name', 'name_en', 'type', 'civilization_id', 'start_year', 'end_year']),
+        );
+    }
+
+    public function politicalEntityDetail(int $id): JsonResponse
+    {
+        $entity = PoliticalEntity::query()->with(['civilization'])->find($id);
+        if (!$entity) return $this->error('政权不存在', 404, 404);
+        return $this->success($entity);
     }
 }
