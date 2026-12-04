@@ -41,6 +41,35 @@ class KnowledgeRelation extends Model
         'status' => 'integer',
     ];
 
+    /** 后台表单使用的合成字段（"person:1" 形式），避免直接暴露两张表的主键 */
+    protected $appends = ['source_entity', 'target_entity'];
+
+    public function getSourceEntityAttribute(): ?string
+    {
+        return $this->source_type ? $this->source_type . ':' . $this->source_id : null;
+    }
+
+    public function setSourceEntityAttribute(?string $value): void
+    {
+        if (!$value) return;
+        [$type, $id] = array_pad(explode(':', $value, 2), 2, null);
+        $this->attributes['source_type'] = $type;
+        $this->attributes['source_id'] = (int) $id;
+    }
+
+    public function getTargetEntityAttribute(): ?string
+    {
+        return $this->target_type ? $this->target_type . ':' . $this->target_id : null;
+    }
+
+    public function setTargetEntityAttribute(?string $value): void
+    {
+        if (!$value) return;
+        [$type, $id] = array_pad(explode(':', $value, 2), 2, null);
+        $this->attributes['target_type'] = $type;
+        $this->attributes['target_id'] = (int) $id;
+    }
+
     protected static function booted(): void
     {
         // 写入前校验类型，阻止任意表名注入 / 非法关系类型
@@ -57,6 +86,27 @@ class KnowledgeRelation extends Model
             if ($relation->start_year !== null && $relation->end_year !== null
                 && $relation->start_year > $relation->end_year) {
                 throw new InvalidArgumentException('关系起始年份不能晚于结束年份');
+            }
+
+            // 实体会话校验：关联的实体必须真实存在
+            foreach ([[$relation->source_type, $relation->source_id], [$relation->target_type, $relation->target_id]] as [$t, $i]) {
+                $class = KnowledgeTypes::ENTITY_MODELS[$t] ?? null;
+                if (!$class || !$class::query()->whereKey($i)->exists()) {
+                    throw new InvalidArgumentException("关联实体不存在：{$t}#{$i}");
+                }
+            }
+
+            // 重复关系校验
+            $dup = static::query()
+                ->where('source_type', $relation->source_type)
+                ->where('source_id', $relation->source_id)
+                ->where('relation_type', $relation->relation_type)
+                ->where('target_type', $relation->target_type)
+                ->where('target_id', $relation->target_id)
+                ->when($relation->exists, fn ($q) => $q->whereKeyNot($relation->getKey()))
+                ->exists();
+            if ($dup) {
+                throw new InvalidArgumentException('该关系已存在，请勿重复添加');
             }
         });
     }

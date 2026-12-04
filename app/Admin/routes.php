@@ -24,4 +24,19 @@ Route::group([
 
     // 历史人物
     $router->resource('history/people', \App\Admin\Controllers\HistoricalPersonController::class);
+
+    // 历史地点
+    $router->resource('history/places', \App\Admin\Controllers\HistoricalPlaceController::class);
+
+    // 历史作品
+    $router->resource('history/works', \App\Admin\Controllers\HistoricalWorkController::class);
+
+    // 知识关系（人物/地点/作品/事件之间的关联）
+    $router->resource('history/knowledge-relations', \App\Admin\Controllers\KnowledgeRelationController::class);
+
+    // 历史路线
+    $router->resource('history/routes', \App\Admin\Controllers\HistoricalRouteController::class);
+
+    // 历史路线节点
+    $router->resource('history/route-stops', \App\Admin\Controllers\HistoricalRouteStopController::class);
 });

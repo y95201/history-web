@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch, shallowRef } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch, shallowRef } from 'vue'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { useHistoryStore } from '@/stores/history'
@@ -12,12 +12,30 @@ import {
   createGeographicMarker,
   printCalibrationPoints,
   buildRegionMeshes,
+  buildRoutePath,
+  buildLineGeometry,
 } from '@/utils/EarthGeography'
 import { formatYear } from '@/api/history'
 import type { HistoricalRegion } from '@/api/history'
+import { routeYearText } from '@/api/routes'
+import type { HistoricalRoute, RouteStop } from '@/api/routes'
 
 const historyStore = useHistoryStore()
 const router = useRouter()
+
+// 外部定位请求（例如从地点/事件详情页跳回首页时定位到对应经纬度）
+const props = withDefaults(
+  defineProps<{
+    focusLat?: number | string | null
+    focusLng?: number | string | null
+    focusName?: string
+    routeId?: number | string | null
+    autoplay?: string
+  }>(),
+  { focusLat: null, focusLng: null, focusName: '', routeId: null, autoplay: '0' },
+)
+
+const focusLabel = ref('')
 
 const containerRef = ref<HTMLDivElement | null>(null)
 const loadingProgress = ref(0)
@@ -42,7 +60,27 @@ const globe = shallowRef<THREE.Mesh>()
 const clouds = shallowRef<THREE.Mesh>()
 const atmosphere = shallowRef<THREE.Mesh>()
 const regionLayer = shallowRef<THREE.Group>()  // 历史区域层（在 Globe 之上、Markers 之下）
+const routeLayer = shallowRef<THREE.Group>()   // 历史路线层
 const markerGroup = shallowRef<THREE.Group>()
+
+// ===== 路线播放状态 =====
+interface RouteObject {
+  route: HistoricalRoute
+  group: THREE.Group
+  lines: Array<{ line: THREE.Line; glow: THREE.Line; start: number; count: number }>
+  points: THREE.Vector3[]
+  stopIndices: number[]
+  stopMeshes: THREE.Object3D[]
+}
+let routeObjects: RouteObject[] = []
+let routeCursor: THREE.Mesh | null = null
+
+const selectedRoute = ref<HistoricalRoute | null>(null)
+const routePanelOpen = ref(false)
+const isPlaying = ref(false)
+const playProgress = ref(0)
+const playSpeed = ref(1)
+const currentStopIdx = ref(0)
 
 const raycaster = new THREE.Raycaster()
 const mouse = new THREE.Vector2()
@@ -204,6 +242,10 @@ async function initScene() {
   regionLayer.value = new THREE.Group()
   earthGroup.value.add(regionLayer.value)
 
+  // ===== 历史路线层（区域之上、事件标记之下）=====
+  routeLayer.value = new THREE.Group()
+  earthGroup.value.add(routeLayer.value)
+
   // ===== 历史事件标记（在 EarthGroup 中 → 自动跟随旋转）=====
   markerGroup.value = new THREE.Group()
   earthGroup.value.add(markerGroup.value)
@@ -220,8 +262,81 @@ async function initScene() {
   animate()
   updateMarkers()
   updateRegions()
+  updateRoutes()
 
   loadingProgress.value = 100
+
+  // 若入口带有定位参数，初始化后立即定位
+  applyFocus()
+
+  // 若入口指定了路线，自动选中并播放
+  if (props.routeId) {
+    const r = historyStore.routes.find((x) => x.id === Number(props.routeId))
+    if (r) selectRoute(r, props.autoplay === '1' || props.autoplay === 'true')
+  }
+}
+
+// ==================== 外部经纬度定位 ====================
+
+let focusHoldUntil = 0
+let focusRing: THREE.Sprite | null = null
+
+/** 把地球旋转到指定经纬度朝向镜头，并放置定位环 */
+function applyFocus() {
+  const lat = props.focusLat == null ? NaN : Number(props.focusLat)
+  const lng = props.focusLng == null ? NaN : Number(props.focusLng)
+  if (Number.isNaN(lat) || Number.isNaN(lng) || !earthGroup.value) return
+
+  // 计算该经纬度在地球本地坐标系的单位向量，旋转 Y 轴使其朝向 +Z（镜头方向）
+  const p = latLngToVector3(lat, lng, 1)
+  earthGroup.value.rotation.y = -Math.atan2(p.x, p.z)
+
+  // 暂停自动自转 8 秒，避免定位点立刻漂走
+  focusHoldUntil = performance.now() + 8000
+
+  // 移除旧定位环
+  if (focusRing && markerGroup.value) {
+    markerGroup.value.remove(focusRing)
+    disposeObject(focusRing)
+    focusRing = null
+  }
+
+  // 新增定位环（脉冲光圈）
+  if (markerGroup.value) {
+    const canvas = document.createElement('canvas')
+    canvas.width = 128
+    canvas.height = 128
+    const ctx = canvas.getContext('2d')!
+    ctx.strokeStyle = 'rgba(120, 220, 255, 0.95)'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.arc(64, 64, 40, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.strokeStyle = 'rgba(120, 220, 255, 0.35)'
+    ctx.lineWidth = 8
+    ctx.beginPath()
+    ctx.arc(64, 64, 52, 0, Math.PI * 2)
+    ctx.stroke()
+
+    const tex = new THREE.CanvasTexture(canvas)
+    const mat = new THREE.SpriteMaterial({
+      map: tex,
+      transparent: true,
+      depthTest: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    })
+    focusRing = new THREE.Sprite(mat)
+    focusRing.scale.set(0.9, 0.9, 1)
+    focusRing.position.copy(latLngToVector3(lat, lng, EARTH_RADIUS + 0.03))
+    focusRing.userData.isFocusRing = true
+    markerGroup.value.add(focusRing)
+  }
+
+  focusLabel.value = props.focusName ? `已定位：${props.focusName}` : '已定位到目标位置'
+  window.setTimeout(() => {
+    if (focusLabel.value.startsWith('已定位')) focusLabel.value = ''
+  }, 5000)
 }
 
 /** 大气层光晕（正确的菲涅尔效果） */
@@ -382,6 +497,331 @@ function updateRegions() {
   console.log(`🌍 历史区域层重建：${historyStore.historicalRegions.length} 个区域`)
 }
 
+// ==================== 历史路线层 ====================
+
+/** 数字标签 Sprite（节点序号） */
+function makeStopLabel(text: string, color: string): THREE.Sprite {
+  const canvas = document.createElement('canvas')
+  canvas.width = 64
+  canvas.height = 64
+  const ctx = canvas.getContext('2d')!
+  ctx.beginPath()
+  ctx.arc(32, 32, 26, 0, Math.PI * 2)
+  ctx.fillStyle = 'rgba(10, 14, 22, 0.85)'
+  ctx.fill()
+  ctx.strokeStyle = color
+  ctx.lineWidth = 3
+  ctx.stroke()
+  ctx.fillStyle = '#ffffff'
+  ctx.font = 'bold 28px sans-serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, 32, 34)
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }),
+  )
+  sprite.scale.set(0.16, 0.16, 1)
+  return sprite
+}
+
+/** 构建单条路线的 Three.js 对象 */
+function buildRouteObject(route: HistoricalRoute): RouteObject | null {
+  const stops = (route.stops || []).filter(
+    (s) => s.latitude != null && s.longitude != null,
+  )
+  if (stops.length < 2) return null
+
+  const path = buildRoutePath(
+    stops.map((s) => ({
+      latitude: s.latitude,
+      longitude: s.longitude,
+      segment_unknown: s.segment_unknown,
+    })),
+    EARTH_RADIUS,
+    0.035,
+  )
+  if (path.points.length < 2) return null
+
+  const colorHex = route.display_color || '#8b93a5'
+  const group = new THREE.Group()
+  group.userData.route = route
+
+  const lines: RouteObject['lines'] = []
+  const dashed = route.line_style === 'dashed' || route.evidence_level === 'illustrative'
+
+  for (const leg of path.legs) {
+    if (leg.count < 2) continue
+    const geo = buildLineGeometry(path.points, leg.start, leg.count)
+
+    const mat = dashed
+      ? new THREE.LineDashedMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: 0.85,
+          dashSize: 0.05,
+          gapSize: 0.035,
+          depthTest: true,
+          depthWrite: false,
+        })
+      : new THREE.LineBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: 0.9,
+          depthTest: true,
+          depthWrite: false,
+        })
+
+    const line = new THREE.Line(geo, mat)
+    if (dashed) line.computeLineDistances()
+    line.userData.routeId = route.id
+    group.add(line)
+
+    // 柔和发光（复用几何体，叠加渲染）
+    const glowMat = new THREE.LineBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: 0.28,
+      blending: THREE.AdditiveBlending,
+      depthTest: true,
+      depthWrite: false,
+    })
+    const glow = new THREE.Line(geo, glowMat)
+    glow.userData.isGlow = true
+    group.add(glow)
+
+    lines.push({ line, glow, start: leg.start, count: leg.count })
+  }
+
+  // 节点
+  const stopMeshes: THREE.Object3D[] = []
+  stops.forEach((stop, i) => {
+    if (stop.latitude == null || stop.longitude == null) return
+    const pos = latLngToVector3(stop.latitude, stop.longitude, EARTH_RADIUS + 0.04)
+    const radius = stop.is_pivot ? 0.032 : 0.02
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(radius, 14, 14),
+      new THREE.MeshStandardMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.45,
+        roughness: 0.4,
+        depthTest: true,
+        depthWrite: true,
+      }),
+    )
+    mesh.position.copy(pos)
+    mesh.userData.stop = stop
+    mesh.userData.routeId = route.id
+    mesh.userData.placeId = stop.place_id
+    group.add(mesh)
+    stopMeshes.push(mesh)
+
+    const label = makeStopLabel(String(stop.sequence), colorHex)
+    label.position.copy(pos.clone().multiplyScalar(1.045))
+    label.userData.isStopLabel = true
+    label.scale.setScalar(stop.is_pivot ? 0.19 : 0.15)
+    group.add(label)
+  })
+
+  return {
+    route,
+    group,
+    lines,
+    points: path.points,
+    stopIndices: path.stopIndices,
+    stopMeshes,
+  }
+}
+
+/** 重建路线层（按当前年份过滤） */
+function updateRoutes() {
+  if (!routeLayer.value) return
+
+  for (const child of [...routeLayer.value.children]) {
+    routeLayer.value.remove(child)
+    // 深入释放路线组内的线段、节点球、序号 Sprite 的 GPU 资源
+    child.traverse?.((o) => disposeObject(o))
+    disposeObject(child)
+  }
+  routeObjects = []
+  // 游标可能挂在已销毁的路线组下，置空以便按需重建
+  routeCursor = null
+
+  // 当前年份有效路线 + 显式选中的路线（即使跨年也保留）
+  const visible = [...historyStore.effectiveRoutes]
+  if (selectedRoute.value && !visible.some((r) => r.id === selectedRoute.value!.id)) {
+    visible.push(selectedRoute.value)
+  }
+
+  for (const route of visible) {
+    const obj = buildRouteObject(route)
+    if (!obj) continue
+    routeObjects.push(obj)
+    routeLayer.value.add(obj.group)
+  }
+
+  applyRouteHighlight()
+  applyPlaybackProgress()
+}
+
+/** 高亮当前选中路线 */
+function applyRouteHighlight() {
+  const activeId = selectedRoute.value?.id ?? null
+  for (const obj of routeObjects) {
+    const isActive = obj.route.id === activeId
+    for (const { line, glow } of obj.lines) {
+      const lm = line.material as THREE.LineBasicMaterial
+      lm.opacity = isActive ? 1 : 0.62
+      const gm = glow.material as THREE.LineBasicMaterial
+      gm.opacity = isActive ? 0.55 : 0.18
+    }
+    obj.stopMeshes.forEach((m) => {
+      const mat = (m as THREE.Mesh).material as THREE.MeshStandardMaterial
+      mat.emissiveIntensity = isActive ? 1.0 : 0.45
+    })
+  }
+}
+
+/** 根据播放进度更新线段显示范围与游标 */
+function applyPlaybackProgress() {
+  const activeId = selectedRoute.value?.id ?? null
+  const obj = routeObjects.find((o) => o.route.id === activeId)
+  if (!obj) {
+    if (routeCursor) routeCursor.visible = false
+    return
+  }
+
+  const total = obj.points.length
+  const reveal = isPlaying.value || playProgress.value > 0
+  const visibleCount = reveal ? Math.max(1, Math.round(playProgress.value * total)) : total
+
+  for (const { line, glow, start, count } of obj.lines) {
+    const local = Math.max(0, Math.min(count, visibleCount - start))
+    if (reveal) {
+      line.geometry.setDrawRange(0, local)
+      glow.geometry.setDrawRange(0, local)
+      line.visible = local > 1
+      glow.visible = local > 1
+    } else {
+      line.geometry.setDrawRange(0, count)
+      glow.geometry.setDrawRange(0, count)
+      line.visible = true
+      glow.visible = true
+    }
+  }
+
+  // 游标
+  if (!routeCursor && routeLayer.value) {
+    routeCursor = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 16, 16),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0x88ddff,
+        emissiveIntensity: 1.4,
+        depthTest: true,
+      }),
+    )
+    routeCursor.renderOrder = 5
+  }
+  if (routeCursor) {
+    const idx = Math.max(0, Math.min(total - 1, visibleCount - 1))
+    routeCursor.position.copy(obj.points[idx])
+    routeCursor.visible = reveal && playProgress.value < 1
+    if (routeCursor.parent !== obj.group) {
+      routeCursor.removeFromParent()
+      obj.group.add(routeCursor)
+    }
+  }
+
+  // 当前节点序号
+  let idx = 0
+  obj.stopIndices.forEach((pi, i) => {
+    if (pi <= visibleCount - 1) idx = i
+  })
+  currentStopIdx.value = idx
+}
+
+/** 选择路线 */
+function selectRoute(route: HistoricalRoute, autoPlay = false) {
+  selectedRoute.value = route
+  historyStore.setActiveRoute(route.id)
+  playProgress.value = 0
+  currentStopIdx.value = 0
+  isPlaying.value = false
+  // 确保该路线已构建（可能不在当前年份有效集合中）
+  if (!routeObjects.some((o) => o.route.id === route.id)) {
+    updateRoutes()
+  } else {
+    applyRouteHighlight()
+    applyPlaybackProgress()
+  }
+  if (autoPlay) {
+    setTimeout(() => togglePlay(), 150)
+  }
+}
+
+function clearRoute() {
+  selectedRoute.value = null
+  historyStore.setActiveRoute(null)
+  isPlaying.value = false
+  playProgress.value = 0
+  applyRouteHighlight()
+  applyPlaybackProgress()
+}
+
+function togglePlay() {
+  if (!selectedRoute.value) return
+  if (playProgress.value >= 1) playProgress.value = 0
+  isPlaying.value = !isPlaying.value
+  applyPlaybackProgress()
+}
+
+function restartPlay() {
+  playProgress.value = 0
+  isPlaying.value = true
+  applyPlaybackProgress()
+}
+
+function jumpStop(delta: number) {
+  const obj = routeObjects.find((o) => o.route.id === selectedRoute.value?.id)
+  if (!obj || obj.stopIndices.length === 0) return
+  const target = Math.max(0, Math.min(obj.stopIndices.length - 1, currentStopIdx.value + delta))
+  const total = obj.points.length
+  playProgress.value = (obj.stopIndices[target] + 1) / total
+  currentStopIdx.value = target
+  isPlaying.value = false
+  applyPlaybackProgress()
+}
+
+function setSpeed(s: number) {
+  playSpeed.value = s
+}
+
+/** 当前播放到的节点名称 */
+const currentStopName = computed(() => {
+  const stops = selectedRoute.value?.stops
+  if (!stops || stops.length === 0) return ''
+  const idx = Math.max(0, Math.min(stops.length - 1, currentStopIdx.value))
+  return stops[idx]?.name ?? ''
+})
+
+/** 拖动进度条：暂停并手动定位 */
+function onSeek(e: Event) {
+  const v = Number((e.target as HTMLInputElement).value)
+  playProgress.value = Math.max(0, Math.min(1, v))
+  isPlaying.value = false
+  applyPlaybackProgress()
+}
+
+/** 切换播放速度 */
+function onSpeedChange(e: Event) {
+  const v = Number((e.target as HTMLSelectElement).value)
+  if (!Number.isNaN(v) && v > 0) playSpeed.value = v
+}
+
 function onWindowResize() {
   if (!containerRef.value || !camera.value || !renderer.value) return
   const w = containerRef.value.clientWidth
@@ -420,7 +860,45 @@ function onGlobeClick(e: MouseEvent) {
     }
   }
 
-  // 2. 再检测历史区域填充 Mesh
+  // 2. 路线节点（优先于路线本身）
+  if (routeLayer.value) {
+    const stopMeshes: THREE.Object3D[] = []
+    routeLayer.value.traverse((c) => {
+      if ((c as THREE.Mesh).isMesh && (c as any).userData?.stop) stopMeshes.push(c)
+    })
+    const stopHits = raycaster.intersectObjects(stopMeshes, false)
+    if (stopHits.length > 0) {
+      const data = stopHits[0].object.userData as { stop: RouteStop; routeId: number; placeId?: number }
+      const route = historyStore.routes.find((r) => r.id === data.routeId)
+      if (route) selectRoute(route)
+      if (data.placeId) {
+        router.push(`/place/${data.placeId}`)
+      }
+      return
+    }
+  }
+
+  // 3. 路线本体（线段拾取）
+  if (routeLayer.value) {
+    const lines: THREE.Object3D[] = []
+    routeLayer.value.traverse((c) => {
+      if ((c as THREE.Line).isLine && !(c.userData as any)?.isGlow && (c.userData as any)?.routeId) {
+        lines.push(c)
+      }
+    })
+    raycaster.params.Line = { threshold: 0.055 }
+    const lineHits = raycaster.intersectObjects(lines, false)
+    if (lineHits.length > 0) {
+      const routeId = (lineHits[0].object.userData as any).routeId as number
+      const route = historyStore.routes.find((r) => r.id === routeId)
+      if (route) {
+        selectRoute(route)
+        return
+      }
+    }
+  }
+
+  // 4. 再检测历史区域填充 Mesh
   if (regionLayer.value) {
     const regionFillMeshes: THREE.Object3D[] = []
     regionLayer.value.traverse((c) => {
@@ -481,7 +959,45 @@ function onGlobeHover(e: MouseEvent) {
     }
   }
 
-  // 2. 再检测历史区域
+  // 2. 路线节点 / 路线本体
+  if (routeLayer.value) {
+    const stopMeshes: THREE.Object3D[] = []
+    const routeLines: THREE.Object3D[] = []
+    routeLayer.value.traverse((c) => {
+      if ((c as THREE.Mesh).isMesh && (c as any).userData?.stop) stopMeshes.push(c)
+      if ((c as THREE.Line).isLine && (c as any).userData?.routeId && !(c as any).userData?.isGlow) routeLines.push(c)
+    })
+
+    const stopHits = raycaster.intersectObjects(stopMeshes, false)
+    if (stopHits.length > 0) {
+      const d = stopHits[0].object.userData as { stop: RouteStop; routeId: number }
+      document.body.style.cursor = 'pointer'
+      hoveredMarker = null
+      tooltipText.value = `${d.stop.sequence}. ${d.stop.name}${d.stop.place_id ? ' · 点击查看地点' : ''}`
+      tooltipX.value = e.clientX - rect.left + 14
+      tooltipY.value = e.clientY - rect.top - 10
+      tooltipVisible.value = true
+      return
+    }
+
+    raycaster.params.Line = { threshold: 0.055 }
+    const lineHits = raycaster.intersectObjects(routeLines, false)
+    if (lineHits.length > 0) {
+      const routeId = (lineHits[0].object.userData as any).routeId as number
+      const route = historyStore.routes.find((r) => r.id === routeId)
+      if (route) {
+        document.body.style.cursor = 'pointer'
+        hoveredMarker = null
+        tooltipText.value = `${route.name} · ${route.route_type_label} · 点击选择路线`
+        tooltipX.value = e.clientX - rect.left + 14
+        tooltipY.value = e.clientY - rect.top - 10
+        tooltipVisible.value = true
+        return
+      }
+    }
+  }
+
+  // 3. 再检测历史区域
   if (regionLayer.value) {
     const regionFills: THREE.Object3D[] = []
     regionLayer.value.traverse((c) => {
@@ -538,9 +1054,17 @@ function animate() {
   // 检查用户是否在拖拽（OrbitControls），拖拽时暂停自转
   // OrbitControls.isDragging 是内部属性
   const isUserInteracting = controls.value?.isDragging ?? false
+  const isFocusHolding = performance.now() < focusHoldUntil
 
-  if (!isUserInteracting && earthGroup.value) {
+  if (!isUserInteracting && !isFocusHolding && earthGroup.value) {
     earthGroup.value.rotation.y += dt * 0.03 // 约 2.7 分钟转一圈，自然缓慢
+  }
+
+  // 定位环脉冲
+  if (focusRing) {
+    const s = 0.9 + Math.sin(t * 3) * 0.18
+    focusRing.scale.set(s, s, 1)
+    ;(focusRing.material as THREE.SpriteMaterial).opacity = 0.65 + Math.sin(t * 3) * 0.3
   }
 
   // ===== 云层差速旋转（在 EarthGroup 内部，额外叠加）=====
@@ -581,6 +1105,16 @@ function animate() {
     }
   }
 
+  // ===== 路线播放推进（只更新必要属性，不重建几何体）=====
+  if (isPlaying.value && selectedRoute.value) {
+    playProgress.value = Math.min(1, playProgress.value + dt * 0.12 * playSpeed.value)
+    applyPlaybackProgress()
+    if (playProgress.value >= 1) {
+      isPlaying.value = false
+      applyPlaybackProgress()
+    }
+  }
+
   controls.value?.update()
   renderer.value?.render(scene.value!, camera.value!)
 }
@@ -605,6 +1139,40 @@ function cleanup() {
 // ===== 生命周期 =====
 watch(() => historyStore.events, () => updateMarkers(), { deep: false })
 watch(() => historyStore.historicalRegions, () => updateRegions(), { deep: false })
+watch(
+  () => historyStore.effectiveRoutes,
+  () => updateRoutes(),
+  { deep: false },
+)
+// 年份切换后路线集合变化，重新渲染（保持地球旋转与缩放不变）
+// 说明：effectiveRoutes 依赖 currentYear，已能覆盖年份变化，无需重复监听 currentYear
+
+// 外部定位参数变化（同一页面内再次点击「在地球上定位」）
+watch(
+  () => [props.focusLat, props.focusLng, props.focusName],
+  () => applyFocus(),
+)
+
+// 外部指定路线
+watch(
+  () => [props.routeId, props.autoplay],
+  () => {
+    if (!props.routeId) return
+    const r = historyStore.routes.find((x) => x.id === Number(props.routeId))
+    if (r) selectRoute(r, props.autoplay === '1' || props.autoplay === 'true')
+  },
+)
+
+// 路线数据异步加载完成后，若入口指定了路线则补选中
+watch(
+  () => historyStore.routes,
+  () => {
+    if (!props.routeId || selectedRoute.value) return
+    const r = historyStore.routes.find((x) => x.id === Number(props.routeId))
+    if (r) selectRoute(r, props.autoplay === '1' || props.autoplay === 'true')
+  },
+  { deep: false },
+)
 
 /**
  * 监听 store.selectedEvent → 对应 marker 高亮
@@ -682,6 +1250,13 @@ onUnmounted(() => cleanup())
       <p>{{ loadError }}</p>
     </div>
 
+    <!-- 定位提示 -->
+    <Transition name="fade">
+      <div v-if="focusLabel" class="focus-badge">
+        <span class="focus-dot"></span>{{ focusLabel }}
+      </div>
+    </Transition>
+
     <!-- ============ HTML Tooltip（overlay 层，不进入 Three.js 场景）============ -->
     <Transition name="fade">
       <div
@@ -744,6 +1319,111 @@ onUnmounted(() => cleanup())
             来源：{{ historyStore.selectedRegion.source_reference }}
           </div>
         </div>
+      </div>
+    </Transition>
+    <!-- ============ 历史路线面板 ============ -->
+    <div class="route-panel-wrap">
+      <button
+        class="route-toggle"
+        :class="{ active: routePanelOpen }"
+        @click="routePanelOpen = !routePanelOpen"
+      >
+        历史路线
+        <span class="rt-count">{{ historyStore.routes.length }}</span>
+      </button>
+
+      <Transition name="fade">
+        <div v-if="routePanelOpen" class="route-panel">
+          <div class="rp-head">
+            按当前年份高亮
+            <span class="rp-year">{{ historyStore.currentYearDisplay }}</span>
+          </div>
+          <div v-if="!historyStore.routes.length" class="rp-empty">暂无路线数据</div>
+          <ul class="rp-list">
+            <li
+              v-for="r in historyStore.routes"
+              :key="r.id"
+              class="rp-item"
+              :class="{
+                active: selectedRoute?.id === r.id,
+                dim: !historyStore.effectiveRoutes.some((x) => x.id === r.id),
+              }"
+              @click="selectRoute(r)"
+            >
+              <span class="rp-dot" :style="{ background: r.display_color }"></span>
+              <span class="rp-main">
+                <span class="rp-name">{{ r.name }}</span>
+                <span class="rp-meta">{{ r.route_type_label }} · {{ routeYearText(r) }}</span>
+              </span>
+              <span
+                v-if="!historyStore.effectiveRoutes.some((x) => x.id === r.id)"
+                class="rp-out"
+              >非当前时期</span>
+            </li>
+          </ul>
+        </div>
+      </Transition>
+    </div>
+
+    <!-- ============ 选中路线卡片 ============ -->
+    <Transition name="slide-right">
+      <div
+        v-if="selectedRoute && !historyStore.selectedEvent && !historyStore.selectedRegion"
+        class="selected-event-card route-card"
+      >
+        <button class="card-close" @click="clearRoute()">
+          <el-icon><Close /></el-icon>
+        </button>
+        <div class="card-content">
+          <div class="route-type-line">
+            <span class="route-type-dot" :style="{ background: selectedRoute.display_color }"></span>
+            {{ selectedRoute.route_type_label }}
+          </div>
+          <div class="card-title">{{ selectedRoute.name }}</div>
+          <div class="card-year">{{ routeYearText(selectedRoute) }}</div>
+          <div class="card-tags">
+            <span class="tag">{{ selectedRoute.evidence_label }}</span>
+            <span class="tag tag-soft">可信度：{{ selectedRoute.confidence_label }}</span>
+          </div>
+          <div v-if="selectedRoute.description" class="card-summary">
+            {{ selectedRoute.description }}
+          </div>
+          <div class="route-stop-line">
+            {{ (selectedRoute.stops || []).length }} 个节点
+            <template v-if="currentStopName"> · 当前：{{ currentStopName }}</template>
+          </div>
+          <button class="card-detail-btn" @click="router.push('/route/' + selectedRoute.id)">
+            查看路线详情 →
+          </button>
+        </div>
+      </div>
+    </Transition>
+
+    <!-- ============ 路线播放控制条 ============ -->
+    <Transition name="fade">
+      <div v-if="selectedRoute" class="route-player">
+        <button class="rp-btn" title="上一节点" @click="jumpStop(-1)">‹</button>
+        <button class="rp-btn play" :title="isPlaying ? '暂停' : '播放'" @click="togglePlay">
+          {{ isPlaying ? '❚❚' : '▶' }}
+        </button>
+        <button class="rp-btn" title="下一节点" @click="jumpStop(1)">›</button>
+        <button class="rp-btn" title="重新播放" @click="restartPlay">↺</button>
+        <input
+          class="rp-range"
+          type="range"
+          min="0"
+          max="1"
+          step="0.001"
+          :value="playProgress"
+          @input="onSeek"
+        />
+        <span class="rp-progress">{{ Math.round(playProgress * 100) }}%</span>
+        <select class="rp-speed" :value="playSpeed" @change="onSpeedChange">
+          <option :value="0.5">0.5x</option>
+          <option :value="1">1x</option>
+          <option :value="2">2x</option>
+          <option :value="4">4x</option>
+        </select>
       </div>
     </Transition>
   </div>
@@ -810,6 +1490,40 @@ onUnmounted(() => cleanup())
   border-radius: 10px;
   color: #ffaaa5;
   font-size: 13px;
+}
+
+/* ============ 定位提示 ============ */
+.focus-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: rgba(10, 24, 38, 0.88);
+  border: 1px solid rgba(120, 220, 255, 0.4);
+  border-radius: 20px;
+  color: #9fe0ff;
+  font-size: 13px;
+  z-index: 12;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(120, 220, 255, 0.15);
+}
+
+.focus-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #78dcff;
+  box-shadow: 0 0 10px #78dcff;
+  animation: focusPulse 1.4s infinite ease-in-out;
+}
+
+@keyframes focusPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 /* ============ Tooltip ============ */
@@ -969,5 +1683,226 @@ onUnmounted(() => cleanup())
 .slide-right-leave-to {
   opacity: 0;
   transform: translateX(20px);
+}
+
+/* ============ 历史路线面板 ============ */
+.route-panel-wrap {
+  position: absolute;
+  bottom: 56px;
+  left: 16px;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.route-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(14, 20, 36, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  border-radius: 20px;
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.route-toggle:hover,
+.route-toggle.active {
+  background: rgba(212, 168, 83, 0.18);
+  box-shadow: 0 0 18px rgba(212, 168, 83, 0.18);
+}
+.rt-count {
+  font-size: 11px;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: rgba(212, 168, 83, 0.25);
+  color: var(--accent-primary);
+}
+
+.route-panel {
+  width: 280px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: rgba(14, 20, 36, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.rp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.rp-year {
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+.rp-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 12px 0;
+}
+
+.rp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rp-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.rp-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.rp-item.active {
+  background: rgba(212, 168, 83, 0.14);
+  border-color: rgba(212, 168, 83, 0.35);
+}
+.rp-item.dim {
+  opacity: 0.5;
+}
+.rp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+.rp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rp-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.rp-out {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+/* ============ 选中路线卡片补充 ============ */
+.route-card {
+  border-color: rgba(212, 168, 83, 0.3);
+}
+.route-type-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--accent-secondary);
+  margin-bottom: 6px;
+}
+.route-type-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+.route-stop-line {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ============ 路线播放控制条 ============ */
+.route-player {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(10, 16, 30, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  border-radius: 24px;
+  z-index: 18;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+.rp-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.rp-btn:hover {
+  background: rgba(212, 168, 83, 0.2);
+  color: var(--accent-primary);
+}
+.rp-btn.play {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: var(--bg-primary);
+  font-size: 12px;
+  border: none;
+}
+.rp-range {
+  width: 160px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+.rp-progress {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 34px;
+  text-align: right;
+}
+.rp-speed {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 3px 6px;
+  cursor: pointer;
 }
 </style>

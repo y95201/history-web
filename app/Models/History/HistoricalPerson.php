@@ -16,11 +16,12 @@ class HistoricalPerson extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'name', 'other_names', 'name_en', 'gender',
+        'name', 'other_names', 'name_en', 'original_name', 'alternative_names', 'gender',
         'civilization_id', 'political_entity_id',
         'birth_year', 'death_year',
         'birth_year_precision', 'death_year_precision',
         'birth_place', 'birth_latitude', 'birth_longitude',
+        'birth_place_id', 'death_place_id', 'portrait_asset_id',
         'activity_locations', 'occupation', 'category',
         'summary', 'biography',
         'importance', 'view_count', 'sort_order', 'status',
@@ -28,9 +29,20 @@ class HistoricalPerson extends Model
 
     protected $casts = [
         'activity_locations' => 'array',
+        'alternative_names' => 'array',
     ];
 
     // ============ 关联关系 ============
+
+    public function birthPlace(): BelongsTo
+    {
+        return $this->belongsTo(HistoricalPlace::class, 'birth_place_id');
+    }
+
+    public function deathPlace(): BelongsTo
+    {
+        return $this->belongsTo(HistoricalPlace::class, 'death_place_id');
+    }
 
     public function civilization(): BelongsTo
     {
@@ -61,6 +73,12 @@ class HistoricalPerson extends Model
     public function scopeActive($query)
     {
         return $query->where('status', 1);
+    }
+
+    /** 浏览量自增 */
+    public function incrementViewCount(): void
+    {
+        $this->increment('view_count');
     }
 
     // ============ 访问器 ============

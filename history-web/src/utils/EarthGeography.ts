@@ -117,6 +117,111 @@ function wrapLongitude(lng: number): number {
   return wrapped
 }
 
+// ==================== 路线路径（大圆插值） ====================
+
+export interface RoutePathResult {
+  /** 全部采样点（按行进顺序） */
+  points: THREE.Vector3[]
+  /** 连续线段分组：[{ start, count }]，start 为 points 下标 */
+  legs: Array<{ start: number; count: number }>
+  /** 每个停靠点在 points 中的下标 */
+  stopIndices: number[]
+}
+
+/**
+ * 两个球面单位向量之间的大圆插值。
+ * 使用 slerp 公式，保证插值点始终落在球面上，不会穿过地球内部。
+ */
+export function interpolateGreatCircle(
+  from: THREE.Vector3,
+  to: THREE.Vector3,
+  segments: number,
+): THREE.Vector3[] {
+  const out: THREE.Vector3[] = []
+  const a = from.clone().normalize()
+  const b = to.clone().normalize()
+  const dot = Math.min(1, Math.max(-1, a.dot(b)))
+  const angle = Math.acos(dot)
+
+  if (angle < 1e-6) {
+    return [from.clone()]
+  }
+
+  const sinAngle = Math.sin(angle)
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments
+    const wa = Math.sin((1 - t) * angle) / sinAngle
+    const wb = Math.sin(t * angle) / sinAngle
+    out.push(
+      new THREE.Vector3(
+        a.x * wa + b.x * wb,
+        a.y * wa + b.y * wb,
+        a.z * wa + b.z * wb,
+      ).normalize().multiplyScalar(from.length()),
+    )
+  }
+  return out
+}
+
+/**
+ * 根据路线节点构建球面路径。
+ *
+ * - 相邻节点之间做球面大圆插值（贴合地表，不穿地心）
+ * - segment_unknown = true 的节点会开启新的一段，不与上一节点连接
+ * - 如果节点数 < 2，返回单点路径
+ */
+export function buildRoutePath(
+  stops: Array<{ latitude?: number | null; longitude?: number | null; segment_unknown?: boolean }>,
+  radius: number = EARTH_RADIUS,
+  surfaceOffset: number = 0.02,
+  segmentsPerLeg = 32,
+): RoutePathResult {
+  const r = radius + surfaceOffset
+  const points: THREE.Vector3[] = []
+  const legs: Array<{ start: number; count: number }> = []
+  const stopIndices: number[] = []
+
+  let prevVec: THREE.Vector3 | null = null
+
+  for (let i = 0; i < stops.length; i++) {
+    const s = stops[i]
+    if (s.latitude == null || s.longitude == null) continue
+    const vec = latLngToVector3(s.latitude, s.longitude, r)
+
+    if (prevVec === null || s.segment_unknown) {
+      // 新的一段
+      points.push(vec)
+      legs.push({ start: points.length - 1, count: 1 })
+      stopIndices.push(points.length - 1)
+    } else {
+      const sub = interpolateGreatCircle(prevVec, vec, segmentsPerLeg)
+      const start = points.length
+      // 跳过 t=0 重复点
+      for (let k = 1; k < sub.length; k++) points.push(sub[k])
+      legs[legs.length - 1].count += points.length - start
+      stopIndices.push(points.length - 1)
+    }
+
+    prevVec = vec
+  }
+
+  return { points, legs, stopIndices }
+}
+
+/** 由点集构建 BufferGeometry */
+export function buildLineGeometry(points: THREE.Vector3[], start = 0, count = points.length): THREE.BufferGeometry {
+  const geo = new THREE.BufferGeometry()
+  const arr = new Float32Array(count * 3)
+  for (let i = 0; i < count; i++) {
+    const p = points[start + i]
+    arr[i * 3] = p.x
+    arr[i * 3 + 1] = p.y
+    arr[i * 3 + 2] = p.z
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(arr, 3))
+  return geo
+}
+
 // ==================== 地理标记工厂 ====================
 
 /** 地理标记的可选视觉配置 */

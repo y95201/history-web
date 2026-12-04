@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, watch, ref } from 'vue'
+import { onMounted, watch, ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useHistoryStore } from '@/stores/history'
 import Globe3D from '@/components/Globe3D.vue'
 import TimeTimeline from '@/components/TimeTimeline.vue'
@@ -8,9 +9,17 @@ import AppHeader from '@/components/AppHeader.vue'
 import PeriodInfo from '@/components/PeriodInfo.vue'
 
 const historyStore = useHistoryStore()
+const route = useRoute()
 
 // 地球组件引用
 const globeRef = ref<InstanceType<typeof Globe3D> | null>(null)
+
+// 从详情页跳回时携带的定位参数
+const focusLat = computed(() => (route.query.focusLat as string) ?? null)
+const focusLng = computed(() => (route.query.focusLng as string) ?? null)
+const focusName = computed(() => (route.query.focusName as string) ?? '')
+const routeId = computed(() => (route.query.routeId as string) ?? null)
+const autoplay = computed(() => (route.query.autoplay as string) ?? '0')
 
 onMounted(async () => {
   // 初始化加载所有历史数据
@@ -41,7 +50,14 @@ watch(
 
       <!-- 中央：3D 地球 -->
       <main class="globe-container">
-        <Globe3D ref="globeRef" />
+        <Globe3D
+          ref="globeRef"
+          :focus-lat="focusLat"
+          :focus-lng="focusLng"
+          :focus-name="focusName"
+          :route-id="routeId"
+          :autoplay="autoplay"
+        />
       </main>
 
       <!-- 右侧：事件列表 -->

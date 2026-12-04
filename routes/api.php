@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\HistoryApiController;
+use App\Http\Controllers\Api\KnowledgeApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -55,4 +56,34 @@ Route::controller(HistoryApiController::class)->prefix('history')->group(functio
     // ============ 政权 ============
     Route::get('/political-entities', 'politicalEntities')->name('api.political-entities.index');
     Route::get('/political-entities/{id}', 'politicalEntityDetail')->name('api.political-entities.show');
+
+    // ============ 历史路线 ============
+    Route::get('/routes', [\App\Http\Controllers\Api\RouteApiController::class, 'index'])->name('api.routes.index');
+    Route::get('/routes/{id}', [\App\Http\Controllers\Api\RouteApiController::class, 'show'])->name('api.routes.show');
+    Route::get('/routes/{id}/stops', [\App\Http\Controllers\Api\RouteApiController::class, 'stops'])->name('api.routes.stops');
+    Route::get('/routes/{id}/people', [\App\Http\Controllers\Api\RouteApiController::class, 'people'])->name('api.routes.people');
+    Route::get('/people/{id}/routes', [\App\Http\Controllers\Api\RouteApiController::class, 'personRoutes'])->name('api.people.routes');
+});
+
+/*
+|--------------------------------------------------------------------------
+| 知识关系 / 知识图谱 API
+|--------------------------------------------------------------------------
+*/
+Route::controller(KnowledgeApiController::class)->prefix('knowledge')->group(function () {
+    Route::get('/meta', 'meta')->name('api.knowledge.meta');
+
+    // 实体详情 + 直接关系（分组）
+    Route::get('/entity/{type}/{id}', 'entity')->name('api.knowledge.entity');
+
+    // 知识图谱（中心节点 + 邻居，支持 depth / limit / types / year）
+    Route::get('/graph/{type}/{id}', 'graph')->name('api.knowledge.graph');
+
+    // 原始关系列表
+    Route::get('/relations', 'relations')->name('api.knowledge.relations');
+
+    // 实体列表
+    Route::get('/people', 'people')->name('api.knowledge.people');
+    Route::get('/places', 'places')->name('api.knowledge.places');
+    Route::get('/works', 'works')->name('api.knowledge.works');
 });

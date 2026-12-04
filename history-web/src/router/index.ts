@@ -40,6 +40,20 @@ const routes: RouteRecordRaw[] = [
     props: true,
   },
   {
+    path: '/route/:id',
+    name: 'route-detail',
+    component: () => import('@/views/RouteDetailView.vue'),
+    meta: { title: '历史路线' },
+    props: true,
+  },
+  {
+    path: '/graph/:type/:id',
+    name: 'knowledge-graph',
+    component: () => import('@/views/KnowledgeGraphView.vue'),
+    meta: { title: '知识图谱' },
+    props: true,
+  },
+  {
     path: '/scene/:id',
     name: 'scene',
     component: () => import('@/views/SceneView.vue'),

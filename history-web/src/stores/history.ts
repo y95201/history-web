@@ -10,6 +10,8 @@ import {
   getHistoricalRegionsByYear,
 } from '@/api/history'
 import type { HistoricalEvent, HistoricalPeriod, Region, HistoricalRegion } from '@/api/history'
+import { getRoutes } from '@/api/routes'
+import type { HistoricalRoute } from '@/api/routes'
 
 /**
  * 历史探索全局状态
@@ -47,6 +49,13 @@ export const useHistoryStore = defineStore('history', () => {
 
   /** 选中的历史区域 */
   const selectedRegion = ref<HistoricalRegion | null>(null)
+
+  /** 全部历史路线（只加载一次，年份过滤在前端进行） */
+  const routes = ref<HistoricalRoute[]>([])
+  const routesLoaded = ref(false)
+
+  /** 当前激活的路线（用于地球高亮 + 播放） */
+  const activeRouteId = ref<number | null>(null)
 
   /** 加载状态 */
   const loading = ref(false)
@@ -209,9 +218,37 @@ export const useHistoryStore = defineStore('history', () => {
     }
   }
 
+  /** 加载历史路线（一次，后续前端过滤） */
+  async function loadRoutes(force = false) {
+    if (routesLoaded.value && !force) return
+    try {
+      routes.value = await getRoutes({})
+      routesLoaded.value = true
+    } catch (err) {
+      console.error('加载历史路线失败:', err)
+      routes.value = []
+    }
+  }
+
+  /** 当前年份有效的路线（时间缺失视为长期有效） */
+  const effectiveRoutes = computed(() => {
+    const y = currentYear.value
+    return routes.value.filter((r) => {
+      if (r.start_year == null && r.end_year == null) return true
+      const startOk = r.start_year == null || r.start_year <= y
+      const endOk = r.end_year == null || r.end_year >= y
+      return startOk && endOk
+    })
+  })
+
+  /** 设置激活路线 */
+  function setActiveRoute(id: number | null) {
+    activeRouteId.value = id
+  }
+
   /** 初始化加载所有数据 */
   async function init() {
-    await Promise.all([loadPeriods(), loadRegions(), loadAvailableYears()])
+    await Promise.all([loadPeriods(), loadRegions(), loadAvailableYears(), loadRoutes()])
     await loadEvents()
   }
 
@@ -240,6 +277,10 @@ export const useHistoryStore = defineStore('history', () => {
     availableYears,
     historicalRegions,
     selectedRegion,
+    routes,
+    routesLoaded,
+    activeRouteId,
+    effectiveRoutes,
     loading,
     mockMode,
     // 计算属性
@@ -249,6 +290,7 @@ export const useHistoryStore = defineStore('history', () => {
     loadEvents,
     loadPeriods,
     loadRegions,
+    loadRoutes,
     init,
     selectEvent,
     clearSelection,
@@ -259,6 +301,8 @@ export const useHistoryStore = defineStore('history', () => {
     // 区域相关
     selectRegion,
     clearRegionSelection,
+    // 路线相关
+    setActiveRoute,
   }
 })
 

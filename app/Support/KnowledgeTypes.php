@@ -19,6 +19,7 @@ class KnowledgeTypes
         'civilization' => '文明',
         'political_entity' => '政权',
         'region' => '历史区域',
+        'route' => '历史路线',
     ];
 
     /** 实体类型 → 对应的 Eloquent 模型类 */
@@ -30,6 +31,7 @@ class KnowledgeTypes
         'civilization' => \App\Models\History\Civilization::class,
         'political_entity' => \App\Models\History\PoliticalEntity::class,
         'region' => \App\Models\History\HistoricalRegion::class,
+        'route' => \App\Models\History\HistoricalRoute::class,
     ];
 
     /** 实体类型 → 详情页路由前缀 */
@@ -38,6 +40,7 @@ class KnowledgeTypes
         'place' => '/place',
         'work' => '/work',
         'event' => '/event',
+        'route' => '/route',
     ];
 
     /** 关系类型 → 中文标签（正向） */
@@ -66,6 +69,11 @@ class KnowledgeTypes
         // 通用
         'belongs_to_civilization' => '属于文明',
         'belongs_to_political_entity' => '属于政权',
+        // 路线
+        'related_route' => '相关路线',
+        'route_person' => '路线参与者',
+        'route_event' => '相关事件',
+        'route_civilization' => '相关文明',
     ];
 
     /**
@@ -94,6 +102,10 @@ class KnowledgeTypes
         'related_event' => ['related_event', '相关事件'],
         'belongs_to_civilization' => ['associated_with', '包含'],
         'belongs_to_political_entity' => ['associated_with', '包含'],
+        'related_route' => ['related_route', '相关路线'],
+        'route_person' => ['related_route', '参与路线'],
+        'route_event' => ['related_route', '路线相关事件'],
+        'route_civilization' => ['related_route', '路线相关文明'],
     ];
 
     /** 可信度 → 中文标签 */
