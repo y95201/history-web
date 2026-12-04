@@ -1,8 +1,46 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\HistoryApiController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+/*
+|--------------------------------------------------------------------------
+| Public History API Routes
+|--------------------------------------------------------------------------
+|
+| 公开的历史数据 API，供前端 Vue 应用消费
+| 统一返回格式：{ code, message, data }
+|
+*/
+
+Route::controller(HistoryApiController::class)->prefix('history')->group(function () {
+    // ============ 历史时期 ============
+    Route::get('/periods', 'periods')->name('api.periods');
+    Route::get('/periods/year/{year}', 'periodByYear')->name('api.periods.by-year');
+
+    // ============ 可用年份 ============
+    Route::get('/years', 'availableYears')->name('api.years');
+
+    // ============ 历史事件 ============
+    Route::get('/events', 'events')->name('api.events.index');
+    Route::get('/events/{id}', 'eventDetail')->name('api.events.show');
+    Route::get('/events/{id}/relations', 'eventRelations')->name('api.events.relations');
+
+    // ============ 地区 ============
+    Route::get('/regions', 'regions')->name('api.regions.index');
+    Route::get('/regions/{id}', 'regionDetail')->name('api.regions.show');
+
+    // ============ 历史人物 ============
+    Route::get('/people', 'people')->name('api.people.index');
+    Route::get('/people/{id}', 'personDetail')->name('api.people.show');
+    Route::get('/people/{id}/relations', 'personRelations')->name('api.people.relations');
+
+    // ============ 历史地点 ============
+    Route::get('/places/{id}', 'placeDetail')->name('api.places.show');
+
+    // ============ 历史作品 ============
+    Route::get('/works/{id}', 'workDetail')->name('api.works.show');
+
+    // ============ 搜索 ============
+    Route::get('/search', 'search')->name('api.search');
+});

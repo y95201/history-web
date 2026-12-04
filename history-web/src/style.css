@@ -1,0 +1,89 @@
+:root {
+  /* 深色主题 - 历史感配色 */
+  --bg-primary: #0a0e17;
+  --bg-secondary: #131825;
+  --bg-tertiary: #1a2133;
+  --bg-card: #1e2636;
+
+  --text-primary: #e8eaf0;
+  --text-secondary: #a0a8b8;
+  --text-muted: #6b7385;
+
+  --accent-primary: #d4a853;    /* 金色 - 历史感 */
+  --accent-secondary: #6b9bcf;  /* 冷蓝 */
+  --accent-danger: #c85a54;
+
+  --border-color: #2a3244;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Element Plus 主题覆盖 */
+.el-button {
+  --el-button-bg-color: var(--accent-primary);
+  --el-button-border-color: var(--accent-primary);
+  --el-button-text-color: var(--bg-primary);
+  --el-button-hover-bg-color: #e5b964;
+  --el-button-hover-border-color: #e5b964;
+  --el-button-hover-text-color: var(--bg-primary);
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select .el-input__wrapper {
+  background-color: var(--bg-secondary) !important;
+  box-shadow: 0 0 0 1px var(--border-color) inset !important;
+}
+
+.el-button.is-default,
+.el-button.is-plain {
+  --el-button-bg-color: transparent;
+  --el-button-border-color: var(--border-color);
+  --el-button-text-color: var(--text-primary);
+}
+
+/* 通用布局类 */
+.page-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
