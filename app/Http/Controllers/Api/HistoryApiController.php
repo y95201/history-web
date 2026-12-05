@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Data\DataSource;
 use App\Models\History\HistoricalEvent;
 use App\Models\History\HistoricalPeriod;
 use App\Models\History\HistoricalPerson;
@@ -12,8 +13,11 @@ use App\Models\History\HistoricalRegion;
 use App\Models\History\Civilization;
 use App\Models\History\PoliticalEntity;
 use App\Models\History\Region;
+use App\Models\History\SourceReference;
+use App\Services\Data\CoverageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * 历史探索 API 控制器
@@ -73,13 +77,37 @@ class HistoryApiController extends Controller
             ->active()
             ->with(['period:id,name', 'politicalEntity:id,name']);
 
-        // 按年份筛选（事件开始年份 <= 查询年份 <= 结束年份）
+        // 按年份筛选：事件在该年发生，或时间范围覆盖该年
         if ($year = $request->input('year')) {
-            $query->where('start_year', '<=', $year)
-                ->where(function ($q) use ($year) {
-                    $q->whereNull('end_year')
-                      ->orWhere('end_year', '>=', $year);
-                });
+            $query->where(function ($q) use ($year) {
+                $q->where('start_year', $year)
+                  ->orWhere(function ($span) use ($year) {
+                      $span->where('start_year', '<', $year)
+                           ->whereNotNull('end_year')
+                           ->where('end_year', '>=', $year);
+                  });
+            });
+        }
+
+        // 时间范围筛选（与查询区间有交集）
+        if ($fromYear = $request->input('from_year')) {
+            $query->where(function ($q) use ($fromYear) {
+                $q->whereNull('end_year')->where('start_year', '>=', $fromYear)
+                  ->orWhere('end_year', '>=', $fromYear);
+            });
+        }
+        if ($toYear = $request->input('to_year')) {
+            $query->where('start_year', '<=', $toYear);
+        }
+
+        // 按事件类型筛选
+        if ($type = $request->input('type')) {
+            $query->where('event_type', $type);
+        }
+
+        // 按政权筛选
+        if ($entityId = $request->input('entity')) {
+            $query->where('political_entity_id', $entityId);
         }
 
         // 精确年份筛选
@@ -142,6 +170,8 @@ class HistoryApiController extends Controller
 
         // 增加浏览量
         $event->incrementViewCount();
+
+        $this->attachSources($event, 'event');
 
         return $this->success($event);
     }
@@ -213,6 +243,8 @@ class HistoryApiController extends Controller
         }
 
         $person->incrementViewCount();
+
+        $this->attachSources($person, 'person');
 
         return $this->success($person);
     }
@@ -376,6 +408,152 @@ class HistoryApiController extends Controller
     {
         $entity = PoliticalEntity::query()->with(['civilization'])->find($id);
         if (!$entity) return $this->error('政权不存在', 404, 404);
+        $this->attachSources($entity, 'political_entity');
         return $this->success($entity);
+    }
+
+    // ============ 数据源与覆盖率 ============
+
+    /** 数据源目录与接入状态 */
+    public function dataSources(): JsonResponse
+    {
+        return $this->success(
+            DataSource::query()->orderBy('id')->get([
+                'id', 'key', 'name', 'institution', 'homepage_url', 'api_url',
+                'data_description', 'time_coverage', 'geo_coverage', 'update_frequency',
+                'data_format', 'access_method', 'license', 'license_url',
+                'commercial_use_allowed', 'attribution_required', 'status',
+                'last_synced_at', 'notes',
+            ])
+        );
+    }
+
+    /** 覆盖率：?year=1900 返回单年，否则返回 1800—2026 全局报告 */
+    public function coverage(Request $request, CoverageService $coverage): JsonResponse
+    {
+        if ($request->filled('year')) {
+            $year = (int) $request->input('year');
+            if ($year < CoverageService::START_YEAR || $year > CoverageService::END_YEAR) {
+                return $this->error('年份超出 1800—2026 范围');
+            }
+
+            return $this->success($coverage->yearMetrics($year));
+        }
+
+        return $this->success($coverage->globalReport());
+    }
+
+    /** 按年份返回多维度历史数据，而不是单一事件列表 */
+    public function explore(Request $request, CoverageService $coverage): JsonResponse
+    {
+        $year = (int) $request->input('year', 1900);
+        if ($year < CoverageService::START_YEAR || $year > CoverageService::END_YEAR) {
+            return $this->error('年份超出 1800—2026 范围');
+        }
+
+        $eventQuery = HistoricalEvent::query()
+            ->where('status', 1)
+            ->where(function ($q) use ($year) {
+                $q->where('start_year', $year)
+                  ->orWhere(function ($s) use ($year) {
+                      $s->where('start_year', '<', $year)
+                        ->whereNotNull('end_year')->where('end_year', '>=', $year);
+                  });
+            });
+
+        $eventIds = (clone $eventQuery)->pluck('id');
+
+        $events = (clone $eventQuery)
+            ->with(['period:id,name', 'politicalEntity:id,name'])
+            ->orderByDesc('importance')->orderBy('start_month')->orderBy('start_day')
+            ->limit((int) min($request->input('event_limit', 50), 200))
+            ->get(['id', 'title', 'event_type', 'start_year', 'start_month', 'start_day', 'end_year',
+                   'location_name', 'latitude', 'longitude', 'importance', 'confidence_level',
+                   'summary', 'period_id', 'political_entity_id']);
+
+        $people = HistoricalPerson::query()
+            ->where('status', 1)
+            ->where('birth_year', '<=', $year)
+            ->where(fn ($q) => $q->whereNull('death_year')->orWhere('death_year', '>=', $year))
+            ->orderByDesc('importance')
+            ->limit(30)
+            ->get(['id', 'name', 'name_en', 'birth_year', 'death_year', 'category', 'occupation', 'summary']);
+
+        $entities = PoliticalEntity::query()
+            ->where('status', 1)
+            ->where('start_year', '<=', $year)
+            ->where(fn ($q) => $q->whereNull('end_year')->orWhere('end_year', '>=', $year))
+            ->orderBy('start_year')
+            ->limit(30)
+            ->get(['id', 'name', 'name_en', 'type', 'start_year', 'end_year', 'capital']);
+
+        $works = HistoricalWork::query()
+            ->where('status', 1)
+            ->where(function ($q) use ($year) {
+                $q->where('created_year', $year)
+                  ->orWhere(function ($s) use ($year) {
+                      $s->where('creation_start_year', '<=', $year)
+                        ->whereNotNull('creation_end_year')->where('creation_end_year', '>=', $year);
+                  });
+            })
+            ->limit(20)
+            ->get(['id', 'title', 'work_type', 'created_year', 'creator_display']);
+
+        $routes = \App\Models\History\HistoricalRoute::query()
+            ->where('status', 1)
+            ->where(fn ($q) => $q->whereNull('start_year')->orWhere('start_year', '<=', $year))
+            ->where(fn ($q) => $q->whereNull('end_year')->orWhere('end_year', '>=', $year))
+            ->limit(10)
+            ->get(['id', 'name', 'route_type', 'start_year', 'end_year']);
+
+        $regions = DB::table('event_regions as er')
+            ->join('regions as r', 'r.id', '=', 'er.region_id')
+            ->whereIn('er.event_id', $eventIds)
+            ->selectRaw('r.id, r.name, COUNT(*) as events')
+            ->groupBy('r.id', 'r.name')->orderByDesc('events')->get();
+
+        $byType = (clone $eventQuery)
+            ->selectRaw('COALESCE(event_type, "unknown") as type, COUNT(*) as count')
+            ->groupBy('type')->orderByDesc('count')->get();
+
+        return $this->success([
+            'year' => $year,
+            'summary' => [
+                'events' => $eventIds->count(),
+                'event_types' => $byType,
+                'regions' => $regions,
+                'people_alive' => $people->count(),
+                'entities_active' => $entities->count(),
+                'works' => $works->count(),
+                'routes' => $routes->count(),
+            ],
+            'events' => $events,
+            'people' => $people,
+            'political_entities' => $entities,
+            'works' => $works,
+            'routes' => $routes,
+            'coverage' => $coverage->yearMetrics($year),
+        ]);
+    }
+
+    /** 读取实体关联的来源（entity_sources 中间表） */
+    private function attachSources($model, string $type): void
+    {
+        $sources = SourceReference::query()
+            ->join('entity_sources', 'entity_sources.source_reference_id', '=', 'source_references.id')
+            ->where('entity_sources.entity_type', $type)
+            ->where('entity_sources.entity_id', $model->id)
+            ->get([
+                'source_references.id',
+                'source_references.title',
+                'source_references.author',
+                'source_references.publisher',
+                'source_references.publish_year',
+                'source_references.source_type',
+                'source_references.url',
+                'source_references.access_notes',
+            ]);
+
+        $model->setAttribute('sources', $sources);
     }
 }

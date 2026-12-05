@@ -17,14 +17,20 @@ class HistoricalEvent extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'title', 'title_en',
+        'external_id', 'title', 'title_en', 'event_type',
         'period_id', 'political_entity_id',
         'start_year', 'start_month', 'start_day',
         'end_year', 'end_month', 'end_day',
-        'year_precision', 'date_controversy',
-        'location_name', 'latitude', 'longitude', 'place_id',
+        'year_precision', 'date_controversy', 'confidence_level', 'controversy_note',
+        'location_name', 'latitude', 'longitude', 'place_id', 'is_representative_location',
         'summary', 'detail', 'background', 'consequence',
         'importance', 'view_count', 'sort_order', 'status',
+    ];
+
+    protected $casts = [
+        'is_representative_location' => 'boolean',
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 
     // ============ 关联关系 ============

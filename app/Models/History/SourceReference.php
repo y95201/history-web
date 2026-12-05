@@ -16,7 +16,7 @@ class SourceReference extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'title', 'author', 'publisher', 'publish_year', 'source_type',
+        'external_id', 'title', 'author', 'publisher', 'publish_year', 'source_type',
         'url', 'access_notes',
         'referenceable_type', 'referenceable_id',
         'status',

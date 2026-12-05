@@ -1,0 +1,3320 @@
+{
+    "_meta": {
+        "batch": 2,
+        "range": "1900-1945"
+    },
+    "entities": [
+        {
+            "key": "weimar_republic",
+            "name": "魏玛共和国",
+            "name_en": "Weimar Republic",
+            "type": "共和国",
+            "capital": "柏林",
+            "region": "europe",
+            "start_year": 1919,
+            "end_year": 1933,
+            "description": "第一次世界大战后建立的德国共和政体，1933年被纳粹党终结。",
+            "sources": [
+                "britannica_ww1",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "nazi_germany",
+            "name": "纳粹德国",
+            "name_en": "Nazi Germany",
+            "type": "法西斯政权",
+            "capital": "柏林",
+            "region": "europe",
+            "start_year": 1933,
+            "end_year": 1945,
+            "description": "希特勒领导的德意志第三帝国，发动第二次世界大战并实施种族灭绝。",
+            "sources": [
+                "britannica_hitler",
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "soviet_union",
+            "name": "苏联",
+            "name_en": "Soviet Union",
+            "type": "联邦社会主义共和国",
+            "capital": "莫斯科",
+            "region": "eastern_europe",
+            "start_year": 1922,
+            "end_year": 1991,
+            "description": "布尔什维克革命后建立的联邦国家，冷战时期的一极。",
+            "sources": [
+                "britannica_soviet_union"
+            ]
+        },
+        {
+            "key": "vichy_france",
+            "name": "维希法国",
+            "name_en": "Vichy France",
+            "type": "傀儡政权",
+            "capital": "维希",
+            "region": "europe",
+            "start_year": 1940,
+            "end_year": 1944,
+            "description": "二战期间德国占领下建立的法国政权。",
+            "sources": [
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "republic_of_china",
+            "name": "中华民国",
+            "name_en": "Republic of China",
+            "type": "共和国",
+            "capital": "南京",
+            "region": "east_asia",
+            "start_year": 1912,
+            "end_year": 1949,
+            "description": "辛亥革命后建立的共和政体，1949年退守台湾。",
+            "sources": [
+                "britannica_chinese_revolution_1911"
+            ]
+        },
+        {
+            "key": "republic_of_turkey",
+            "name": "土耳其共和国",
+            "name_en": "Republic of Turkey",
+            "type": "共和国",
+            "capital": "安卡拉",
+            "region": "west_asia",
+            "start_year": 1923,
+            "end_year": null,
+            "description": "凯末尔在奥斯曼帝国废墟上建立的世俗共和国。",
+            "sources": [
+                "britannica_ataturk"
+            ]
+        },
+        {
+            "key": "spanish_republic",
+            "name": "西班牙第二共和国",
+            "name_en": "Spanish Republic",
+            "type": "共和国",
+            "capital": "马德里",
+            "region": "southern_europe",
+            "start_year": 1931,
+            "end_year": 1939,
+            "description": "西班牙内战中被佛朗哥势力推翻的共和政权。",
+            "sources": [
+                "britannica_spanish_civil_war"
+            ]
+        },
+        {
+            "key": "francoist_spain",
+            "name": "佛朗哥西班牙",
+            "name_en": "Francoist Spain",
+            "type": "独裁政权",
+            "capital": "马德里",
+            "region": "southern_europe",
+            "start_year": 1939,
+            "end_year": 1975,
+            "description": "佛朗哥在西班牙内战胜利后建立的独裁政权。",
+            "sources": [
+                "britannica_spanish_civil_war"
+            ]
+        },
+        {
+            "key": "league_of_nations",
+            "name": "国际联盟",
+            "name_en": "League of Nations",
+            "type": "国际组织",
+            "capital": "日内瓦",
+            "region": "global",
+            "start_year": 1920,
+            "end_year": 1946,
+            "description": "一战后建立的国际组织，未能阻止二战，1946年解散。",
+            "sources": [
+                "britannica_league_of_nations",
+                "un_history"
+            ]
+        },
+        {
+            "key": "commonwealth_australia",
+            "name": "澳大利亚联邦",
+            "name_en": "Commonwealth of Australia",
+            "type": "联邦自治领",
+            "capital": "墨尔本",
+            "region": "oceania",
+            "start_year": 1901,
+            "end_year": null,
+            "description": "1901年六个英属殖民地联合组成的联邦。",
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "dominion_canada",
+            "name": "加拿大自治领",
+            "name_en": "Dominion of Canada",
+            "type": "自治领",
+            "capital": "渥太华",
+            "region": "north_america",
+            "start_year": 1867,
+            "end_year": null,
+            "description": "英帝国体系内的自治领，逐步走向完全独立。",
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "union_south_africa",
+            "name": "南非联邦",
+            "name_en": "Union of South Africa",
+            "type": "自治领",
+            "capital": "比勒陀利亚",
+            "region": "southern_africa",
+            "start_year": 1910,
+            "end_year": 1961,
+            "description": "英国四个南非殖民地合并组成的自治领。",
+            "sources": [
+                "archives_uk",
+                "britannica_boer_war"
+            ]
+        },
+        {
+            "key": "dutch_east_indies",
+            "name": "荷属东印度",
+            "name_en": "Dutch East Indies",
+            "type": "殖民地",
+            "capital": "巴达维亚",
+            "region": "southeast_asia",
+            "start_year": 1800,
+            "end_year": 1949,
+            "description": "荷兰在东南亚的殖民体系，1945年后被印度尼西亚独立运动挑战。",
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "mexico",
+            "name": "墨西哥",
+            "name_en": "Mexico",
+            "type": "共和国",
+            "capital": "墨西哥城",
+            "region": "central_america",
+            "start_year": 1821,
+            "end_year": null,
+            "description": "1821年独立后建立的拉美国家，1910年爆发革命。",
+            "sources": [
+                "britannica_mexican_revolution"
+            ]
+        }
+    ],
+    "places": [
+        {
+            "key": "berlin",
+            "name": "柏林",
+            "name_en": "Berlin",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 52.52,
+            "lng": 13.405,
+            "modern_location": "德国柏林",
+            "description": "德国政治中心，魏玛与纳粹时期首都。"
+        },
+        {
+            "key": "munich",
+            "name": "慕尼黑",
+            "name_en": "Munich",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 48.1351,
+            "lng": 11.582,
+            "modern_location": "德国慕尼黑",
+            "description": "纳粹党早期活动中心，1938年《慕尼黑协定》签署地。"
+        },
+        {
+            "key": "sarajevo",
+            "name": "萨拉热窝",
+            "name_en": "Sarajevo",
+            "place_type": "city",
+            "region": "balkans",
+            "lat": 43.8563,
+            "lng": 18.4131,
+            "modern_location": "波黑萨拉热窝",
+            "description": "1914年斐迪南大公遇刺地，一战导火索。"
+        },
+        {
+            "key": "vienna",
+            "name": "维也纳",
+            "name_en": "Vienna",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 48.2082,
+            "lng": 16.3738,
+            "modern_location": "奥地利维也纳",
+            "description": "奥匈帝国首都。"
+        },
+        {
+            "key": "paris",
+            "name": "巴黎",
+            "name_en": "Paris",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "modern_location": "法国巴黎",
+            "description": "法国首都，1919年巴黎和会举办地。"
+        },
+        {
+            "key": "versailles",
+            "name": "凡尔赛",
+            "name_en": "Versailles",
+            "place_type": "monument",
+            "region": "europe",
+            "lat": 48.8049,
+            "lng": 2.1204,
+            "modern_location": "法国凡尔赛",
+            "description": "《凡尔赛条约》签署地。"
+        },
+        {
+            "key": "london",
+            "name": "伦敦",
+            "name_en": "London",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "modern_location": "英国伦敦",
+            "description": "英国首都，二战期间遭受大轰炸。"
+        },
+        {
+            "key": "washington",
+            "name": "华盛顿",
+            "name_en": "Washington, D.C.",
+            "place_type": "capital",
+            "region": "north_america",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "modern_location": "美国华盛顿哥伦比亚特区",
+            "description": "美国首都。"
+        },
+        {
+            "key": "new_york",
+            "name": "纽约",
+            "name_en": "New York City",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "modern_location": "美国纽约",
+            "description": "美国金融中心，1929年股灾发生地。"
+        },
+        {
+            "key": "ottawa",
+            "name": "渥太华",
+            "name_en": "Ottawa",
+            "place_type": "capital",
+            "region": "north_america",
+            "lat": 45.4215,
+            "lng": -75.6972,
+            "modern_location": "加拿大渥太华",
+            "description": "加拿大首都。"
+        },
+        {
+            "key": "melbourne",
+            "name": "墨尔本",
+            "name_en": "Melbourne",
+            "place_type": "city",
+            "region": "oceania",
+            "lat": -37.8136,
+            "lng": 144.9631,
+            "modern_location": "澳大利亚墨尔本",
+            "description": "澳大利亚联邦成立初期的临时首都。"
+        },
+        {
+            "key": "canberra",
+            "name": "堪培拉",
+            "name_en": "Canberra",
+            "place_type": "capital",
+            "region": "oceania",
+            "lat": -35.2809,
+            "lng": 149.13,
+            "modern_location": "澳大利亚堪培拉",
+            "description": "澳大利亚联邦首都。"
+        },
+        {
+            "key": "tokyo",
+            "name": "东京",
+            "name_en": "Tokyo",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 35.6762,
+            "lng": 139.6503,
+            "modern_location": "日本东京",
+            "description": "日本帝国首都。"
+        },
+        {
+            "key": "hiroshima",
+            "name": "广岛",
+            "name_en": "Hiroshima",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 34.3853,
+            "lng": 132.4553,
+            "modern_location": "日本广岛",
+            "description": "1945年首颗原子弹投放地。"
+        },
+        {
+            "key": "nagasaki",
+            "name": "长崎",
+            "name_en": "Nagasaki",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 32.7503,
+            "lng": 129.8777,
+            "modern_location": "日本长崎",
+            "description": "1945年第二颗原子弹投放地。"
+        },
+        {
+            "key": "nanjing",
+            "name": "南京",
+            "name_en": "Nanjing",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 32.0603,
+            "lng": 118.7969,
+            "modern_location": "中国南京",
+            "description": "中华民国首都，1937年南京大屠杀发生地。"
+        },
+        {
+            "key": "beijing",
+            "name": "北京",
+            "name_en": "Beijing",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "modern_location": "中国北京",
+            "description": "五四运动中心，1949年中华人民共和国成立地。"
+        },
+        {
+            "key": "wuhan",
+            "name": "武汉",
+            "name_en": "Wuhan",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 30.5928,
+            "lng": 114.3055,
+            "modern_location": "中国武汉",
+            "description": "1911年武昌起义发生地。"
+        },
+        {
+            "key": "shanghai",
+            "name": "上海",
+            "name_en": "Shanghai",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 31.2304,
+            "lng": 121.4737,
+            "modern_location": "中国上海",
+            "description": "近代中国最大商埠与工业中心之一。"
+        },
+        {
+            "key": "moscow",
+            "name": "莫斯科",
+            "name_en": "Moscow",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 55.7558,
+            "lng": 37.6173,
+            "modern_location": "俄罗斯莫斯科",
+            "description": "苏联首都。"
+        },
+        {
+            "key": "petrograd",
+            "name": "彼得格勒",
+            "name_en": "Petrograd",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 59.9343,
+            "lng": 30.3351,
+            "modern_location": "俄罗斯圣彼得堡",
+            "description": "1917年俄国革命中心，今圣彼得堡。"
+        },
+        {
+            "key": "stalingrad",
+            "name": "斯大林格勒",
+            "name_en": "Stalingrad",
+            "place_type": "battlefield",
+            "region": "eastern_europe",
+            "lat": 48.708,
+            "lng": 44.5133,
+            "modern_location": "俄罗斯伏尔加格勒",
+            "description": "1942—1943年苏德决战地。"
+        },
+        {
+            "key": "yalta",
+            "name": "雅尔塔",
+            "name_en": "Yalta",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 44.4952,
+            "lng": 34.1663,
+            "modern_location": "克里米亚雅尔塔",
+            "description": "1945年雅尔塔会议举办地。"
+        },
+        {
+            "key": "potsdam",
+            "name": "波茨坦",
+            "name_en": "Potsdam",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 52.4009,
+            "lng": 13.0591,
+            "modern_location": "德国波茨坦",
+            "description": "1945年波茨坦会议举办地。"
+        },
+        {
+            "key": "normandy",
+            "name": "诺曼底",
+            "name_en": "Normandy",
+            "place_type": "battlefield",
+            "region": "europe",
+            "lat": 49.4144,
+            "lng": -0.832,
+            "modern_location": "法国诺曼底",
+            "description": "1944年盟军登陆战场。"
+        },
+        {
+            "key": "dunkirk",
+            "name": "敦刻尔克",
+            "name_en": "Dunkirk",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 51.0344,
+            "lng": 2.3768,
+            "modern_location": "法国敦刻尔克",
+            "description": "1940年英法联军大撤退地点。"
+        },
+        {
+            "key": "pearl_harbor",
+            "name": "珍珠港",
+            "name_en": "Pearl Harbor",
+            "place_type": "battlefield",
+            "region": "pacific_islands",
+            "lat": 21.364,
+            "lng": -157.95,
+            "modern_location": "美国夏威夷",
+            "description": "1941年日本袭击美国海军基地。"
+        },
+        {
+            "key": "geneva",
+            "name": "日内瓦",
+            "name_en": "Geneva",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "modern_location": "瑞士日内瓦",
+            "description": "国际联盟与多个国际组织所在地。"
+        },
+        {
+            "key": "bretton_woods",
+            "name": "布雷顿森林",
+            "name_en": "Bretton Woods",
+            "place_type": "other",
+            "region": "north_america",
+            "lat": 44.2573,
+            "lng": -71.4409,
+            "modern_location": "美国新罕布什尔州",
+            "description": "1944年国际货币与金融会议举办地。"
+        },
+        {
+            "key": "san_francisco",
+            "name": "旧金山",
+            "name_en": "San Francisco",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "modern_location": "美国旧金山",
+            "description": "1945年联合国制宪会议举办地。"
+        },
+        {
+            "key": "mexico_city",
+            "name": "墨西哥城",
+            "name_en": "Mexico City",
+            "place_type": "capital",
+            "region": "central_america",
+            "lat": 19.4326,
+            "lng": -99.1332,
+            "modern_location": "墨西哥墨西哥城",
+            "description": "墨西哥革命的政治中心。"
+        },
+        {
+            "key": "delhi",
+            "name": "德里",
+            "name_en": "Delhi",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 28.6139,
+            "lng": 77.209,
+            "modern_location": "印度德里",
+            "description": "英属印度政治中心之一。"
+        },
+        {
+            "key": "dandi",
+            "name": "丹迪",
+            "name_en": "Dandi",
+            "place_type": "other",
+            "region": "south_asia",
+            "lat": 20.887,
+            "lng": 72.797,
+            "modern_location": "印度古吉拉特邦",
+            "description": "1930年甘地食盐进军终点。"
+        },
+        {
+            "key": "ankara",
+            "name": "安卡拉",
+            "name_en": "Ankara",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 39.9334,
+            "lng": 32.8597,
+            "modern_location": "土耳其安卡拉",
+            "description": "土耳其共和国首都。"
+        },
+        {
+            "key": "istanbul",
+            "name": "伊斯坦布尔",
+            "name_en": "Istanbul",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 41.0082,
+            "lng": 28.9784,
+            "modern_location": "土耳其伊斯坦布尔",
+            "description": "奥斯曼帝国首都。"
+        },
+        {
+            "key": "jerusalem",
+            "name": "耶路撒冷",
+            "name_en": "Jerusalem",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 31.7683,
+            "lng": 35.2137,
+            "modern_location": "耶路撒冷",
+            "description": "英属巴勒斯坦托管地核心城市。"
+        },
+        {
+            "key": "cairo",
+            "name": "开罗",
+            "name_en": "Cairo",
+            "place_type": "capital",
+            "region": "north_africa",
+            "lat": 30.0444,
+            "lng": 31.2357,
+            "modern_location": "埃及开罗",
+            "description": "埃及政治中心。"
+        },
+        {
+            "key": "addis_ababa",
+            "name": "亚的斯亚贝巴",
+            "name_en": "Addis Ababa",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "modern_location": "埃塞俄比亚亚的斯亚贝巴",
+            "description": "埃塞俄比亚首都。"
+        },
+        {
+            "key": "pretoria",
+            "name": "比勒陀利亚",
+            "name_en": "Pretoria",
+            "place_type": "capital",
+            "region": "southern_africa",
+            "lat": -25.7479,
+            "lng": 28.2293,
+            "modern_location": "南非比勒陀利亚",
+            "description": "南非联邦行政首都。"
+        },
+        {
+            "key": "madrid",
+            "name": "马德里",
+            "name_en": "Madrid",
+            "place_type": "capital",
+            "region": "southern_europe",
+            "lat": 40.4168,
+            "lng": -3.7038,
+            "modern_location": "西班牙马德里",
+            "description": "西班牙首都，内战期间被围困。"
+        },
+        {
+            "key": "barcelona",
+            "name": "巴塞罗那",
+            "name_en": "Barcelona",
+            "place_type": "city",
+            "region": "southern_europe",
+            "lat": 41.3874,
+            "lng": 2.1686,
+            "modern_location": "西班牙巴塞罗那",
+            "description": "西班牙第二共和国与无政府主义运动重镇。"
+        },
+        {
+            "key": "rome",
+            "name": "罗马",
+            "name_en": "Rome",
+            "place_type": "capital",
+            "region": "southern_europe",
+            "lat": 41.9028,
+            "lng": 12.4964,
+            "modern_location": "意大利罗马",
+            "description": "意大利王国首都，1922年进军罗马目标。"
+        },
+        {
+            "key": "dublin",
+            "name": "都柏林",
+            "name_en": "Dublin",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 53.3498,
+            "lng": -6.2603,
+            "modern_location": "爱尔兰都柏林",
+            "description": "1916年复活节起义中心。"
+        },
+        {
+            "key": "luxor",
+            "name": "卢克索",
+            "name_en": "Luxor",
+            "place_type": "archaeological_site",
+            "region": "north_africa",
+            "lat": 25.6872,
+            "lng": 32.6396,
+            "modern_location": "埃及卢克索",
+            "description": "图坦卡蒙墓所在地。"
+        },
+        {
+            "key": "amritsar",
+            "name": "阿姆利则",
+            "name_en": "Amritsar",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 31.634,
+            "lng": 74.8723,
+            "modern_location": "印度旁遮普邦",
+            "description": "1919年阿姆利则惨案发生地。"
+        },
+        {
+            "key": "singapore",
+            "name": "新加坡",
+            "name_en": "Singapore",
+            "place_type": "city",
+            "region": "southeast_asia",
+            "lat": 1.3521,
+            "lng": 103.8198,
+            "modern_location": "新加坡",
+            "description": "英属马来亚重要港口，1942年陷落。"
+        },
+        {
+            "key": "manila",
+            "name": "马尼拉",
+            "name_en": "Manila",
+            "place_type": "capital",
+            "region": "southeast_asia",
+            "lat": 14.5995,
+            "lng": 120.9842,
+            "modern_location": "菲律宾马尼拉",
+            "description": "美属菲律宾首府。"
+        },
+        {
+            "key": "jakarta",
+            "name": "雅加达",
+            "name_en": "Jakarta",
+            "place_type": "capital",
+            "region": "southeast_asia",
+            "lat": -6.2088,
+            "lng": 106.8456,
+            "modern_location": "印度尼西亚雅加达",
+            "description": "荷属东印度与印尼独立运动中心。"
+        }
+    ],
+    "people": [
+        {
+            "key": "wilson",
+            "name": "伍德罗·威尔逊",
+            "name_en": "Woodrow Wilson",
+            "gender": "male",
+            "birth_year": 1856,
+            "death_year": 1924,
+            "birth_place": "斯汤顿",
+            "birth_lat": 38.1496,
+            "birth_lng": -79.0717,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第28任总统，提出十四点和平原则并推动国际联盟。",
+            "importance": 5,
+            "sources": [
+                "un_history",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "lloyd_george",
+            "name": "大卫·劳合·乔治",
+            "name_en": "David Lloyd George",
+            "gender": "male",
+            "birth_year": 1863,
+            "death_year": 1945,
+            "birth_place": "曼彻斯特",
+            "birth_lat": 53.4808,
+            "birth_lng": -2.2426,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "uk_gb_ireland",
+            "summary": "英国首相，巴黎和会主要决策者之一。",
+            "importance": 4,
+            "sources": [
+                "britannica_treaty_versailles"
+            ]
+        },
+        {
+            "key": "clemenceau",
+            "name": "乔治·克列孟梭",
+            "name_en": "Georges Clemenceau",
+            "gender": "male",
+            "birth_year": 1841,
+            "death_year": 1929,
+            "birth_place": "穆伊龙昂帕雷",
+            "birth_lat": 46.9,
+            "birth_lng": -1,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "france_third_republic",
+            "summary": "法国总理，巴黎和会法国代表。",
+            "importance": 4,
+            "sources": [
+                "britannica_treaty_versailles"
+            ]
+        },
+        {
+            "key": "lenin",
+            "name": "弗拉基米尔·列宁",
+            "name_en": "Vladimir Lenin",
+            "gender": "male",
+            "birth_year": 1870,
+            "death_year": 1924,
+            "birth_place": "辛比尔斯克",
+            "birth_lat": 54.318,
+            "birth_lng": 48.403,
+            "occupation": "革命家、政治家",
+            "category": "政治家",
+            "entity": "soviet_union",
+            "summary": "布尔什维克党领袖，十月革命与苏联建立的核心人物。",
+            "importance": 5,
+            "sources": [
+                "britannica_lenin",
+                "britannica_russian_rev_1917"
+            ]
+        },
+        {
+            "key": "trotsky",
+            "name": "列夫·托洛茨基",
+            "name_en": "Leon Trotsky",
+            "gender": "male",
+            "birth_year": 1879,
+            "death_year": 1940,
+            "birth_place": "扬诺夫卡",
+            "birth_lat": 47.7,
+            "birth_lng": 32.3,
+            "occupation": "革命家、军事家",
+            "category": "政治家",
+            "entity": "soviet_union",
+            "summary": "十月革命军事指挥者，红军创建者之一。",
+            "importance": 4,
+            "sources": [
+                "britannica_russian_rev_1917"
+            ]
+        },
+        {
+            "key": "stalin",
+            "name": "约瑟夫·斯大林",
+            "name_en": "Joseph Stalin",
+            "gender": "male",
+            "birth_year": 1878,
+            "death_year": 1953,
+            "birth_place": "哥里",
+            "birth_lat": 41.984,
+            "birth_lng": 44.109,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "soviet_union",
+            "summary": "苏联长期领导人，主导工业化、集体化与二战苏军作战。",
+            "importance": 5,
+            "sources": [
+                "britannica_soviet_union",
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "hitler",
+            "name": "阿道夫·希特勒",
+            "name_en": "Adolf Hitler",
+            "gender": "male",
+            "birth_year": 1889,
+            "death_year": 1945,
+            "birth_place": "布劳瑙",
+            "birth_lat": 48.258,
+            "birth_lng": 13.043,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "nazi_germany",
+            "summary": "纳粹德国独裁者，发动第二次世界大战并主导大屠杀。",
+            "importance": 5,
+            "sources": [
+                "britannica_hitler",
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "mussolini",
+            "name": "贝尼托·墨索里尼",
+            "name_en": "Benito Mussolini",
+            "gender": "male",
+            "birth_year": 1883,
+            "death_year": 1945,
+            "birth_place": "普雷达皮奥",
+            "birth_lat": 44.05,
+            "birth_lng": 12,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "kingdom_of_italy",
+            "summary": "意大利法西斯运动领袖，1940年加入二战。",
+            "importance": 5,
+            "sources": [
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "churchill",
+            "name": "温斯顿·丘吉尔",
+            "name_en": "Winston Churchill",
+            "gender": "male",
+            "birth_year": 1874,
+            "death_year": 1965,
+            "birth_place": "伍德斯托克",
+            "birth_lat": 51.85,
+            "birth_lng": -1.36,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "uk_gb_ireland",
+            "summary": "英国战时首相，领导英国抵抗纳粹德国。",
+            "importance": 5,
+            "sources": [
+                "britannica_churchill",
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "fdr",
+            "name": "富兰克林·罗斯福",
+            "name_en": "Franklin D. Roosevelt",
+            "gender": "male",
+            "birth_year": 1882,
+            "death_year": 1945,
+            "birth_place": "海德帕克",
+            "birth_lat": 41.765,
+            "birth_lng": -73.935,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第32任总统，推行新政并领导美国参加二战。",
+            "importance": 5,
+            "sources": [
+                "britannica_new_deal",
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "truman",
+            "name": "哈里·杜鲁门",
+            "name_en": "Harry S. Truman",
+            "gender": "male",
+            "birth_year": 1884,
+            "death_year": 1972,
+            "birth_place": "拉马尔",
+            "birth_lat": 37.5,
+            "birth_lng": -93.9,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第33任总统，决定对日本使用原子弹并推动冷战政策。",
+            "importance": 5,
+            "sources": [
+                "britannica_hiroshima",
+                "un_history"
+            ]
+        },
+        {
+            "key": "gandhi",
+            "name": "莫罕达斯·甘地",
+            "name_en": "Mahatma Gandhi",
+            "gender": "male",
+            "birth_year": 1869,
+            "death_year": 1948,
+            "birth_place": "博尔本德尔",
+            "birth_lat": 21.6417,
+            "birth_lng": 69.6293,
+            "occupation": "社会运动领袖",
+            "category": "社会运动人物",
+            "entity": "british_raj",
+            "summary": "印度非暴力独立运动领袖。",
+            "importance": 5,
+            "sources": [
+                "britannica_gandhi",
+                "britannica_salt_march"
+            ]
+        },
+        {
+            "key": "nehru",
+            "name": "贾瓦哈拉尔·尼赫鲁",
+            "name_en": "Jawaharlal Nehru",
+            "gender": "male",
+            "birth_year": 1889,
+            "death_year": 1964,
+            "birth_place": "阿拉哈巴德",
+            "birth_lat": 25.4358,
+            "birth_lng": 81.8463,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "british_raj",
+            "summary": "印度独立运动领袖，印度首任总理。",
+            "importance": 5,
+            "sources": [
+                "britannica_partition_india"
+            ]
+        },
+        {
+            "key": "sun_yatsen",
+            "name": "孙中山",
+            "name_en": "Sun Yat-sen",
+            "gender": "male",
+            "birth_year": 1866,
+            "death_year": 1925,
+            "birth_place": "香山",
+            "birth_lat": 22.52,
+            "birth_lng": 113.39,
+            "occupation": "革命家、政治家",
+            "category": "政治家",
+            "entity": "republic_of_china",
+            "summary": "辛亥革命领袖，中华民国临时大总统。",
+            "importance": 5,
+            "sources": [
+                "britannica_chinese_revolution_1911"
+            ]
+        },
+        {
+            "key": "chiang",
+            "name": "蒋介石",
+            "name_en": "Chiang Kai-shek",
+            "gender": "male",
+            "birth_year": 1887,
+            "death_year": 1975,
+            "birth_place": "奉化",
+            "birth_lat": 29.48,
+            "birth_lng": 121.41,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "republic_of_china",
+            "summary": "国民革命军总司令，抗日战争时期中国最高统帅。",
+            "importance": 5,
+            "sources": [
+                "britannica_second_sino_japanese_war"
+            ]
+        },
+        {
+            "key": "mao",
+            "name": "毛泽东",
+            "name_en": "Mao Zedong",
+            "gender": "male",
+            "birth_year": 1893,
+            "death_year": 1976,
+            "birth_place": "韶山",
+            "birth_lat": 27.915,
+            "birth_lng": 112.528,
+            "occupation": "革命家、政治家",
+            "category": "政治家",
+            "entity": "republic_of_china",
+            "summary": "中国共产党主要领导人，1949年建立中华人民共和国。",
+            "importance": 5,
+            "sources": [
+                "britannica_mao",
+                "britannica_long_march"
+            ]
+        },
+        {
+            "key": "einstein",
+            "name": "阿尔伯特·爱因斯坦",
+            "name_en": "Albert Einstein",
+            "gender": "male",
+            "birth_year": 1879,
+            "death_year": 1955,
+            "birth_place": "乌尔姆",
+            "birth_lat": 48.4011,
+            "birth_lng": 9.9876,
+            "occupation": "物理学家",
+            "category": "科学家",
+            "summary": "相对论创立者，20世纪最重要的科学家之一。",
+            "importance": 5,
+            "sources": [
+                "britannica_einstein"
+            ]
+        },
+        {
+            "key": "rutherford",
+            "name": "欧内斯特·卢瑟福",
+            "name_en": "Ernest Rutherford",
+            "gender": "male",
+            "birth_year": 1871,
+            "death_year": 1937,
+            "birth_place": "布赖特沃特",
+            "birth_lat": -41.4,
+            "birth_lng": 172.6,
+            "occupation": "物理学家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "核物理奠基人，提出原子核模型。",
+            "importance": 4,
+            "sources": [
+                "britannica_curie"
+            ]
+        },
+        {
+            "key": "bohr",
+            "name": "尼尔斯·玻尔",
+            "name_en": "Niels Bohr",
+            "gender": "male",
+            "birth_year": 1885,
+            "death_year": 1962,
+            "birth_place": "哥本哈根",
+            "birth_lat": 55.6761,
+            "birth_lng": 12.5683,
+            "occupation": "物理学家",
+            "category": "科学家",
+            "summary": "量子理论奠基人之一。",
+            "importance": 4,
+            "sources": [
+                "britannica_einstein"
+            ]
+        },
+        {
+            "key": "fleming",
+            "name": "亚历山大·弗莱明",
+            "name_en": "Alexander Fleming",
+            "gender": "male",
+            "birth_year": 1881,
+            "death_year": 1955,
+            "birth_place": "达维尔",
+            "birth_lat": 55.4,
+            "birth_lng": -4.4,
+            "occupation": "细菌学家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "青霉素发现者，开创抗生素时代。",
+            "importance": 5,
+            "sources": [
+                "britannica_fleming",
+                "britannica_penicillin"
+            ]
+        },
+        {
+            "key": "keynes",
+            "name": "约翰·梅纳德·凯恩斯",
+            "name_en": "John Maynard Keynes",
+            "gender": "male",
+            "birth_year": 1883,
+            "death_year": 1946,
+            "birth_place": "剑桥",
+            "birth_lat": 52.2053,
+            "birth_lng": 0.1218,
+            "occupation": "经济学家",
+            "category": "思想家",
+            "entity": "uk_gb_ireland",
+            "summary": "宏观经济学奠基人，参与布雷顿森林体系设计。",
+            "importance": 5,
+            "sources": [
+                "britannica_bretton_woods",
+                "worldbank_history"
+            ]
+        },
+        {
+            "key": "ataturk",
+            "name": "穆斯塔法·凯末尔·阿塔图尔克",
+            "name_en": "Mustafa Kemal Atatürk",
+            "gender": "male",
+            "birth_year": 1881,
+            "death_year": 1938,
+            "birth_place": "塞萨洛尼基",
+            "birth_lat": 40.6401,
+            "birth_lng": 22.9444,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "republic_of_turkey",
+            "summary": "土耳其共和国缔造者，推行世俗化改革。",
+            "importance": 5,
+            "sources": [
+                "britannica_ataturk"
+            ]
+        },
+        {
+            "key": "haile_selassie",
+            "name": "海尔·塞拉西一世",
+            "name_en": "Haile Selassie I",
+            "gender": "male",
+            "birth_year": 1892,
+            "death_year": 1975,
+            "birth_place": "埃杰尔萨戈罗",
+            "birth_lat": 9.1,
+            "birth_lng": 39,
+            "occupation": "君主",
+            "category": "政治家",
+            "summary": "埃塞俄比亚皇帝，抵抗意大利侵略。",
+            "importance": 4,
+            "sources": [
+                "britannica_italo_ethiopian_war"
+            ]
+        },
+        {
+            "key": "franco",
+            "name": "弗朗西斯科·佛朗哥",
+            "name_en": "Francisco Franco",
+            "gender": "male",
+            "birth_year": 1892,
+            "death_year": 1975,
+            "birth_place": "费罗尔",
+            "birth_lat": 43.4832,
+            "birth_lng": -8.2333,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "francoist_spain",
+            "summary": "西班牙内战胜利者，长期独裁统治西班牙。",
+            "importance": 4,
+            "sources": [
+                "britannica_spanish_civil_war"
+            ]
+        },
+        {
+            "key": "hirohito",
+            "name": "昭和天皇",
+            "name_en": "Emperor Hirohito",
+            "gender": "male",
+            "birth_year": 1901,
+            "death_year": 1989,
+            "birth_place": "东京",
+            "birth_lat": 35.6762,
+            "birth_lng": 139.6503,
+            "occupation": "君主",
+            "category": "政治家",
+            "entity": "empire_of_japan",
+            "summary": "日本昭和时期天皇，二战期间日本国家元首。",
+            "importance": 5,
+            "sources": [
+                "britannica_ww2",
+                "britannica_hiroshima"
+            ]
+        },
+        {
+            "key": "tojo",
+            "name": "东条英机",
+            "name_en": "Hideki Tojo",
+            "gender": "male",
+            "birth_year": 1884,
+            "death_year": 1948,
+            "birth_place": "东京",
+            "birth_lat": 35.6762,
+            "birth_lng": 139.6503,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "empire_of_japan",
+            "summary": "日本战时首相，1941年决定对美开战。",
+            "importance": 4,
+            "sources": [
+                "britannica_pearl_harbor"
+            ]
+        },
+        {
+            "key": "eisenhower",
+            "name": "德怀特·艾森豪威尔",
+            "name_en": "Dwight D. Eisenhower",
+            "gender": "male",
+            "birth_year": 1890,
+            "death_year": 1969,
+            "birth_place": "丹尼森",
+            "birth_lat": 33.7557,
+            "birth_lng": -96.5369,
+            "occupation": "军事家、政治家",
+            "category": "军事人物",
+            "entity": "usa",
+            "summary": "盟军欧洲最高统帅，后任美国总统。",
+            "importance": 5,
+            "sources": [
+                "britannica_d_day",
+                "nato_portal"
+            ]
+        },
+        {
+            "key": "macarthur",
+            "name": "道格拉斯·麦克阿瑟",
+            "name_en": "Douglas MacArthur",
+            "gender": "male",
+            "birth_year": 1880,
+            "death_year": 1964,
+            "birth_place": "小石城",
+            "birth_lat": 34.7465,
+            "birth_lng": -92.2896,
+            "occupation": "军事家",
+            "category": "军事人物",
+            "entity": "usa",
+            "summary": "太平洋战场美军统帅，战后日本占领改革负责人。",
+            "importance": 4,
+            "sources": [
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "picasso",
+            "name": "巴勃罗·毕加索",
+            "name_en": "Pablo Picasso",
+            "gender": "male",
+            "birth_year": 1881,
+            "death_year": 1973,
+            "birth_place": "马拉加",
+            "birth_lat": 36.7213,
+            "birth_lng": -4.4214,
+            "occupation": "艺术家",
+            "category": "文学家和艺术家",
+            "entity": "spanish_republic",
+            "summary": "现代艺术巨匠，立体主义代表，创作《格尔尼卡》。",
+            "importance": 4,
+            "sources": [
+                "smithsonian"
+            ]
+        },
+        {
+            "key": "tagore",
+            "name": "拉宾德拉纳特·泰戈尔",
+            "name_en": "Rabindranath Tagore",
+            "gender": "male",
+            "birth_year": 1861,
+            "death_year": 1941,
+            "birth_place": "加尔各答",
+            "birth_lat": 22.5726,
+            "birth_lng": 88.3639,
+            "occupation": "诗人、思想家",
+            "category": "文学家和艺术家",
+            "entity": "british_raj",
+            "summary": "印度诗人，1913年诺贝尔文学奖得主。",
+            "importance": 4,
+            "sources": [
+                "nobel_peace"
+            ]
+        }
+    ],
+    "events": [
+        {
+            "key": "boxer_protocol_1901",
+            "title": "《辛丑条约》签订",
+            "title_en": "Boxer Protocol",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1901,
+            "precision": "day",
+            "start_month": 9,
+            "start_day": 7,
+            "location_name": "北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "place": "beijing",
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "八国联军迫使清廷签订条约，中国半殖民地化加深。",
+            "detail": "1901年9月7日，清政府与十一国签订《辛丑条约》，赔款4.5亿两白银，允许列强驻兵北京至山海关沿线。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_boxer_rebellion"
+            ]
+        },
+        {
+            "key": "australia_federation_1901",
+            "title": "澳大利亚联邦成立",
+            "title_en": "Federation of Australia",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1901,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 1,
+            "location_name": "墨尔本",
+            "lat": -37.8136,
+            "lng": 144.9631,
+            "place": "melbourne",
+            "entity": "commonwealth_australia",
+            "importance": 4,
+            "summary": "六个英属殖民地联合组成澳大利亚联邦。",
+            "detail": "1901年1月1日澳大利亚联邦成立，墨尔本为临时首都，后定都堪培拉。",
+            "regions": [
+                "oceania"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "wright_flight_1903",
+            "title": "莱特兄弟首次动力飞行",
+            "title_en": "Wright Brothers' First Flight",
+            "type": "science",
+            "period": "world_wars",
+            "start_year": 1903,
+            "precision": "day",
+            "start_month": 12,
+            "start_day": 17,
+            "location_name": "基蒂霍克",
+            "lat": 36.0646,
+            "lng": -75.7057,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "人类首次实现有动力、可控制的持续飞行。",
+            "detail": "1903年12月17日，莱特兄弟在北卡罗来纳州基蒂霍克完成首次动力飞行，开启航空时代。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "wilson",
+                    "role": "同时代政治家"
+                }
+            ],
+            "sources": [
+                "britannica_wright"
+            ]
+        },
+        {
+            "key": "panama_independence_1903",
+            "title": "巴拿马独立",
+            "title_en": "Panamanian Independence",
+            "type": "colonial_independence",
+            "period": "world_wars",
+            "start_year": 1903,
+            "precision": "day",
+            "start_month": 11,
+            "start_day": 3,
+            "location_name": "巴拿马城",
+            "lat": 8.9824,
+            "lng": -79.5199,
+            "importance": 4,
+            "summary": "巴拿马脱离哥伦比亚独立，美国随即取得运河区控制权。",
+            "detail": "1903年巴拿马在美国支持下脱离哥伦比亚独立，同年签订条约允许美国修建并控制巴拿马运河。",
+            "regions": [
+                "central_america"
+            ],
+            "sources": [
+                "britannica_panama_canal"
+            ]
+        },
+        {
+            "key": "russo_japanese_war_1904",
+            "title": "日俄战争",
+            "title_en": "Russo-Japanese War",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1904,
+            "end_year": 1905,
+            "precision": "range",
+            "location_name": "中国东北与朝鲜",
+            "lat": 41.8057,
+            "lng": 123.4315,
+            "entity": "empire_of_japan",
+            "importance": 5,
+            "summary": "日本击败俄国，首次由亚洲国家战胜欧洲列强。",
+            "detail": "1904—1905年日俄为争夺东北亚利益开战，日本获胜，1905年《朴茨茅斯条约》确认其地区优势。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_russo_japanese_war"
+            ]
+        },
+        {
+            "key": "russian_revolution_1905",
+            "title": "1905年俄国革命",
+            "title_en": "Russian Revolution of 1905",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1905,
+            "precision": "year",
+            "location_name": "圣彼得堡",
+            "lat": 59.9343,
+            "lng": 30.3351,
+            "place": "petrograd",
+            "entity": "russian_empire",
+            "importance": 4,
+            "summary": "血腥星期日引发全国罢工与起义，迫使沙皇设立杜马。",
+            "detail": "1905年1月9日圣彼得堡工人请愿遭镇压，引发全国性抗议与起义，沙皇被迫颁布《十月宣言》并设立国家杜马。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "sources": [
+                "britannica_russian_revolution_1905"
+            ]
+        },
+        {
+            "key": "special_relativity_1905",
+            "title": "狭义相对论发表",
+            "title_en": "Special Relativity",
+            "type": "science",
+            "period": "world_wars",
+            "start_year": 1905,
+            "precision": "year",
+            "location_name": "伯尔尼",
+            "lat": 46.948,
+            "lng": 7.4474,
+            "importance": 5,
+            "summary": "爱因斯坦提出狭义相对论，改变时间与空间观念。",
+            "detail": "1905年爱因斯坦发表狭义相对论，提出光速不变与相对性原理，随后推出质能方程，奠定现代物理学基础。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "einstein",
+                    "role": "提出者"
+                }
+            ],
+            "sources": [
+                "britannica_einstein"
+            ]
+        },
+        {
+            "key": "model_t_1908",
+            "title": "福特T型车投产",
+            "title_en": "Ford Model T",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1908,
+            "precision": "year",
+            "location_name": "底特律",
+            "lat": 42.3314,
+            "lng": -83.0458,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "T型车与流水线生产推动汽车进入普通家庭。",
+            "detail": "1908年福特推出T型车，1913年引入移动装配线，大幅降低汽车成本，推动大众消费与工业化。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_model_t"
+            ]
+        },
+        {
+            "key": "mexican_revolution_1910",
+            "title": "墨西哥革命",
+            "title_en": "Mexican Revolution",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1910,
+            "end_year": 1920,
+            "precision": "range",
+            "location_name": "墨西哥城",
+            "lat": 19.4326,
+            "lng": -99.1332,
+            "place": "mexico_city",
+            "entity": "mexico",
+            "importance": 5,
+            "summary": "推翻迪亚斯独裁，引发长达十年的社会革命。",
+            "detail": "1910年马德罗起义反对迪亚斯连任，随后演变为农民军、宪政派与保守派的多方混战，1917年颁布新宪法。",
+            "regions": [
+                "central_america"
+            ],
+            "sources": [
+                "britannica_mexican_revolution"
+            ]
+        },
+        {
+            "key": "chinese_revolution_1911",
+            "title": "辛亥革命",
+            "title_en": "Chinese Revolution of 1911",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1911,
+            "precision": "year",
+            "location_name": "武汉",
+            "lat": 30.5928,
+            "lng": 114.3055,
+            "place": "wuhan",
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "武昌起义引发全国响应，清朝覆灭、中华民国建立。",
+            "detail": "1911年10月10日武昌起义爆发，各省相继独立，1912年中华民国成立，清帝退位，结束两千余年帝制。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "sun_yatsen",
+                    "role": "革命领袖"
+                }
+            ],
+            "sources": [
+                "britannica_chinese_revolution_1911"
+            ]
+        },
+        {
+            "key": "titanic_1912",
+            "title": "泰坦尼克号沉没",
+            "title_en": "Sinking of the Titanic",
+            "type": "disaster_health",
+            "period": "world_wars",
+            "start_year": 1912,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 15,
+            "location_name": "北大西洋",
+            "lat": 41.73,
+            "lng": -49.95,
+            "representative_location": true,
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "当时最豪华客轮首航沉没，造成约1500人遇难。",
+            "detail": "1912年4月14日夜泰坦尼克号在北大西洋撞击冰山，次日凌晨沉没，救生艇不足导致大量伤亡，推动海上安全改革。",
+            "regions": [
+                "north_america",
+                "europe"
+            ],
+            "sources": [
+                "britannica_titanic"
+            ]
+        },
+        {
+            "key": "balkan_wars_1912",
+            "title": "巴尔干战争",
+            "title_en": "Balkan Wars",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1912,
+            "end_year": 1913,
+            "precision": "range",
+            "location_name": "巴尔干半岛",
+            "lat": 42,
+            "lng": 21.5,
+            "entity": "ottoman_empire",
+            "importance": 4,
+            "summary": "巴尔干国家联合击败奥斯曼，随后因领土分配再起冲突。",
+            "detail": "1912—1913年两次巴尔干战争使奥斯曼失去欧洲大部分领土，也加剧了列强在巴尔干的对抗，为一战埋下伏笔。",
+            "regions": [
+                "balkans"
+            ],
+            "sources": [
+                "britannica_balkan_wars"
+            ]
+        },
+        {
+            "key": "ww1_1914",
+            "title": "第一次世界大战",
+            "title_en": "World War I",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1914,
+            "end_year": 1918,
+            "precision": "range",
+            "location_name": "欧洲及全球",
+            "lat": 49,
+            "lng": 12,
+            "representative_location": true,
+            "entity": "german_empire",
+            "importance": 5,
+            "summary": "同盟国与协约国之间的全球战争，造成巨大伤亡与帝国解体。",
+            "detail": "1914—1918年一战主要在欧洲西线、东线、巴尔干与中东展开，新式武器与堑壕战造成空前伤亡，最终以同盟国失败告终。",
+            "regions": [
+                "europe",
+                "west_asia",
+                "north_africa"
+            ],
+            "people": [
+                {
+                    "person": "wilson",
+                    "role": "协约国领导人"
+                },
+                {
+                    "person": "lenin",
+                    "role": "俄国革命领袖"
+                }
+            ],
+            "sources": [
+                "britannica_ww1",
+                "iwm_ww1"
+            ]
+        },
+        {
+            "key": "sarajevo_1914",
+            "title": "萨拉热窝事件",
+            "title_en": "Assassination of Archduke Franz Ferdinand",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1914,
+            "precision": "day",
+            "start_month": 6,
+            "start_day": 28,
+            "location_name": "萨拉热窝",
+            "lat": 43.8563,
+            "lng": 18.4131,
+            "place": "sarajevo",
+            "entity": "austria_hungary",
+            "importance": 5,
+            "summary": "奥匈皇储斐迪南大公遇刺，成为一战导火索。",
+            "detail": "1914年6月28日，奥匈皇储斐迪南大公在萨拉热窝被塞尔维亚民族主义者刺杀，奥匈随后对塞尔维亚宣战，引发连锁反应。",
+            "regions": [
+                "balkans"
+            ],
+            "sources": [
+                "britannica_ww1"
+            ]
+        },
+        {
+            "key": "panama_canal_1914",
+            "title": "巴拿马运河通航",
+            "title_en": "Opening of the Panama Canal",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1914,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 15,
+            "location_name": "巴拿马",
+            "lat": 8.9824,
+            "lng": -79.5199,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "连接大西洋与太平洋的运河通航，改变全球航运格局。",
+            "detail": "1914年8月15日巴拿马运河正式通航，使美国东西海岸与全球航线大幅缩短，强化美国在拉美的战略地位。",
+            "regions": [
+                "central_america",
+                "north_america"
+            ],
+            "sources": [
+                "britannica_panama_canal"
+            ]
+        },
+        {
+            "key": "armenian_genocide_1915",
+            "title": "亚美尼亚大屠杀",
+            "title_en": "Armenian Genocide",
+            "type": "disaster_health",
+            "period": "world_wars",
+            "start_year": 1915,
+            "end_year": 1917,
+            "precision": "range",
+            "location_name": "奥斯曼帝国东部",
+            "lat": 39,
+            "lng": 42,
+            "representative_location": true,
+            "entity": "ottoman_empire",
+            "importance": 5,
+            "confidence_level": "disputed",
+            "controversy": "死亡人数与事件定性存在学术与政治争议；多国与学者认定为种族灭绝，土耳其官方长期否认该定性。",
+            "summary": "奥斯曼帝国境内亚美尼亚人遭大规模驱逐与屠杀。",
+            "detail": "1915年起奥斯曼当局将亚美尼亚人强制迁移至叙利亚沙漠，过程中大量死亡，具体死亡人数与法律定性仍有争议。",
+            "regions": [
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_armenian_genocide",
+                "un_holocaust"
+            ]
+        },
+        {
+            "key": "gallipoli_1915",
+            "title": "加里波利战役",
+            "title_en": "Gallipoli Campaign",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1915,
+            "precision": "year",
+            "location_name": "加里波利半岛",
+            "lat": 40.24,
+            "lng": 26.28,
+            "entity": "ottoman_empire",
+            "importance": 4,
+            "summary": "协约国登陆加里波利失败，奥斯曼成功防守。",
+            "detail": "1915年英法澳新联军在加里波利登陆，试图打通海峡，遭奥斯曼军顽强抵抗，最终撤退，伤亡惨重。",
+            "regions": [
+                "west_asia",
+                "balkans"
+            ],
+            "people": [
+                {
+                    "person": "ataturk",
+                    "role": "奥斯曼防线指挥官"
+                }
+            ],
+            "sources": [
+                "britannica_gallipoli"
+            ]
+        },
+        {
+            "key": "easter_rising_1916",
+            "title": "复活节起义",
+            "title_en": "Easter Rising",
+            "type": "colonial_independence",
+            "period": "world_wars",
+            "start_year": 1916,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 24,
+            "location_name": "都柏林",
+            "lat": 53.3498,
+            "lng": -6.2603,
+            "place": "dublin",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "爱尔兰共和派在都柏林起义，推动独立运动。",
+            "detail": "1916年复活节爱尔兰共和派占领都柏林邮政总局并宣布共和国，起义被镇压，但成为爱尔兰独立运动转折点。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_easter_rising"
+            ]
+        },
+        {
+            "key": "russian_revolution_1917",
+            "title": "俄国十月革命",
+            "title_en": "Russian Revolution of 1917",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1917,
+            "precision": "year",
+            "location_name": "彼得格勒",
+            "lat": 59.9343,
+            "lng": 30.3351,
+            "place": "petrograd",
+            "entity": "russian_empire",
+            "importance": 5,
+            "summary": "布尔什维克夺取政权，建立世界上第一个社会主义国家。",
+            "detail": "1917年二月革命推翻沙皇，十月革命中布尔什维克在列宁领导下夺取政权，随后建立苏维埃政权并退出一战。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "people": [
+                {
+                    "person": "lenin",
+                    "role": "革命领袖"
+                },
+                {
+                    "person": "trotsky",
+                    "role": "军事指挥"
+                }
+            ],
+            "sources": [
+                "britannica_russian_rev_1917",
+                "britannica_lenin"
+            ]
+        },
+        {
+            "key": "us_entry_ww1_1917",
+            "title": "美国参加第一次世界大战",
+            "title_en": "U.S. Entry into World War I",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1917,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 6,
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "place": "washington",
+            "entity": "usa",
+            "importance": 4,
+            "summary": "美国对德宣战，改变一战力量对比。",
+            "detail": "1917年4月6日美国对德宣战，随后派遣远征军赴欧，为协约国提供人力与物资支持。",
+            "regions": [
+                "north_america",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "wilson",
+                    "role": "总统"
+                }
+            ],
+            "sources": [
+                "britannica_ww1",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "spanish_flu_1918",
+            "title": "1918年流感大流行",
+            "title_en": "Spanish Flu Pandemic",
+            "type": "disaster_health",
+            "period": "world_wars",
+            "start_year": 1918,
+            "end_year": 1920,
+            "precision": "range",
+            "location_name": "全球",
+            "lat": 0,
+            "lng": 0,
+            "representative_location": true,
+            "importance": 5,
+            "summary": "全球性流感大流行，死亡人数估计数千万。",
+            "detail": "1918—1920年H1N1流感全球传播，估计感染数亿人、死亡数千万，与一战人员流动密切相关。",
+            "regions": [
+                "global"
+            ],
+            "sources": [
+                "britannica_spanish_flu",
+                "ourworldindata"
+            ]
+        },
+        {
+            "key": "armistice_1918",
+            "title": "第一次世界大战停战",
+            "title_en": "Armistice of 11 November 1918",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1918,
+            "precision": "day",
+            "start_month": 11,
+            "start_day": 11,
+            "location_name": "贡比涅",
+            "lat": 49.43,
+            "lng": 2.9,
+            "entity": "german_empire",
+            "importance": 5,
+            "summary": "德国签署停战协定，一战结束。",
+            "detail": "1918年11月11日德国在贡比涅森林签署停战协定，西线战斗停止，随后巴黎和会展开。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_ww1",
+                "iwm_ww1"
+            ]
+        },
+        {
+            "key": "versailles_1919",
+            "title": "《凡尔赛条约》签订",
+            "title_en": "Treaty of Versailles",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1919,
+            "precision": "day",
+            "start_month": 6,
+            "start_day": 28,
+            "location_name": "凡尔赛",
+            "lat": 48.8049,
+            "lng": 2.1204,
+            "place": "versailles",
+            "entity": "france_third_republic",
+            "importance": 5,
+            "summary": "一战战后对德和约，重划欧洲秩序并埋下二战隐患。",
+            "detail": "1919年6月28日《凡尔赛条约》签署，德国承担战争责任、割地赔款并限制军备，中国因山东问题引发五四运动。",
+            "regions": [
+                "europe",
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "wilson",
+                    "role": "美国代表"
+                },
+                {
+                    "person": "lloyd_george",
+                    "role": "英国代表"
+                },
+                {
+                    "person": "clemenceau",
+                    "role": "法国代表"
+                }
+            ],
+            "sources": [
+                "britannica_treaty_versailles"
+            ]
+        },
+        {
+            "key": "may_fourth_1919",
+            "title": "五四运动",
+            "title_en": "May Fourth Movement",
+            "type": "society_culture",
+            "period": "world_wars",
+            "start_year": 1919,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 4,
+            "location_name": "北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "place": "beijing",
+            "entity": "republic_of_china",
+            "importance": 5,
+            "summary": "北京学生抗议巴黎和会山东决议，引发全国性思想与社会运动。",
+            "detail": "1919年5月4日北京学生示威反对《凡尔赛条约》将德国在山东权益转让日本，运动扩展至全国，推动新文化运动与民族觉醒。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_may_fourth"
+            ]
+        },
+        {
+            "key": "irish_independence_1919",
+            "title": "爱尔兰独立战争",
+            "title_en": "Irish War of Independence",
+            "type": "colonial_independence",
+            "period": "world_wars",
+            "start_year": 1919,
+            "end_year": 1921,
+            "precision": "range",
+            "location_name": "都柏林",
+            "lat": 53.3498,
+            "lng": -6.2603,
+            "place": "dublin",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "爱尔兰共和军对英作战，最终签订英爱条约。",
+            "detail": "1919—1921年爱尔兰独立战争后，1921年《英爱条约》建立爱尔兰自由邦，北爱尔兰留在英国。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_easter_rising",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "league_of_nations_1920",
+            "title": "国际联盟成立",
+            "title_en": "Founding of the League of Nations",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1920,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 10,
+            "location_name": "日内瓦",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "place": "geneva",
+            "entity": "league_of_nations",
+            "importance": 5,
+            "summary": "一战后建立的首个全球性国际组织，总部设于日内瓦。",
+            "detail": "1920年1月10日国际联盟正式成立，旨在维护和平与集体安全，但美国未加入、缺乏强制力，未能阻止二战。",
+            "regions": [
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "wilson",
+                    "role": "主要倡导者"
+                }
+            ],
+            "sources": [
+                "britannica_league_of_nations",
+                "un_history"
+            ]
+        },
+        {
+            "key": "women_suffrage_us_1920",
+            "title": "美国妇女获得选举权",
+            "title_en": "Nineteenth Amendment",
+            "type": "society_culture",
+            "period": "world_wars",
+            "start_year": 1920,
+            "precision": "year",
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "place": "washington",
+            "entity": "usa",
+            "importance": 4,
+            "summary": "美国宪法第十九修正案生效，女性获得投票权。",
+            "detail": "1920年美国宪法第十九修正案获足够州批准生效，禁止因性别剥夺选举权，是妇女参政运动的重要成果。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_womens_suffrage",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "tutankhamun_1922",
+            "title": "图坦卡蒙墓被发现",
+            "title_en": "Discovery of Tutankhamun's Tomb",
+            "type": "science",
+            "period": "world_wars",
+            "start_year": 1922,
+            "precision": "year",
+            "location_name": "卢克索",
+            "lat": 25.6872,
+            "lng": 32.6396,
+            "place": "luxor",
+            "importance": 4,
+            "summary": "卡特发现图坦卡蒙墓，引发全球埃及热。",
+            "detail": "1922年霍华德·卡特在帝王谷发现图坦卡蒙墓，出土大量珍贵文物，推动埃及学与公众考古热潮。",
+            "regions": [
+                "north_africa"
+            ],
+            "sources": [
+                "britannica_tutankhamun",
+                "smithsonian"
+            ]
+        },
+        {
+            "key": "march_on_rome_1922",
+            "title": "进军罗马",
+            "title_en": "March on Rome",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1922,
+            "precision": "year",
+            "location_name": "罗马",
+            "lat": 41.9028,
+            "lng": 12.4964,
+            "place": "rome",
+            "entity": "kingdom_of_italy",
+            "importance": 4,
+            "summary": "墨索里尼法西斯党夺取政权。",
+            "detail": "1922年10月墨索里尼组织法西斯民兵向罗马进军，国王任命其为首相，意大利法西斯政权由此建立。",
+            "regions": [
+                "southern_europe"
+            ],
+            "people": [
+                {
+                    "person": "mussolini",
+                    "role": "法西斯领袖"
+                }
+            ],
+            "sources": [
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "turkish_independence_1923",
+            "title": "土耳其独立战争与共和国建立",
+            "title_en": "Turkish War of Independence",
+            "type": "colonial_independence",
+            "period": "world_wars",
+            "start_year": 1919,
+            "end_year": 1923,
+            "precision": "range",
+            "location_name": "安卡拉",
+            "lat": 39.9334,
+            "lng": 32.8597,
+            "place": "ankara",
+            "entity": "republic_of_turkey",
+            "importance": 5,
+            "summary": "凯末尔领导土耳其民族运动，击败外国占领并建立共和国。",
+            "detail": "1919—1923年凯末尔领导土耳其民族运动，击退希腊与协约国军队，1923年建立土耳其共和国并推行世俗化改革。",
+            "regions": [
+                "west_asia"
+            ],
+            "people": [
+                {
+                    "person": "ataturk",
+                    "role": "运动领袖"
+                }
+            ],
+            "sources": [
+                "britannica_ataturk"
+            ]
+        },
+        {
+            "key": "hyperinflation_1923",
+            "title": "德国恶性通货膨胀",
+            "title_en": "German Hyperinflation",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1923,
+            "precision": "year",
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "place": "berlin",
+            "entity": "weimar_republic",
+            "importance": 4,
+            "summary": "魏玛德国货币崩溃，储蓄被清零，社会动荡加剧。",
+            "detail": "1923年德国为支付赔款大量印钞，马克急剧贬值，物价飞涨，中产阶层受损，极端政治力量得势。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_great_depression"
+            ]
+        },
+        {
+            "key": "penicillin_1928",
+            "title": "青霉素发现",
+            "title_en": "Discovery of Penicillin",
+            "type": "science",
+            "period": "world_wars",
+            "start_year": 1928,
+            "precision": "year",
+            "location_name": "伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "place": "london",
+            "entity": "uk_gb_ireland",
+            "importance": 5,
+            "summary": "弗莱明发现青霉素，开启抗生素时代。",
+            "detail": "1928年弗莱明观察到青霉菌抑制细菌生长，后续研究使青霉素成为大规模临床应用的第一种抗生素。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "fleming",
+                    "role": "发现者"
+                }
+            ],
+            "sources": [
+                "britannica_fleming",
+                "britannica_penicillin"
+            ]
+        },
+        {
+            "key": "great_depression_1929",
+            "title": "大萧条",
+            "title_en": "Great Depression",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1929,
+            "end_year": 1939,
+            "precision": "range",
+            "location_name": "纽约",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "place": "new_york",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "1929年股灾引发全球性经济危机。",
+            "detail": "1929年10月纽约股市崩盘，随后银行倒闭、失业激增并蔓延全球，推动贸易保护主义与极端政治运动。",
+            "regions": [
+                "north_america",
+                "europe",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "fdr",
+                    "role": "美国应对危机总统"
+                }
+            ],
+            "sources": [
+                "britannica_great_depression"
+            ]
+        },
+        {
+            "key": "salt_march_1930",
+            "title": "甘地食盐进军",
+            "title_en": "Salt March",
+            "type": "society_culture",
+            "period": "world_wars",
+            "start_year": 1930,
+            "precision": "day",
+            "start_month": 3,
+            "start_day": 12,
+            "end_year": 1930,
+            "location_name": "丹迪",
+            "lat": 20.887,
+            "lng": 72.797,
+            "place": "dandi",
+            "entity": "british_raj",
+            "importance": 5,
+            "summary": "甘地领导非暴力抗税运动，推动印度独立。",
+            "detail": "1930年甘地率众步行至丹迪海边自制食盐，抗议英国盐税，运动获得广泛响应，提升印度独立运动国际影响。",
+            "regions": [
+                "south_asia"
+            ],
+            "people": [
+                {
+                    "person": "gandhi",
+                    "role": "运动领袖"
+                }
+            ],
+            "sources": [
+                "britannica_salt_march",
+                "britannica_gandhi"
+            ]
+        },
+        {
+            "key": "manchurian_incident_1931",
+            "title": "九一八事变",
+            "title_en": "Mukden Incident",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1931,
+            "precision": "day",
+            "start_month": 9,
+            "start_day": 18,
+            "location_name": "沈阳",
+            "lat": 41.8057,
+            "lng": 123.4315,
+            "entity": "empire_of_japan",
+            "importance": 5,
+            "summary": "日本关东军制造事端并占领中国东北。",
+            "detail": "1931年9月18日日本关东军炸毁南满铁路并嫁祸中国军队，随后占领东北，1932年扶植伪满洲国。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_second_sino_japanese_war"
+            ]
+        },
+        {
+            "key": "hitler_chancellor_1933",
+            "title": "希特勒出任德国总理",
+            "title_en": "Hitler Becomes Chancellor",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1933,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 30,
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "place": "berlin",
+            "entity": "nazi_germany",
+            "importance": 5,
+            "summary": "希特勒被任命为总理，纳粹党迅速建立独裁统治。",
+            "detail": "1933年1月30日希特勒出任德国总理，随后通过国会纵火案与授权法取缔反对派，建立纳粹独裁。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "hitler",
+                    "role": "纳粹领袖"
+                }
+            ],
+            "sources": [
+                "britannica_hitler"
+            ]
+        },
+        {
+            "key": "new_deal_1933",
+            "title": "罗斯福新政",
+            "title_en": "New Deal",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1933,
+            "precision": "year",
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "place": "washington",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国以大规模公共工程与社会保障应对大萧条。",
+            "detail": "1933年起罗斯福推行新政，通过银行改革、公共工程、社会保障与劳工立法缓解危机，重塑美国联邦政府角色。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "fdr",
+                    "role": "推行者"
+                }
+            ],
+            "sources": [
+                "britannica_new_deal"
+            ]
+        },
+        {
+            "key": "long_march_1934",
+            "title": "中国工农红军长征",
+            "title_en": "The Long March",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1934,
+            "end_year": 1935,
+            "precision": "range",
+            "location_name": "中国西南至陕北",
+            "lat": 36.5853,
+            "lng": 109.4898,
+            "representative_location": true,
+            "entity": "republic_of_china",
+            "importance": 5,
+            "summary": "红军突围转移至陕北，成为中共发展的重要转折。",
+            "detail": "1934—1935年中央红军从江西突围，历经长途行军与战斗到达陕北，保存了核心力量并确立毛泽东的领导地位。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "mao",
+                    "role": "领导人"
+                }
+            ],
+            "sources": [
+                "britannica_long_march",
+                "britannica_mao"
+            ]
+        },
+        {
+            "key": "italy_ethiopia_1935",
+            "title": "意大利侵略埃塞俄比亚",
+            "title_en": "Second Italo-Ethiopian War",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1935,
+            "end_year": 1936,
+            "precision": "range",
+            "location_name": "亚的斯亚贝巴",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "place": "addis_ababa",
+            "entity": "kingdom_of_italy",
+            "importance": 4,
+            "summary": "意大利入侵并占领埃塞俄比亚，暴露国际联盟无力。",
+            "detail": "1935年意大利入侵埃塞俄比亚，1936年占领亚的斯亚贝巴，国际联盟制裁有限，埃塞俄比亚皇帝流亡。",
+            "regions": [
+                "east_africa"
+            ],
+            "people": [
+                {
+                    "person": "mussolini",
+                    "role": "发动者"
+                },
+                {
+                    "person": "haile_selassie",
+                    "role": "埃塞俄比亚皇帝"
+                }
+            ],
+            "sources": [
+                "britannica_italo_ethiopian_war"
+            ]
+        },
+        {
+            "key": "spanish_civil_war_1936",
+            "title": "西班牙内战",
+            "title_en": "Spanish Civil War",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1936,
+            "end_year": 1939,
+            "precision": "range",
+            "location_name": "马德里",
+            "lat": 40.4168,
+            "lng": -3.7038,
+            "place": "madrid",
+            "entity": "spanish_republic",
+            "importance": 5,
+            "summary": "共和派与佛朗哥国民军内战，成为二战前国际对抗缩影。",
+            "detail": "1936—1939年西班牙内战爆发，德意支持佛朗哥，苏联与国际纵队支持共和国，最终佛朗哥获胜并建立独裁。",
+            "regions": [
+                "southern_europe"
+            ],
+            "people": [
+                {
+                    "person": "franco",
+                    "role": "国民军领袖"
+                },
+                {
+                    "person": "picasso",
+                    "role": "反战艺术家"
+                }
+            ],
+            "sources": [
+                "britannica_spanish_civil_war"
+            ]
+        },
+        {
+            "key": "sino_japanese_war_1937",
+            "title": "中国人民抗日战争全面爆发",
+            "title_en": "Second Sino-Japanese War",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1937,
+            "end_year": 1945,
+            "precision": "range",
+            "location_name": "南京",
+            "lat": 32.0603,
+            "lng": 118.7969,
+            "place": "nanjing",
+            "entity": "republic_of_china",
+            "importance": 5,
+            "summary": "卢沟桥事变后中日全面战争，成为二战亚洲主战场。",
+            "detail": "1937年7月7日卢沟桥事变后中日全面开战，同年12月南京陷落并发生大屠杀，中国坚持长期抗战至1945年。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "chiang",
+                    "role": "中国最高统帅"
+                },
+                {
+                    "person": "mao",
+                    "role": "中共领导人"
+                }
+            ],
+            "sources": [
+                "britannica_second_sino_japanese_war"
+            ]
+        },
+        {
+            "key": "munich_agreement_1938",
+            "title": "《慕尼黑协定》",
+            "title_en": "Munich Agreement",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1938,
+            "precision": "day",
+            "start_month": 9,
+            "start_day": 30,
+            "location_name": "慕尼黑",
+            "lat": 48.1351,
+            "lng": 11.582,
+            "place": "munich",
+            "entity": "nazi_germany",
+            "importance": 5,
+            "summary": "英法绥靖德国，割让捷克斯洛伐克苏台德区。",
+            "detail": "1938年9月英法德意签订《慕尼黑协定》，将苏台德区割让德国，绥靖政策达到顶点，并未阻止战争。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "hitler",
+                    "role": "德国元首"
+                },
+                {
+                    "person": "churchill",
+                    "role": "批评绥靖的英国政治家"
+                }
+            ],
+            "sources": [
+                "britannica_munich_agreement"
+            ]
+        },
+        {
+            "key": "kristallnacht_1938",
+            "title": "水晶之夜",
+            "title_en": "Kristallnacht",
+            "type": "society_culture",
+            "period": "world_wars",
+            "start_year": 1938,
+            "precision": "day",
+            "start_month": 11,
+            "start_day": 9,
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "place": "berlin",
+            "entity": "nazi_germany",
+            "importance": 5,
+            "summary": "纳粹组织反犹暴动，标志对犹太人迫害全面升级。",
+            "detail": "1938年11月9—10日纳粹煽动对犹太人的暴力袭击，大量 synagogue、商铺与住宅被毁，数万犹太人被逮捕。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "hitler",
+                    "role": "纳粹领导人"
+                }
+            ],
+            "sources": [
+                "britannica_kristallnacht",
+                "ushmm_holocaust"
+            ]
+        },
+        {
+            "key": "ww2_1939",
+            "title": "第二次世界大战",
+            "title_en": "World War II",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1939,
+            "end_year": 1945,
+            "precision": "range",
+            "location_name": "欧洲、亚洲与全球",
+            "lat": 50,
+            "lng": 15,
+            "representative_location": true,
+            "entity": "nazi_germany",
+            "importance": 5,
+            "summary": "人类历史上规模最大的战争，造成数千万人死亡。",
+            "detail": "1939年德国入侵波兰引发二战，战争蔓延至欧洲、北非、亚洲与太平洋，1945年轴心国战败，联合国成立。",
+            "regions": [
+                "europe",
+                "east_asia",
+                "southeast_asia",
+                "north_africa",
+                "pacific_islands"
+            ],
+            "people": [
+                {
+                    "person": "hitler",
+                    "role": "德国元首"
+                },
+                {
+                    "person": "churchill",
+                    "role": "英国首相"
+                },
+                {
+                    "person": "fdr",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "stalin",
+                    "role": "苏联领导人"
+                },
+                {
+                    "person": "hirohito",
+                    "role": "日本天皇"
+                }
+            ],
+            "sources": [
+                "britannica_ww2",
+                "iwm_ww2"
+            ]
+        },
+        {
+            "key": "dunkirk_1940",
+            "title": "敦刻尔克大撤退",
+            "title_en": "Dunkirk Evacuation",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1940,
+            "precision": "range",
+            "start_month": 5,
+            "end_year": 1940,
+            "end_month": 6,
+            "location_name": "敦刻尔克",
+            "lat": 51.0344,
+            "lng": 2.3768,
+            "place": "dunkirk",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "英法联军从敦刻尔克撤回英国，保存有生力量。",
+            "detail": "1940年5—6月英法联军在敦刻尔克被围，通过大规模海上撤退撤回约33万人，虽损失装备但保存了兵力。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "churchill",
+                    "role": "英国首相"
+                }
+            ],
+            "sources": [
+                "britannica_dunkirk",
+                "iwm_ww2"
+            ]
+        },
+        {
+            "key": "pearl_harbor_1941",
+            "title": "珍珠港事件",
+            "title_en": "Attack on Pearl Harbor",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1941,
+            "precision": "day",
+            "start_month": 12,
+            "start_day": 7,
+            "location_name": "珍珠港",
+            "lat": 21.364,
+            "lng": -157.95,
+            "place": "pearl_harbor",
+            "entity": "empire_of_japan",
+            "importance": 5,
+            "summary": "日本袭击美国海军基地，美国正式参加二战。",
+            "detail": "1941年12月7日日本海军偷袭珍珠港，重创美国太平洋舰队，次日美国对日宣战，二战扩展为全球战争。",
+            "regions": [
+                "pacific_islands",
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "tojo",
+                    "role": "日本首相"
+                },
+                {
+                    "person": "fdr",
+                    "role": "美国总统"
+                }
+            ],
+            "sources": [
+                "britannica_pearl_harbor"
+            ]
+        },
+        {
+            "key": "holocaust_1941",
+            "title": "纳粹大屠杀",
+            "title_en": "The Holocaust",
+            "type": "disaster_health",
+            "period": "world_wars",
+            "start_year": 1941,
+            "end_year": 1945,
+            "precision": "range",
+            "location_name": "欧洲德占区",
+            "lat": 50.0343,
+            "lng": 19.1789,
+            "representative_location": true,
+            "entity": "nazi_germany",
+            "importance": 5,
+            "summary": "纳粹德国系统性屠杀约六百万犹太人及数百万其他群体。",
+            "detail": "1941—1945年纳粹实施“最终解决方案”，在集中营与灭绝营系统性杀害犹太人、罗姆人、残障者等，约六百万人遇难。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "hitler",
+                    "role": "决策者"
+                }
+            ],
+            "sources": [
+                "britannica_holocaust",
+                "un_holocaust",
+                "ushmm_holocaust"
+            ]
+        },
+        {
+            "key": "stalingrad_1942",
+            "title": "斯大林格勒战役",
+            "title_en": "Battle of Stalingrad",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1942,
+            "end_year": 1943,
+            "precision": "range",
+            "location_name": "斯大林格勒",
+            "lat": 48.708,
+            "lng": 44.5133,
+            "place": "stalingrad",
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "苏军围歼德军第六集团军，成为二战东线转折点。",
+            "detail": "1942—1943年苏德在斯大林格勒展开惨烈巷战，苏军反包围并俘获德军第六集团军，东线战略主动权转向苏联。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "people": [
+                {
+                    "person": "stalin",
+                    "role": "苏联领导人"
+                },
+                {
+                    "person": "hitler",
+                    "role": "德国元首"
+                }
+            ],
+            "sources": [
+                "britannica_stalingrad",
+                "iwm_ww2"
+            ]
+        },
+        {
+            "key": "d_day_1944",
+            "title": "诺曼底登陆",
+            "title_en": "D-Day",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1944,
+            "precision": "day",
+            "start_month": 6,
+            "start_day": 6,
+            "location_name": "诺曼底",
+            "lat": 49.4144,
+            "lng": -0.832,
+            "place": "normandy",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "盟军在诺曼底登陆，开辟西欧第二战场。",
+            "detail": "1944年6月6日盟军在诺曼底实施大规模两栖登陆，随后解放法国并推进至德国边境，加速纳粹德国崩溃。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "eisenhower",
+                    "role": "盟军最高统帅"
+                }
+            ],
+            "sources": [
+                "britannica_d_day",
+                "iwm_ww2"
+            ]
+        },
+        {
+            "key": "bretton_woods_1944",
+            "title": "布雷顿森林会议",
+            "title_en": "Bretton Woods Conference",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1944,
+            "precision": "range",
+            "start_month": 7,
+            "end_year": 1944,
+            "end_month": 7,
+            "location_name": "布雷顿森林",
+            "lat": 44.2573,
+            "lng": -71.4409,
+            "place": "bretton_woods",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "确立战后国际货币体系，建立IMF与世界银行。",
+            "detail": "1944年7月布雷顿森林会议确立美元与黄金挂钩、其他货币与美元挂钩的体系，并决定成立国际货币基金组织与世界银行。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "keynes",
+                    "role": "英国代表"
+                }
+            ],
+            "sources": [
+                "britannica_bretton_woods",
+                "worldbank_history",
+                "imf_history"
+            ]
+        },
+        {
+            "key": "yalta_1945",
+            "title": "雅尔塔会议",
+            "title_en": "Yalta Conference",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1945,
+            "precision": "range",
+            "start_month": 2,
+            "end_year": 1945,
+            "end_month": 2,
+            "location_name": "雅尔塔",
+            "lat": 44.4952,
+            "lng": 34.1663,
+            "place": "yalta",
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "美英苏首脑商定战后秩序，影响冷战格局。",
+            "detail": "1945年2月罗斯福、丘吉尔、斯大林在雅尔塔会晤，讨论德国占领、联合国与东欧安排，奠定战后两极格局基础。",
+            "regions": [
+                "eastern_europe",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "fdr",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "churchill",
+                    "role": "英国首相"
+                },
+                {
+                    "person": "stalin",
+                    "role": "苏联领导人"
+                }
+            ],
+            "sources": [
+                "britannica_yalta"
+            ]
+        },
+        {
+            "key": "hiroshima_1945",
+            "title": "广岛与长崎原子弹轰炸",
+            "title_en": "Atomic Bombings of Hiroshima and Nagasaki",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1945,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 6,
+            "end_year": 1945,
+            "end_month": 8,
+            "end_day": 9,
+            "location_name": "广岛与长崎",
+            "lat": 34.3853,
+            "lng": 132.4553,
+            "place": "hiroshima",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国对日本城市投放原子弹，促成日本投降。",
+            "detail": "1945年8月6日与9日美国分别在广岛、长崎投放原子弹，造成巨大伤亡，8月15日日本宣布投降，二战结束。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "truman",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "hirohito",
+                    "role": "日本天皇"
+                }
+            ],
+            "sources": [
+                "britannica_hiroshima"
+            ]
+        },
+        {
+            "key": "un_founding_1945",
+            "title": "联合国成立",
+            "title_en": "Founding of the United Nations",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1945,
+            "precision": "day",
+            "start_month": 10,
+            "start_day": 24,
+            "location_name": "旧金山",
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "place": "san_francisco",
+            "importance": 5,
+            "summary": "《联合国宪章》生效，联合国正式成立。",
+            "detail": "1945年6月《联合国宪章》在旧金山签署，10月24日生效，联合国正式成立，总部设于纽约。",
+            "regions": [
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "truman",
+                    "role": "美国总统"
+                }
+            ],
+            "sources": [
+                "un_history",
+                "un_charter"
+            ]
+        },
+        {
+            "key": "potsdam_1945",
+            "title": "波茨坦会议",
+            "title_en": "Potsdam Conference",
+            "type": "international",
+            "period": "world_wars",
+            "start_year": 1945,
+            "precision": "range",
+            "start_month": 7,
+            "end_year": 1945,
+            "end_month": 8,
+            "location_name": "波茨坦",
+            "lat": 52.4009,
+            "lng": 13.0591,
+            "place": "potsdam",
+            "entity": "soviet_union",
+            "importance": 4,
+            "summary": "美英苏首脑确定对德占领与战后安排。",
+            "detail": "1945年7—8月波茨坦会议确定德国非军事化、去纳粹化与分区占领，并讨论日本投降条件，冷战分歧开始显现。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "truman",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "stalin",
+                    "role": "苏联领导人"
+                },
+                {
+                    "person": "churchill",
+                    "role": "英国首相"
+                }
+            ],
+            "sources": [
+                "britannica_ww2"
+            ]
+        },
+        {
+            "key": "indonesian_independence_1945",
+            "title": "印度尼西亚宣布独立",
+            "title_en": "Indonesian Independence",
+            "type": "colonial_independence",
+            "period": "world_wars",
+            "start_year": 1945,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 17,
+            "location_name": "雅加达",
+            "lat": -6.2088,
+            "lng": 106.8456,
+            "place": "jakarta",
+            "entity": "dutch_east_indies",
+            "importance": 4,
+            "summary": "苏加诺宣布印尼独立，随后与荷兰进行独立战争。",
+            "detail": "1945年8月17日苏加诺宣布印度尼西亚独立，荷兰试图恢复殖民统治，经四年战争与外交谈判，1949年荷兰承认印尼主权。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "women_suffrage_uk_1918",
+            "title": "英国妇女获得选举权",
+            "title_en": "Representation of the People Act 1918",
+            "type": "society_culture",
+            "period": "world_wars",
+            "start_year": 1918,
+            "precision": "year",
+            "location_name": "伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "place": "london",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "英国部分女性获得投票权，1928年实现平等选举权。",
+            "detail": "1918年英国通过《人民代表法》，30岁以上符合财产条件的女性获得投票权，1928年女性选举权年龄降至21岁。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_womens_suffrage",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "norway_independence_1905",
+            "title": "挪威独立",
+            "title_en": "Dissolution of the Union between Norway and Sweden",
+            "type": "colonial_independence",
+            "period": "world_wars",
+            "start_year": 1905,
+            "precision": "year",
+            "location_name": "奥斯陆",
+            "lat": 59.9139,
+            "lng": 10.7522,
+            "importance": 3,
+            "summary": "挪威和平脱离瑞典联合王国，成为独立君主国。",
+            "detail": "1905年挪威经公投脱离瑞典联合，丹麦王子卡尔继位为哈康七世，挪威成为独立国家。",
+            "regions": [
+                "northern_europe"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "ford_assembly_line_1913",
+            "title": "福特移动装配线",
+            "title_en": "Ford Moving Assembly Line",
+            "type": "economy",
+            "period": "world_wars",
+            "start_year": 1913,
+            "precision": "year",
+            "location_name": "底特律",
+            "lat": 42.3314,
+            "lng": -83.0458,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "移动装配线大幅提高生产效率，推动大规模生产模式。",
+            "detail": "1913年福特在高地公园工厂启用移动装配线，T型车装配时间大幅缩短，推动现代大规模工业生产。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_model_t"
+            ]
+        },
+        {
+            "key": "egyptian_revolution_1919",
+            "title": "埃及1919年革命",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1919,
+            "start_month": 3,
+            "end_year": 1919,
+            "end_month": 4,
+            "precision": "range",
+            "location_name": "埃及开罗",
+            "lat": 30.0444,
+            "lng": 31.2357,
+            "importance": 4,
+            "summary": "埃及民众与民族主义者发动反英抗议，推动埃及独立进程。",
+            "detail": "1919年埃及因英国逮捕民族主义领袖爆发全国性抗议与罢工，英国镇压未能平息运动，1922年埃及获得名义独立，华夫脱党成为民族运动核心。",
+            "regions": [
+                "north_africa"
+            ],
+            "sources": [
+                "archives_uk",
+                "un_history"
+            ]
+        },
+        {
+            "key": "amritsar_massacre_1919",
+            "title": "阿姆利则惨案",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1919,
+            "start_month": 4,
+            "start_day": 13,
+            "precision": "day",
+            "location_name": "印度阿姆利则",
+            "lat": 31.634,
+            "lng": 74.8723,
+            "importance": 4,
+            "summary": "英军向集会民众开枪，造成数百人死亡，激化印度反殖民运动。",
+            "detail": "1919年4月13日英军在阿姆利则贾利安瓦拉巴格向集会民众开枪，造成大量伤亡，事件激起印度全国愤怒，推动甘地领导的非暴力不合作运动。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_amritsar",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "chaco_war_1932",
+            "title": "查科战争",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1932,
+            "start_month": 9,
+            "end_year": 1935,
+            "end_month": 6,
+            "precision": "range",
+            "location_name": "南美洲格兰查科地区",
+            "lat": -22,
+            "lng": -60,
+            "representative_location": true,
+            "importance": 3,
+            "summary": "玻利维亚与巴拉圭争夺查科地区，巴拉圭最终获胜。",
+            "detail": "1932—1935年玻利维亚与巴拉圭为争夺格兰查科地区爆发战争，两国均付出沉重代价，1938年和平条约将大部分争议地区划归巴拉圭。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_chaco_war"
+            ]
+        },
+        {
+            "key": "brazil_revolution_1930",
+            "title": "巴西1930年革命",
+            "type": "politics",
+            "period": "world_wars",
+            "start_year": 1930,
+            "start_month": 10,
+            "end_year": 1930,
+            "end_month": 11,
+            "precision": "range",
+            "location_name": "巴西里约热内卢",
+            "lat": -22.9068,
+            "lng": -43.1729,
+            "importance": 3,
+            "summary": "热图利奥·瓦加斯夺取政权，开启巴西现代化与中央集权时期。",
+            "detail": "1930年巴西选举争议引发军事政变，瓦加斯就任总统，结束旧共和国寡头政治，推动工业化、劳工立法与国家干预经济。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_brazil"
+            ]
+        },
+        {
+            "key": "ethiopia_liberation_1941",
+            "title": "埃塞俄比亚光复",
+            "type": "war",
+            "period": "world_wars",
+            "start_year": 1941,
+            "start_month": 1,
+            "end_year": 1941,
+            "end_month": 5,
+            "precision": "range",
+            "location_name": "埃塞俄比亚亚的斯亚贝巴",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "importance": 4,
+            "summary": "埃塞俄比亚与盟军击败意大利占领军，海尔·塞拉西复位。",
+            "detail": "1941年埃塞俄比亚爱国力量与英联邦军队反攻，意大利军队投降，海尔·塞拉西返回亚的斯亚贝巴复位，结束了1936年以来的意大利占领。",
+            "regions": [
+                "east_africa"
+            ],
+            "sources": [
+                "britannica_italo_ethiopian_war",
+                "archives_uk"
+            ]
+        }
+    ],
+    "relations": [
+        {
+            "from": "person:lenin",
+            "to": "event:russian_revolution_1917",
+            "type": "participated_in",
+            "description": "列宁领导十月革命"
+        },
+        {
+            "from": "person:trotsky",
+            "to": "event:russian_revolution_1917",
+            "type": "participated_in",
+            "description": "托洛茨基参与指挥十月革命"
+        },
+        {
+            "from": "person:hitler",
+            "to": "event:ww2_1939",
+            "type": "participated_in",
+            "description": "希特勒发动并领导纳粹德国作战"
+        },
+        {
+            "from": "person:churchill",
+            "to": "event:ww2_1939",
+            "type": "participated_in",
+            "description": "丘吉尔领导英国战时政府"
+        },
+        {
+            "from": "person:fdr",
+            "to": "event:ww2_1939",
+            "type": "participated_in",
+            "description": "罗斯福领导美国参战"
+        },
+        {
+            "from": "person:stalin",
+            "to": "event:stalingrad_1942",
+            "type": "participated_in",
+            "description": "斯大林领导苏联军民"
+        },
+        {
+            "from": "person:eisenhower",
+            "to": "event:d_day_1944",
+            "type": "participated_in",
+            "description": "艾森豪威尔任盟军最高统帅"
+        },
+        {
+            "from": "person:truman",
+            "to": "event:hiroshima_1945",
+            "type": "participated_in",
+            "description": "杜鲁门批准使用原子弹"
+        },
+        {
+            "from": "person:hirohito",
+            "to": "event:hiroshima_1945",
+            "type": "participated_in",
+            "description": "昭和天皇决定日本投降"
+        },
+        {
+            "from": "person:gandhi",
+            "to": "event:salt_march_1930",
+            "type": "participated_in",
+            "description": "甘地领导食盐进军"
+        },
+        {
+            "from": "person:sun_yatsen",
+            "to": "event:chinese_revolution_1911",
+            "type": "participated_in",
+            "description": "孙中山领导辛亥革命"
+        },
+        {
+            "from": "person:mao",
+            "to": "event:long_march_1934",
+            "type": "participated_in",
+            "description": "毛泽东参与领导长征"
+        },
+        {
+            "from": "person:ataturk",
+            "to": "event:turkish_independence_1923",
+            "type": "participated_in",
+            "description": "凯末尔领导土耳其独立战争"
+        },
+        {
+            "from": "person:mussolini",
+            "to": "event:march_on_rome_1922",
+            "type": "participated_in",
+            "description": "墨索里尼发动进军罗马"
+        },
+        {
+            "from": "person:franco",
+            "to": "event:spanish_civil_war_1936",
+            "type": "participated_in",
+            "description": "佛朗哥领导国民军"
+        },
+        {
+            "from": "person:fleming",
+            "to": "event:penicillin_1928",
+            "type": "participated_in",
+            "description": "弗莱明发现青霉素"
+        },
+        {
+            "from": "person:einstein",
+            "to": "event:special_relativity_1905",
+            "type": "participated_in",
+            "description": "爱因斯坦提出狭义相对论"
+        },
+        {
+            "from": "person:wilson",
+            "to": "event:league_of_nations_1920",
+            "type": "participated_in",
+            "description": "威尔逊倡导国际联盟"
+        },
+        {
+            "from": "person:keynes",
+            "to": "event:bretton_woods_1944",
+            "type": "participated_in",
+            "description": "凯恩斯参与布雷顿森林体系设计"
+        },
+        {
+            "from": "person:haile_selassie",
+            "to": "event:italy_ethiopia_1935",
+            "type": "participated_in",
+            "description": "海尔·塞拉西领导抗意战争"
+        },
+        {
+            "from": "person:chiang",
+            "to": "event:sino_japanese_war_1937",
+            "type": "participated_in",
+            "description": "蒋介石任中国战区最高统帅"
+        },
+        {
+            "from": "person:mao",
+            "to": "event:sino_japanese_war_1937",
+            "type": "participated_in",
+            "description": "毛泽东领导中共敌后抗战"
+        },
+        {
+            "from": "event:ww1_1914",
+            "to": "place:sarajevo",
+            "type": "associated_with",
+            "description": "萨拉热窝事件是一战导火索"
+        },
+        {
+            "from": "event:pearl_harbor_1941",
+            "to": "place:pearl_harbor",
+            "type": "occurred_at",
+            "description": "珍珠港事件发生地"
+        },
+        {
+            "from": "event:hiroshima_1945",
+            "to": "place:hiroshima",
+            "type": "occurred_at",
+            "description": "原子弹投放地"
+        },
+        {
+            "from": "event:d_day_1944",
+            "to": "place:normandy",
+            "type": "occurred_at",
+            "description": "诺曼底登陆地"
+        },
+        {
+            "from": "event:un_founding_1945",
+            "to": "place:san_francisco",
+            "type": "occurred_at",
+            "description": "联合国制宪会议举办地"
+        },
+        {
+            "from": "event:bretton_woods_1944",
+            "to": "place:bretton_woods",
+            "type": "occurred_at",
+            "description": "布雷顿森林会议举办地"
+        }
+    ]
+}

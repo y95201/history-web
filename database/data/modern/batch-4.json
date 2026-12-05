@@ -1,0 +1,4393 @@
+{
+    "_meta": {
+        "batch": 4,
+        "range": "1981-2024"
+    },
+    "sources": [
+        {
+            "key": "britannica_personal_computer",
+            "title": "Encyclopaedia Britannica: Personal Computer",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/technology/personal-computer",
+            "access_notes": "核对个人电脑发展"
+        },
+        {
+            "key": "britannica_aids",
+            "title": "Encyclopaedia Britannica: AIDS",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/AIDS",
+            "access_notes": "核对艾滋病发现与流行"
+        },
+        {
+            "key": "britannica_falklands_war",
+            "title": "Encyclopaedia Britannica: Falklands War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Falklands-War",
+            "access_notes": "核对马岛战争时间线"
+        },
+        {
+            "key": "britannica_bhopal",
+            "title": "Encyclopaedia Britannica: Bhopal Disaster",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Bhopal-disaster",
+            "access_notes": "核对博帕尔事故"
+        },
+        {
+            "key": "britannica_chernobyl",
+            "title": "Encyclopaedia Britannica: Chernobyl Disaster",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Chernobyl-disaster",
+            "access_notes": "核对切尔诺贝利事故"
+        },
+        {
+            "key": "britannica_challenger",
+            "title": "Encyclopaedia Britannica: Challenger Disaster",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Challenger-disaster",
+            "access_notes": "核对挑战者号事故"
+        },
+        {
+            "key": "britannica_people_power",
+            "title": "Encyclopaedia Britannica: People Power Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/People-Power-Revolution",
+            "access_notes": "核对菲律宾人民力量革命"
+        },
+        {
+            "key": "britannica_inf_treaty",
+            "title": "Encyclopaedia Britannica: Intermediate-Range Nuclear Forces Treaty",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Intermediate-Range-Nuclear-Forces-Treaty",
+            "access_notes": "核对中导条约"
+        },
+        {
+            "key": "britannica_montreal_protocol",
+            "title": "Encyclopaedia Britannica: Montreal Protocol",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Montreal-Protocol",
+            "access_notes": "核对蒙特利尔议定书"
+        },
+        {
+            "key": "britannica_iran_iraq_war",
+            "title": "Encyclopaedia Britannica: Iran-Iraq War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Iran-Iraq-War",
+            "access_notes": "核对两伊战争"
+        },
+        {
+            "key": "britannica_tiananmen",
+            "title": "Encyclopaedia Britannica: Tiananmen Square Incident",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Tiananmen-Square-incident",
+            "access_notes": "核对1989年北京事件的不同记述"
+        },
+        {
+            "key": "britannica_yugoslavia",
+            "title": "Encyclopaedia Britannica: Yugoslavia",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Yugoslavia-former-federated-nation-1929-2003",
+            "access_notes": "核对南斯拉夫解体"
+        },
+        {
+            "key": "britannica_tim_berners_lee",
+            "title": "Encyclopaedia Britannica: Tim Berners-Lee",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Tim-Berners-Lee",
+            "access_notes": "核对万维网发明"
+        },
+        {
+            "key": "britannica_oslo_accords",
+            "title": "Encyclopaedia Britannica: Oslo Accords",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Oslo-Accords",
+            "access_notes": "核对奥斯陆协议"
+        },
+        {
+            "key": "britannica_nafta",
+            "title": "Encyclopaedia Britannica: North American Free Trade Agreement",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/North-American-Free-Trade-Agreement",
+            "access_notes": "核对北美自由贸易协定"
+        },
+        {
+            "key": "britannica_srebrenica",
+            "title": "Encyclopaedia Britannica: Srebrenica Massacre",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Srebrenica-massacre",
+            "access_notes": "核对斯雷布雷尼察事件"
+        },
+        {
+            "key": "britannica_kobe_earthquake",
+            "title": "Encyclopaedia Britannica: Kobe Earthquake of 1995",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Kobe-earthquake-of-1995",
+            "access_notes": "核对阪神大地震"
+        },
+        {
+            "key": "britannica_hong_kong",
+            "title": "Encyclopaedia Britannica: Hong Kong",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Hong-Kong",
+            "access_notes": "核对香港回归"
+        },
+        {
+            "key": "britannica_kyoto_protocol",
+            "title": "Encyclopaedia Britannica: Kyoto Protocol",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Kyoto-Protocol",
+            "access_notes": "核对京都议定书"
+        },
+        {
+            "key": "britannica_dolly",
+            "title": "Encyclopaedia Britannica: Dolly (Cloned Sheep)",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Dolly-cloned-sheep",
+            "access_notes": "核对克隆羊多莉"
+        },
+        {
+            "key": "britannica_google",
+            "title": "Encyclopaedia Britannica: Google Inc.",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Google-Inc",
+            "access_notes": "核对谷歌成立"
+        },
+        {
+            "key": "britannica_kosovo",
+            "title": "Encyclopaedia Britannica: Kosovo",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Kosovo",
+            "access_notes": "核对科索沃战争"
+        },
+        {
+            "key": "britannica_euro",
+            "title": "Encyclopaedia Britannica: Euro",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/money/euro",
+            "access_notes": "核对欧元启用"
+        },
+        {
+            "key": "britannica_human_genome",
+            "title": "Encyclopaedia Britannica: Human Genome Project",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/Human-Genome-Project",
+            "access_notes": "核对人类基因组计划"
+        },
+        {
+            "key": "britannica_afghanistan_war",
+            "title": "Encyclopaedia Britannica: Afghanistan War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Afghanistan-War",
+            "access_notes": "核对阿富汗战争"
+        },
+        {
+            "key": "britannica_african_union",
+            "title": "Encyclopaedia Britannica: African Union",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/African-Union",
+            "access_notes": "核对非盟成立"
+        },
+        {
+            "key": "britannica_icc",
+            "title": "Encyclopaedia Britannica: International Criminal Court",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/International-Criminal-Court",
+            "access_notes": "核对国际刑事法院"
+        },
+        {
+            "key": "britannica_iraq_war",
+            "title": "Encyclopaedia Britannica: Iraq War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Iraq-War",
+            "access_notes": "核对伊拉克战争"
+        },
+        {
+            "key": "britannica_sars",
+            "title": "Encyclopaedia Britannica: Severe Acute Respiratory Syndrome (SARS)",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/severe-acute-respiratory-syndrome",
+            "access_notes": "核对SARS疫情"
+        },
+        {
+            "key": "who_sars",
+            "title": "WHO: Severe Acute Respiratory Syndrome (SARS)",
+            "publisher": "World Health Organization",
+            "source_type": "international_organization",
+            "url": "https://www.who.int/health-topics/severe-acute-respiratory-syndrome",
+            "access_notes": "核对SARS公共卫生应对"
+        },
+        {
+            "key": "britannica_tsunami_2004",
+            "title": "Encyclopaedia Britannica: Indian Ocean Tsunami of 2004",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Indian-Ocean-tsunami-of-2004",
+            "access_notes": "核对印度洋海啸"
+        },
+        {
+            "key": "britannica_iphone",
+            "title": "Encyclopaedia Britannica: iPhone",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/technology/iPhone",
+            "access_notes": "核对iPhone发布"
+        },
+        {
+            "key": "britannica_financial_crisis_2008",
+            "title": "Encyclopaedia Britannica: Financial Crisis of 2007-08",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/financial-crisis-of-2007-2008",
+            "access_notes": "核对2008年金融危机"
+        },
+        {
+            "key": "britannica_beijing_olympics_2008",
+            "title": "Encyclopaedia Britannica: Beijing 2008 Olympic Games",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Beijing-2008-Olympic-Games",
+            "access_notes": "核对北京奥运会"
+        },
+        {
+            "key": "britannica_haiti_earthquake_2010",
+            "title": "Encyclopaedia Britannica: Haiti Earthquake of 2010",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Haiti-earthquake-of-2010",
+            "access_notes": "核对海地地震"
+        },
+        {
+            "key": "britannica_fukushima",
+            "title": "Encyclopaedia Britannica: Fukushima Accident",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Fukushima-accident",
+            "access_notes": "核对福岛核事故"
+        },
+        {
+            "key": "britannica_bin_laden",
+            "title": "Encyclopaedia Britannica: Osama bin Laden",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Osama-bin-Laden",
+            "access_notes": "核对本·拉登生平"
+        },
+        {
+            "key": "britannica_syrian_civil_war",
+            "title": "Encyclopaedia Britannica: Syrian Civil War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Syrian-Civil-War",
+            "access_notes": "核对叙利亚内战"
+        },
+        {
+            "key": "britannica_snowden",
+            "title": "Encyclopaedia Britannica: Edward Snowden",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Edward-Snowden",
+            "access_notes": "核对斯诺登事件"
+        },
+        {
+            "key": "who_ebola",
+            "title": "WHO: Ebola Disease",
+            "publisher": "World Health Organization",
+            "source_type": "international_organization",
+            "url": "https://www.who.int/health-topics/ebola",
+            "access_notes": "核对埃博拉疫情"
+        },
+        {
+            "key": "britannica_ebola",
+            "title": "Encyclopaedia Britannica: Ebola Virus Disease",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/Ebola-virus-disease",
+            "access_notes": "核对埃博拉病毒"
+        },
+        {
+            "key": "britannica_george_floyd",
+            "title": "Encyclopaedia Britannica: George Floyd",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/George-Floyd",
+            "access_notes": "核对弗洛伊德事件"
+        },
+        {
+            "key": "britannica_jan6",
+            "title": "Encyclopaedia Britannica: January 6 U.S. Capitol Attack",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/January-6-US-Capitol-attack",
+            "access_notes": "核对美国国会山骚乱"
+        },
+        {
+            "key": "nasa_webb",
+            "title": "NASA: James Webb Space Telescope",
+            "publisher": "NASA",
+            "source_type": "government",
+            "url": "https://webb.nasa.gov/",
+            "access_notes": "核对韦布望远镜"
+        },
+        {
+            "key": "britannica_ai",
+            "title": "Encyclopaedia Britannica: Artificial Intelligence",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/technology/artificial-intelligence",
+            "access_notes": "核对人工智能发展"
+        },
+        {
+            "key": "britannica_turkey_syria_earthquake_2023",
+            "title": "Encyclopaedia Britannica: Turkey-Syria Earthquake of 2023",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Turkey-Syria-earthquake-of-2023",
+            "access_notes": "核对土耳其-叙利亚地震"
+        },
+        {
+            "key": "britannica_israel_hamas_war",
+            "title": "Encyclopaedia Britannica: Israel-Hamas War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Israel-Hamas-War",
+            "access_notes": "核对2023年加沙战争"
+        },
+        {
+            "key": "britannica_obama",
+            "title": "Encyclopaedia Britannica: Barack Obama",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Barack-Obama",
+            "access_notes": "核对奥巴马生平"
+        },
+        {
+            "key": "britannica_putin",
+            "title": "Encyclopaedia Britannica: Vladimir Putin",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Vladimir-Putin",
+            "access_notes": "核对普京生平"
+        },
+        {
+            "key": "britannica_xi_jinping",
+            "title": "Encyclopaedia Britannica: Xi Jinping",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Xi-Jinping",
+            "access_notes": "核对习近平生平"
+        },
+        {
+            "key": "britannica_reagan",
+            "title": "Encyclopaedia Britannica: Ronald Reagan",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Ronald-Reagan",
+            "access_notes": "核对里根生平"
+        },
+        {
+            "key": "britannica_yeltsin",
+            "title": "Encyclopaedia Britannica: Boris Yeltsin",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Boris-Yeltsin",
+            "access_notes": "核对叶利钦生平"
+        },
+        {
+            "key": "britannica_bill_gates",
+            "title": "Encyclopaedia Britannica: Bill Gates",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Bill-Gates",
+            "access_notes": "核对比尔·盖茨生平"
+        },
+        {
+            "key": "britannica_steve_jobs",
+            "title": "Encyclopaedia Britannica: Steve Jobs",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Steve-Jobs",
+            "access_notes": "核对乔布斯生平"
+        },
+        {
+            "key": "britannica_tutu",
+            "title": "Encyclopaedia Britannica: Desmond Tutu",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Desmond-Tutu",
+            "access_notes": "核对图图生平"
+        },
+        {
+            "key": "britannica_aung_san_suu_kyi",
+            "title": "Encyclopaedia Britannica: Aung San Suu Kyi",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Aung-San-Suu-Kyi",
+            "access_notes": "核对昂山素季生平"
+        },
+        {
+            "key": "britannica_walesa",
+            "title": "Encyclopaedia Britannica: Lech Walesa",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Lech-Walesa",
+            "access_notes": "核对瓦文萨生平"
+        },
+        {
+            "key": "britannica_john_paul_ii",
+            "title": "Encyclopaedia Britannica: John Paul II",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/John-Paul-II",
+            "access_notes": "核对若望保禄二世生平"
+        },
+        {
+            "key": "britannica_mother_teresa",
+            "title": "Encyclopaedia Britannica: Mother Teresa",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Mother-Teresa",
+            "access_notes": "核对特蕾莎修女生平"
+        },
+        {
+            "key": "britannica_saddam",
+            "title": "Encyclopaedia Britannica: Saddam Hussein",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Saddam-Hussein",
+            "access_notes": "核对萨达姆生平"
+        },
+        {
+            "key": "britannica_merkel",
+            "title": "Encyclopaedia Britannica: Angela Merkel",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Angela-Merkel",
+            "access_notes": "核对默克尔生平"
+        },
+        {
+            "key": "britannica_clinton",
+            "title": "Encyclopaedia Britannica: Bill Clinton",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Bill-Clinton",
+            "access_notes": "核对克林顿生平"
+        },
+        {
+            "key": "britannica_gwbush",
+            "title": "Encyclopaedia Britannica: George W. Bush",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/George-W-Bush",
+            "access_notes": "核对小布什生平"
+        },
+        {
+            "key": "britannica_bhutto",
+            "title": "Encyclopaedia Britannica: Benazir Bhutto",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Benazir-Bhutto",
+            "access_notes": "核对贝娜齐尔·布托生平"
+        },
+        {
+            "key": "britannica_malala",
+            "title": "Encyclopaedia Britannica: Malala Yousafzai",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Malala-Yousafzai",
+            "access_notes": "核对马拉拉生平"
+        },
+        {
+            "key": "britannica_elon_musk",
+            "title": "Encyclopaedia Britannica: Elon Musk",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Elon-Musk",
+            "access_notes": "核对马斯克生平"
+        },
+        {
+            "key": "britannica_hawking",
+            "title": "Encyclopaedia Britannica: Stephen Hawking",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Stephen-Hawking",
+            "access_notes": "核对霍金生平"
+        },
+        {
+            "key": "britannica_kim_jong_il",
+            "title": "Encyclopaedia Britannica: Kim Jong Il",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Kim-Jong-Il",
+            "access_notes": "核对金正日生平"
+        },
+        {
+            "key": "britannica_kim_jong_un",
+            "title": "Encyclopaedia Britannica: Kim Jong-Un",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Kim-Jong-Un",
+            "access_notes": "核对金正恩生平"
+        },
+        {
+            "key": "britannica_modi",
+            "title": "Encyclopaedia Britannica: Narendra Modi",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Narendra-Modi",
+            "access_notes": "核对莫迪生平"
+        },
+        {
+            "key": "britannica_greta",
+            "title": "Encyclopaedia Britannica: Greta Thunberg",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Greta-Thunberg",
+            "access_notes": "核对通贝里生平"
+        },
+        {
+            "key": "britannica_assad",
+            "title": "Encyclopaedia Britannica: Bashar al-Assad",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Bashar-al-Assad",
+            "access_notes": "核对巴沙尔·阿萨德生平"
+        },
+        {
+            "key": "britannica_navalny",
+            "title": "Encyclopaedia Britannica: Alexei Navalny",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Alexei-Navalny",
+            "access_notes": "核对纳瓦尔尼生平"
+        }
+    ],
+    "entities": [
+        {
+            "key": "russian_federation",
+            "name": "俄罗斯联邦",
+            "name_en": "Russian Federation",
+            "type": "联邦共和国",
+            "capital": "莫斯科",
+            "region": "eastern_europe",
+            "start_year": 1991,
+            "end_year": null,
+            "predecessor": "soviet_union",
+            "description": "苏联解体后成立的国家，继承苏联大部分领土与国际地位。",
+            "sources": [
+                "britannica_soviet_union",
+                "britannica_yeltsin"
+            ]
+        },
+        {
+            "key": "ukraine",
+            "name": "乌克兰",
+            "name_en": "Ukraine",
+            "type": "共和国",
+            "capital": "基辅",
+            "region": "eastern_europe",
+            "start_year": 1991,
+            "end_year": null,
+            "description": "1991年独立，2014年克里米亚危机与2022年俄乌战争的主要当事国。",
+            "sources": [
+                "britannica_ukraine_war"
+            ]
+        },
+        {
+            "key": "european_union",
+            "name": "欧洲联盟",
+            "name_en": "European Union",
+            "type": "国际组织",
+            "capital": "布鲁塞尔",
+            "region": "europe",
+            "start_year": 1993,
+            "end_year": null,
+            "predecessor": "eec",
+            "description": "由欧洲经济共同体发展而来的政治经济一体化组织。",
+            "sources": [
+                "eu_history",
+                "britannica_maastricht"
+            ]
+        },
+        {
+            "key": "wto",
+            "name": "世界贸易组织",
+            "name_en": "World Trade Organization",
+            "type": "国际组织",
+            "capital": "日内瓦",
+            "region": "global",
+            "start_year": 1995,
+            "end_year": null,
+            "description": "1995年成立的全球贸易规则组织，取代关贸总协定。",
+            "sources": [
+                "wto_portal"
+            ]
+        },
+        {
+            "key": "african_union",
+            "name": "非洲联盟",
+            "name_en": "African Union",
+            "type": "国际组织",
+            "capital": "亚的斯亚贝巴",
+            "region": "east_africa",
+            "start_year": 2002,
+            "end_year": null,
+            "predecessor": "oau",
+            "description": "2002年接替非洲统一组织的非洲区域一体化组织。",
+            "sources": [
+                "britannica_african_union"
+            ]
+        },
+        {
+            "key": "icc",
+            "name": "国际刑事法院",
+            "name_en": "International Criminal Court",
+            "type": "国际组织",
+            "capital": "海牙",
+            "region": "global",
+            "start_year": 2002,
+            "end_year": null,
+            "description": "依据《罗马规约》设立的国际司法机构。",
+            "sources": [
+                "britannica_icc"
+            ]
+        },
+        {
+            "key": "south_sudan",
+            "name": "南苏丹",
+            "name_en": "South Sudan",
+            "type": "共和国",
+            "capital": "朱巴",
+            "region": "east_africa",
+            "start_year": 2011,
+            "end_year": null,
+            "description": "2011年从苏丹独立，非洲最年轻的国家。",
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "kosovo",
+            "name": "科索沃",
+            "name_en": "Kosovo",
+            "type": "共和国",
+            "capital": "普里什蒂纳",
+            "region": "balkans",
+            "start_year": 2008,
+            "end_year": null,
+            "description": "2008年宣布独立，国际承认存在分歧。",
+            "confidence_level": "disputed",
+            "sources": [
+                "britannica_kosovo"
+            ]
+        },
+        {
+            "key": "yugoslavia",
+            "name": "南斯拉夫",
+            "name_en": "Yugoslavia",
+            "type": "联邦共和国",
+            "capital": "贝尔格莱德",
+            "region": "balkans",
+            "start_year": 1945,
+            "end_year": 1992,
+            "description": "二战后成立的南斯拉夫联邦，1991—1992年解体。",
+            "sources": [
+                "britannica_yugoslavia"
+            ]
+        },
+        {
+            "key": "iraq",
+            "name": "伊拉克",
+            "name_en": "Iraq",
+            "type": "共和国",
+            "capital": "巴格达",
+            "region": "west_asia",
+            "start_year": 1932,
+            "end_year": null,
+            "description": "西亚国家，经历海湾战争与伊拉克战争。",
+            "sources": [
+                "britannica_gulf_war",
+                "britannica_iraq_war"
+            ]
+        },
+        {
+            "key": "afghanistan",
+            "name": "阿富汗",
+            "name_en": "Afghanistan",
+            "type": "共和国",
+            "capital": "喀布尔",
+            "region": "central_asia",
+            "start_year": 1919,
+            "end_year": null,
+            "description": "中亚南缘国家，1979年苏联入侵与2001年阿富汗战争的发生地。",
+            "sources": [
+                "britannica_afghanistan_war"
+            ]
+        },
+        {
+            "key": "syria",
+            "name": "叙利亚",
+            "name_en": "Syria",
+            "type": "共和国",
+            "capital": "大马士革",
+            "region": "west_asia",
+            "start_year": 1946,
+            "end_year": null,
+            "description": "西亚国家，2011年起陷入长期内战。",
+            "sources": [
+                "britannica_syrian_civil_war"
+            ]
+        },
+        {
+            "key": "south_africa",
+            "name": "南非共和国",
+            "name_en": "Republic of South Africa",
+            "type": "共和国",
+            "capital": "比勒陀利亚",
+            "region": "southern_africa",
+            "start_year": 1961,
+            "end_year": null,
+            "description": "1961年成立的共和国，1994年结束种族隔离制度。",
+            "sources": [
+                "britannica_apartheid",
+                "britannica_mandela"
+            ]
+        },
+        {
+            "key": "germany",
+            "name": "德意志联邦共和国（统一后）",
+            "name_en": "Federal Republic of Germany",
+            "type": "联邦共和国",
+            "capital": "柏林",
+            "region": "europe",
+            "start_year": 1990,
+            "end_year": null,
+            "predecessor": "west_germany",
+            "description": "1990年两德统一后的德国。",
+            "sources": [
+                "britannica_berlin_wall",
+                "eu_history"
+            ]
+        }
+    ],
+    "places": [
+        {
+            "key": "chernobyl",
+            "name": "切尔诺贝利",
+            "name_en": "Chernobyl",
+            "place_type": "site",
+            "region": "eastern_europe",
+            "lat": 51.389,
+            "lng": 30.099,
+            "modern_location": "乌克兰切尔诺贝利",
+            "description": "1986年核事故所在地。"
+        },
+        {
+            "key": "fukushima",
+            "name": "福岛",
+            "name_en": "Fukushima",
+            "place_type": "site",
+            "region": "east_asia",
+            "lat": 37.421,
+            "lng": 141.033,
+            "modern_location": "日本福岛县",
+            "description": "2011年福岛第一核电站事故所在地。"
+        },
+        {
+            "key": "sendai",
+            "name": "仙台",
+            "name_en": "Sendai",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 38.2682,
+            "lng": 140.8694,
+            "modern_location": "日本宫城县仙台市",
+            "description": "2011年东日本大地震受影响的主要城市。"
+        },
+        {
+            "key": "kobe",
+            "name": "神户",
+            "name_en": "Kobe",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 34.6901,
+            "lng": 135.1955,
+            "modern_location": "日本兵库县神户市",
+            "description": "1995年阪神大地震震中城市。"
+        },
+        {
+            "key": "bhopal",
+            "name": "博帕尔",
+            "name_en": "Bhopal",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 23.2599,
+            "lng": 77.4126,
+            "modern_location": "印度中央邦博帕尔",
+            "description": "1984年毒气泄漏事故所在地。"
+        },
+        {
+            "key": "kigali",
+            "name": "基加利",
+            "name_en": "Kigali",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": -1.9441,
+            "lng": 30.0619,
+            "modern_location": "卢旺达基加利",
+            "description": "卢旺达首都，1994年大屠杀中心。"
+        },
+        {
+            "key": "srebrenica",
+            "name": "斯雷布雷尼察",
+            "name_en": "Srebrenica",
+            "place_type": "city",
+            "region": "balkans",
+            "lat": 44.176,
+            "lng": 19.297,
+            "modern_location": "波斯尼亚和黑塞哥维那斯雷布雷尼察",
+            "description": "1995年大屠杀发生地。"
+        },
+        {
+            "key": "pristina",
+            "name": "普里什蒂纳",
+            "name_en": "Pristina",
+            "place_type": "capital",
+            "region": "balkans",
+            "lat": 42.6629,
+            "lng": 21.1655,
+            "modern_location": "科索沃普里什蒂纳",
+            "description": "科索沃首府。"
+        },
+        {
+            "key": "belgrade",
+            "name": "贝尔格莱德",
+            "name_en": "Belgrade",
+            "place_type": "capital",
+            "region": "balkans",
+            "lat": 44.7866,
+            "lng": 20.4489,
+            "modern_location": "塞尔维亚贝尔格莱德",
+            "description": "南斯拉夫及塞尔维亚首都。"
+        },
+        {
+            "key": "baghdad",
+            "name": "巴格达",
+            "name_en": "Baghdad",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 33.3152,
+            "lng": 44.3661,
+            "modern_location": "伊拉克巴格达",
+            "description": "伊拉克首都。"
+        },
+        {
+            "key": "kyiv",
+            "name": "基辅",
+            "name_en": "Kyiv",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 50.4501,
+            "lng": 30.5234,
+            "modern_location": "乌克兰基辅",
+            "description": "乌克兰首都。"
+        },
+        {
+            "key": "simferopol",
+            "name": "辛菲罗波尔",
+            "name_en": "Simferopol",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 44.9521,
+            "lng": 34.1024,
+            "modern_location": "克里米亚辛菲罗波尔",
+            "description": "克里米亚半岛主要城市。"
+        },
+        {
+            "key": "donetsk",
+            "name": "顿涅茨克",
+            "name_en": "Donetsk",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 48.0159,
+            "lng": 37.8029,
+            "modern_location": "乌克兰顿涅茨克",
+            "description": "顿巴斯地区主要城市。"
+        },
+        {
+            "key": "mariupol",
+            "name": "马里乌波尔",
+            "name_en": "Mariupol",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 47.0971,
+            "lng": 37.5434,
+            "modern_location": "乌克兰马里乌波尔",
+            "description": "亚速海沿岸港口城市，2022年战争中被围困。"
+        },
+        {
+            "key": "mosul",
+            "name": "摩苏尔",
+            "name_en": "Mosul",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 36.335,
+            "lng": 43.1189,
+            "modern_location": "伊拉克摩苏尔",
+            "description": "伊拉克北部重镇。"
+        },
+        {
+            "key": "aleppo",
+            "name": "阿勒颇",
+            "name_en": "Aleppo",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 36.2021,
+            "lng": 37.1343,
+            "modern_location": "叙利亚阿勒颇",
+            "description": "叙利亚北部重镇，内战主要战场。"
+        },
+        {
+            "key": "damascus",
+            "name": "大马士革",
+            "name_en": "Damascus",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 33.5138,
+            "lng": 36.2765,
+            "modern_location": "叙利亚大马士革",
+            "description": "叙利亚首都。"
+        },
+        {
+            "key": "tunis",
+            "name": "突尼斯市",
+            "name_en": "Tunis",
+            "place_type": "capital",
+            "region": "north_africa",
+            "lat": 36.8065,
+            "lng": 10.1815,
+            "modern_location": "突尼斯突尼斯市",
+            "description": "突尼斯首都，阿拉伯之春起点。"
+        },
+        {
+            "key": "benghazi",
+            "name": "班加西",
+            "name_en": "Benghazi",
+            "place_type": "city",
+            "region": "north_africa",
+            "lat": 32.1167,
+            "lng": 20.0667,
+            "modern_location": "利比亚班加西",
+            "description": "利比亚第二大城市，2011年起义中心。"
+        },
+        {
+            "key": "tripoli",
+            "name": "的黎波里",
+            "name_en": "Tripoli",
+            "place_type": "capital",
+            "region": "north_africa",
+            "lat": 32.8872,
+            "lng": 13.1913,
+            "modern_location": "利比亚的黎波里",
+            "description": "利比亚首都。"
+        },
+        {
+            "key": "juba",
+            "name": "朱巴",
+            "name_en": "Juba",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": 4.8594,
+            "lng": 31.5713,
+            "modern_location": "南苏丹朱巴",
+            "description": "南苏丹首都。"
+        },
+        {
+            "key": "mogadishu",
+            "name": "摩加迪沙",
+            "name_en": "Mogadishu",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": 2.0469,
+            "lng": 45.3182,
+            "modern_location": "索马里摩加迪沙",
+            "description": "索马里首都。"
+        },
+        {
+            "key": "khartoum",
+            "name": "喀土穆",
+            "name_en": "Khartoum",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": 15.5007,
+            "lng": 32.5599,
+            "modern_location": "苏丹喀土穆",
+            "description": "苏丹首都。"
+        },
+        {
+            "key": "kuwait_city",
+            "name": "科威特城",
+            "name_en": "Kuwait City",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 29.3759,
+            "lng": 47.9774,
+            "modern_location": "科威特科威特城",
+            "description": "科威特首都，1991年海湾战争中被伊拉克占领。"
+        },
+        {
+            "key": "riyadh",
+            "name": "利雅得",
+            "name_en": "Riyadh",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 24.7136,
+            "lng": 46.6753,
+            "modern_location": "沙特阿拉伯利雅得",
+            "description": "沙特阿拉伯首都。"
+        },
+        {
+            "key": "dubai",
+            "name": "迪拜",
+            "name_en": "Dubai",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 25.2048,
+            "lng": 55.2708,
+            "modern_location": "阿联酋迪拜",
+            "description": "海湾地区商业与航空枢纽。"
+        },
+        {
+            "key": "islamabad",
+            "name": "伊斯兰堡",
+            "name_en": "Islamabad",
+            "place_type": "capital",
+            "region": "south_asia",
+            "lat": 33.6844,
+            "lng": 73.0479,
+            "modern_location": "巴基斯坦伊斯兰堡",
+            "description": "巴基斯坦首都。"
+        },
+        {
+            "key": "mumbai",
+            "name": "孟买",
+            "name_en": "Mumbai",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 19.076,
+            "lng": 72.8777,
+            "modern_location": "印度孟买",
+            "description": "印度金融中心。"
+        },
+        {
+            "key": "shanghai",
+            "name": "上海",
+            "name_en": "Shanghai",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 31.2304,
+            "lng": 121.4737,
+            "modern_location": "中国上海",
+            "description": "中国最大经济城市之一。"
+        },
+        {
+            "key": "bangkok",
+            "name": "曼谷",
+            "name_en": "Bangkok",
+            "place_type": "capital",
+            "region": "southeast_asia",
+            "lat": 13.7563,
+            "lng": 100.5018,
+            "modern_location": "泰国曼谷",
+            "description": "泰国首都，1997年亚洲金融危机起点。"
+        },
+        {
+            "key": "yangon",
+            "name": "仰光",
+            "name_en": "Yangon",
+            "place_type": "city",
+            "region": "southeast_asia",
+            "lat": 16.8661,
+            "lng": 96.1951,
+            "modern_location": "缅甸仰光",
+            "description": "缅甸最大城市，昂山素季长期活动地。"
+        },
+        {
+            "key": "oslo",
+            "name": "奥斯陆",
+            "name_en": "Oslo",
+            "place_type": "capital",
+            "region": "northern_europe",
+            "lat": 59.9139,
+            "lng": 10.7522,
+            "modern_location": "挪威奥斯陆",
+            "description": "挪威首都，奥斯陆协议签署地。"
+        },
+        {
+            "key": "maastricht",
+            "name": "马斯特里赫特",
+            "name_en": "Maastricht",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 50.8514,
+            "lng": 5.691,
+            "modern_location": "荷兰马斯特里赫特",
+            "description": "《马斯特里赫特条约》签署地。"
+        },
+        {
+            "key": "rio_de_janeiro",
+            "name": "里约热内卢",
+            "name_en": "Rio de Janeiro",
+            "place_type": "city",
+            "region": "south_america",
+            "lat": -22.9068,
+            "lng": -43.1729,
+            "modern_location": "巴西里约热内卢",
+            "description": "1992年联合国环境与发展大会举办地。"
+        },
+        {
+            "key": "seattle",
+            "name": "西雅图",
+            "name_en": "Seattle",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 47.6062,
+            "lng": -122.3321,
+            "modern_location": "美国华盛顿州西雅图",
+            "description": "微软与亚马逊总部所在地。"
+        },
+        {
+            "key": "guantanamo",
+            "name": "关塔那摩",
+            "name_en": "Guantanamo Bay",
+            "place_type": "site",
+            "region": "central_america",
+            "lat": 19.9156,
+            "lng": -75.1625,
+            "modern_location": "古巴关塔那摩湾",
+            "description": "美国海军基地与反恐拘留设施所在地。"
+        },
+        {
+            "key": "shanksville",
+            "name": "尚克斯维尔",
+            "name_en": "Shanksville",
+            "place_type": "site",
+            "region": "north_america",
+            "lat": 40.0496,
+            "lng": -78.9072,
+            "modern_location": "美国宾夕法尼亚州尚克斯维尔",
+            "description": "9·11事件中联合航空93号班机坠毁地。"
+        },
+        {
+            "key": "bam",
+            "name": "巴姆",
+            "name_en": "Bam",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 29.1061,
+            "lng": 58.3566,
+            "modern_location": "伊朗巴姆",
+            "description": "2003年巴姆地震受灾古城。"
+        },
+        {
+            "key": "kathmandu",
+            "name": "加德满都",
+            "name_en": "Kathmandu",
+            "place_type": "capital",
+            "region": "south_asia",
+            "lat": 27.7172,
+            "lng": 85.324,
+            "modern_location": "尼泊尔加德满都",
+            "description": "尼泊尔首都，2015年地震重灾区。"
+        },
+        {
+            "key": "christchurch",
+            "name": "基督城",
+            "name_en": "Christchurch",
+            "place_type": "city",
+            "region": "oceania",
+            "lat": -43.5321,
+            "lng": 172.6362,
+            "modern_location": "新西兰基督城",
+            "description": "新西兰南岛城市，2011年地震受灾。"
+        },
+        {
+            "key": "grozny",
+            "name": "格罗兹尼",
+            "name_en": "Grozny",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 43.3179,
+            "lng": 45.6949,
+            "modern_location": "俄罗斯车臣共和国格罗兹尼",
+            "description": "车臣战争主要战场。"
+        },
+        {
+            "key": "fallujah",
+            "name": "费卢杰",
+            "name_en": "Fallujah",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 33.35,
+            "lng": 43.7833,
+            "modern_location": "伊拉克费卢杰",
+            "description": "伊拉克战争主要战场之一。"
+        },
+        {
+            "key": "raqqa",
+            "name": "拉卡",
+            "name_en": "Raqqa",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 35.9594,
+            "lng": 39.0085,
+            "modern_location": "叙利亚拉卡",
+            "description": "叙利亚内战中被极端组织占领的城市。"
+        },
+        {
+            "key": "homs",
+            "name": "霍姆斯",
+            "name_en": "Homs",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 34.7324,
+            "lng": 36.7137,
+            "modern_location": "叙利亚霍姆斯",
+            "description": "叙利亚内战早期抗议与战斗中心。"
+        },
+        {
+            "key": "davos",
+            "name": "达沃斯",
+            "name_en": "Davos",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 46.8027,
+            "lng": 9.836,
+            "modern_location": "瑞士达沃斯",
+            "description": "世界经济论坛年会举办地。"
+        },
+        {
+            "key": "glasgow",
+            "name": "格拉斯哥",
+            "name_en": "Glasgow",
+            "place_type": "city",
+            "region": "northern_europe",
+            "lat": 55.8642,
+            "lng": -4.2518,
+            "modern_location": "英国苏格兰格拉斯哥",
+            "description": "2021年联合国气候变化大会（COP26）举办地。"
+        },
+        {
+            "key": "johannesburg",
+            "name": "约翰内斯堡",
+            "name_en": "Johannesburg",
+            "place_type": "city",
+            "region": "southern_africa",
+            "lat": -26.2041,
+            "lng": 28.0473,
+            "modern_location": "南非约翰内斯堡",
+            "description": "南非最大城市与经济中心。"
+        },
+        {
+            "key": "windhoek",
+            "name": "温得和克",
+            "name_en": "Windhoek",
+            "place_type": "capital",
+            "region": "southern_africa",
+            "lat": -22.5609,
+            "lng": 17.0658,
+            "modern_location": "纳米比亚温得和克",
+            "description": "纳米比亚首都。"
+        },
+        {
+            "key": "beirut",
+            "name": "贝鲁特",
+            "name_en": "Beirut",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 33.8938,
+            "lng": 35.5018,
+            "modern_location": "黎巴嫩贝鲁特",
+            "description": "黎巴嫩首都，2020年港口爆炸发生地。"
+        },
+        {
+            "key": "dakar",
+            "name": "达喀尔",
+            "name_en": "Dakar",
+            "place_type": "capital",
+            "region": "west_africa",
+            "lat": 14.7167,
+            "lng": -17.4677,
+            "modern_location": "塞内加尔达喀尔",
+            "description": "塞内加尔首都。"
+        },
+        {
+            "key": "gaza",
+            "name": "加沙",
+            "name_en": "Gaza",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 31.5017,
+            "lng": 34.4668,
+            "modern_location": "巴勒斯坦加沙地带",
+            "description": "2023年以色列-哈马斯战争主要战场。"
+        },
+        {
+            "key": "abbottabad",
+            "name": "阿伯塔巴德",
+            "name_en": "Abbottabad",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 34.1688,
+            "lng": 73.2215,
+            "modern_location": "巴基斯坦阿伯塔巴德",
+            "description": "2011年本·拉登被击毙地点。"
+        },
+        {
+            "key": "kahramanmaras",
+            "name": "卡赫拉曼马拉什",
+            "name_en": "Kahramanmaras",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 37.5858,
+            "lng": 36.9371,
+            "modern_location": "土耳其卡赫拉曼马拉什",
+            "description": "2023年土耳其-叙利亚地震震中附近城市。"
+        }
+    ],
+    "people": [
+        {
+            "key": "reagan",
+            "name": "罗纳德·里根",
+            "name_en": "Ronald Reagan",
+            "gender": "male",
+            "birth_year": 1911,
+            "death_year": 2004,
+            "birth_place": "美国伊利诺伊州坦皮科",
+            "birth_lat": 41.6303,
+            "birth_lng": -89.786,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第40任总统，冷战后期对苏强硬政策代表。",
+            "importance": 4,
+            "sources": [
+                "britannica_reagan",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "gorbachev",
+            "name": "米哈伊尔·戈尔巴乔夫",
+            "name_en": "Mikhail Gorbachev",
+            "gender": "male",
+            "birth_year": 1931,
+            "death_year": 2022,
+            "birth_place": "苏联斯塔夫罗波尔边疆区普里沃尔诺耶",
+            "birth_lat": 45.6,
+            "birth_lng": 41,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "soviet_union",
+            "summary": "苏联末任领导人，推动改革与新思维，主导冷战缓和。",
+            "importance": 5,
+            "sources": [
+                "britannica_gorbachev",
+                "britannica_soviet_union"
+            ]
+        },
+        {
+            "key": "thatcher",
+            "name": "玛格丽特·撒切尔",
+            "name_en": "Margaret Thatcher",
+            "gender": "female",
+            "birth_year": 1925,
+            "death_year": 2013,
+            "birth_place": "英国林肯郡格兰瑟姆",
+            "birth_lat": 52.9128,
+            "birth_lng": -0.642,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "uk_gb_ireland",
+            "summary": "英国首位女首相，冷战后期重要政治人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_thatcher",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "yeltsin",
+            "name": "鲍里斯·叶利钦",
+            "name_en": "Boris Yeltsin",
+            "gender": "male",
+            "birth_year": 1931,
+            "death_year": 2007,
+            "birth_place": "苏联斯维尔德洛夫斯克州布特卡",
+            "birth_lat": 56.6,
+            "birth_lng": 63.4,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "russian_federation",
+            "summary": "俄罗斯联邦首任总统，苏联解体关键人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_yeltsin",
+                "britannica_soviet_union"
+            ]
+        },
+        {
+            "key": "bill_gates",
+            "name": "比尔·盖茨",
+            "name_en": "Bill Gates",
+            "gender": "male",
+            "birth_year": 1955,
+            "death_year": null,
+            "birth_place": "美国华盛顿州西雅图",
+            "birth_lat": 47.6062,
+            "birth_lng": -122.3321,
+            "occupation": "企业家、软件工程师",
+            "category": "企业家与经济人物",
+            "entity": "usa",
+            "summary": "微软联合创始人，个人电脑软件产业奠基者之一。",
+            "importance": 4,
+            "sources": [
+                "britannica_bill_gates"
+            ]
+        },
+        {
+            "key": "steve_jobs",
+            "name": "史蒂夫·乔布斯",
+            "name_en": "Steve Jobs",
+            "gender": "male",
+            "birth_year": 1955,
+            "death_year": 2011,
+            "birth_place": "美国加利福尼亚州旧金山",
+            "birth_lat": 37.7749,
+            "birth_lng": -122.4194,
+            "occupation": "企业家",
+            "category": "企业家与经济人物",
+            "entity": "usa",
+            "summary": "苹果公司联合创始人，智能手机与个人计算产业推动者。",
+            "importance": 4,
+            "sources": [
+                "britannica_steve_jobs"
+            ]
+        },
+        {
+            "key": "tim_berners_lee",
+            "name": "蒂姆·伯纳斯-李",
+            "name_en": "Tim Berners-Lee",
+            "gender": "male",
+            "birth_year": 1955,
+            "death_year": null,
+            "birth_place": "英国伦敦",
+            "birth_lat": 51.5074,
+            "birth_lng": -0.1278,
+            "occupation": "计算机科学家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "万维网发明者，互联网信息架构关键人物。",
+            "importance": 5,
+            "sources": [
+                "britannica_tim_berners_lee",
+                "itu_portal"
+            ]
+        },
+        {
+            "key": "desmond_tutu",
+            "name": "德斯蒙德·图图",
+            "name_en": "Desmond Tutu",
+            "gender": "male",
+            "birth_year": 1931,
+            "death_year": 2021,
+            "birth_place": "南非克莱克斯多普",
+            "birth_lat": -26.8667,
+            "birth_lng": 26.6667,
+            "occupation": "宗教领袖、社会活动家",
+            "category": "社会运动人物",
+            "entity": "south_africa",
+            "summary": "南非反种族隔离宗教领袖，诺贝尔和平奖得主。",
+            "importance": 4,
+            "sources": [
+                "britannica_tutu",
+                "britannica_apartheid"
+            ]
+        },
+        {
+            "key": "aung_san_suu_kyi",
+            "name": "昂山素季",
+            "name_en": "Aung San Suu Kyi",
+            "gender": "female",
+            "birth_year": 1945,
+            "death_year": null,
+            "birth_place": "缅甸仰光",
+            "birth_lat": 16.8661,
+            "birth_lng": 96.1951,
+            "occupation": "政治家、社会活动家",
+            "category": "社会运动人物",
+            "summary": "缅甸民主运动领袖，诺贝尔和平奖得主。",
+            "importance": 4,
+            "sources": [
+                "britannica_aung_san_suu_kyi"
+            ]
+        },
+        {
+            "key": "lech_walesa",
+            "name": "莱赫·瓦文萨",
+            "name_en": "Lech Walesa",
+            "gender": "male",
+            "birth_year": 1943,
+            "death_year": null,
+            "birth_place": "波兰波波沃",
+            "birth_lat": 52.8,
+            "birth_lng": 19,
+            "occupation": "工会领袖、政治家",
+            "category": "社会运动人物",
+            "summary": "团结工会领袖，波兰转型关键人物，诺贝尔和平奖得主。",
+            "importance": 4,
+            "sources": [
+                "britannica_walesa",
+                "nobel_peace"
+            ]
+        },
+        {
+            "key": "john_paul_ii",
+            "name": "若望保禄二世",
+            "name_en": "Pope John Paul II",
+            "gender": "male",
+            "birth_year": 1920,
+            "death_year": 2005,
+            "birth_place": "波兰瓦多维采",
+            "birth_lat": 49.8833,
+            "birth_lng": 19.5,
+            "occupation": "宗教领袖",
+            "category": "思想家",
+            "summary": "罗马天主教教宗，对东欧社会运动有重要影响。",
+            "importance": 4,
+            "sources": [
+                "britannica_john_paul_ii"
+            ]
+        },
+        {
+            "key": "mother_teresa",
+            "name": "特蕾莎修女",
+            "name_en": "Mother Teresa",
+            "gender": "female",
+            "birth_year": 1910,
+            "death_year": 1997,
+            "birth_place": "奥斯曼帝国斯科普里",
+            "birth_lat": 42,
+            "birth_lng": 21.4333,
+            "occupation": "宗教领袖、慈善家",
+            "category": "社会运动人物",
+            "entity": "india",
+            "summary": "在印度加尔各答从事贫困救助，诺贝尔和平奖得主。",
+            "importance": 4,
+            "sources": [
+                "britannica_mother_teresa",
+                "nobel_peace"
+            ]
+        },
+        {
+            "key": "osama_bin_laden",
+            "name": "奥萨马·本·拉登",
+            "name_en": "Osama bin Laden",
+            "gender": "male",
+            "birth_year": 1957,
+            "death_year": 2011,
+            "birth_place": "沙特阿拉伯利雅得",
+            "birth_lat": 24.7136,
+            "birth_lng": 46.6753,
+            "occupation": "武装组织领导人",
+            "category": "军事人物",
+            "summary": "基地组织创始人，9·11事件策划者。",
+            "importance": 5,
+            "sources": [
+                "britannica_bin_laden",
+                "britannica_9_11"
+            ]
+        },
+        {
+            "key": "saddam_hussein",
+            "name": "萨达姆·侯赛因",
+            "name_en": "Saddam Hussein",
+            "gender": "male",
+            "birth_year": 1937,
+            "death_year": 2006,
+            "birth_place": "伊拉克奥贾村",
+            "birth_lat": 34.6,
+            "birth_lng": 43.7,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "iraq",
+            "summary": "伊拉克总统，海湾战争与伊拉克战争关键人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_saddam",
+                "britannica_gulf_war"
+            ]
+        },
+        {
+            "key": "obama",
+            "name": "贝拉克·奥巴马",
+            "name_en": "Barack Obama",
+            "gender": "male",
+            "birth_year": 1961,
+            "death_year": null,
+            "birth_place": "美国夏威夷州檀香山",
+            "birth_lat": 21.3069,
+            "birth_lng": -157.8583,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国首位非洲裔总统，任内推动医疗改革与击毙本·拉登行动。",
+            "importance": 4,
+            "sources": [
+                "britannica_obama"
+            ]
+        },
+        {
+            "key": "putin",
+            "name": "弗拉基米尔·普京",
+            "name_en": "Vladimir Putin",
+            "gender": "male",
+            "birth_year": 1952,
+            "death_year": null,
+            "birth_place": "苏联列宁格勒",
+            "birth_lat": 59.9311,
+            "birth_lng": 30.3609,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "russian_federation",
+            "summary": "俄罗斯总统，21世纪俄罗斯政治核心人物。",
+            "importance": 5,
+            "sources": [
+                "britannica_putin",
+                "britannica_ukraine_war"
+            ]
+        },
+        {
+            "key": "merkel",
+            "name": "安格拉·默克尔",
+            "name_en": "Angela Merkel",
+            "gender": "female",
+            "birth_year": 1954,
+            "death_year": null,
+            "birth_place": "联邦德国汉堡",
+            "birth_lat": 53.5511,
+            "birth_lng": 9.9937,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "germany",
+            "summary": "德国首位女总理，2005—2021年执政。",
+            "importance": 4,
+            "sources": [
+                "britannica_merkel",
+                "eu_history"
+            ]
+        },
+        {
+            "key": "xi_jinping",
+            "name": "习近平",
+            "name_en": "Xi Jinping",
+            "gender": "male",
+            "birth_year": 1953,
+            "death_year": null,
+            "birth_place": "中国北京",
+            "birth_lat": 39.9042,
+            "birth_lng": 116.4074,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "prc",
+            "summary": "中华人民共和国主席，2012年起担任中共中央总书记。",
+            "importance": 5,
+            "sources": [
+                "britannica_xi_jinping",
+                "un_history"
+            ]
+        },
+        {
+            "key": "bill_clinton",
+            "name": "比尔·克林顿",
+            "name_en": "Bill Clinton",
+            "gender": "male",
+            "birth_year": 1946,
+            "death_year": null,
+            "birth_place": "美国阿肯色州霍普",
+            "birth_lat": 33.6671,
+            "birth_lng": -93.5916,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国总统（1993—2001），任内推动奥斯陆协议与北美自由贸易协定。",
+            "importance": 4,
+            "sources": [
+                "britannica_clinton"
+            ]
+        },
+        {
+            "key": "george_w_bush",
+            "name": "乔治·W·布什",
+            "name_en": "George W. Bush",
+            "gender": "male",
+            "birth_year": 1946,
+            "death_year": null,
+            "birth_place": "美国康涅狄格州纽黑文",
+            "birth_lat": 41.3083,
+            "birth_lng": -72.9279,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国总统（2001—2009），任内发动阿富汗战争与伊拉克战争。",
+            "importance": 4,
+            "sources": [
+                "britannica_gwbush"
+            ]
+        },
+        {
+            "key": "benazir_bhutto",
+            "name": "贝娜齐尔·布托",
+            "name_en": "Benazir Bhutto",
+            "gender": "female",
+            "birth_year": 1953,
+            "death_year": 2007,
+            "birth_place": "巴基斯坦卡拉奇",
+            "birth_lat": 24.8607,
+            "birth_lng": 67.0011,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "pakistan",
+            "summary": "巴基斯坦首位女总理，2007年遇刺身亡。",
+            "importance": 3,
+            "sources": [
+                "britannica_bhutto"
+            ]
+        },
+        {
+            "key": "malala",
+            "name": "马拉拉·优素福扎伊",
+            "name_en": "Malala Yousafzai",
+            "gender": "female",
+            "birth_year": 1997,
+            "death_year": null,
+            "birth_place": "巴基斯坦明戈拉",
+            "birth_lat": 34.7795,
+            "birth_lng": 72.3601,
+            "occupation": "教育活动家",
+            "category": "社会运动人物",
+            "entity": "pakistan",
+            "summary": "巴基斯坦女童教育倡导者，最年轻的诺贝尔和平奖得主。",
+            "importance": 3,
+            "sources": [
+                "britannica_malala",
+                "nobel_peace"
+            ]
+        },
+        {
+            "key": "elon_musk",
+            "name": "埃隆·马斯克",
+            "name_en": "Elon Musk",
+            "gender": "male",
+            "birth_year": 1971,
+            "death_year": null,
+            "birth_place": "南非比勒陀利亚",
+            "birth_lat": -25.7479,
+            "birth_lng": 28.2293,
+            "occupation": "企业家",
+            "category": "企业家与经济人物",
+            "entity": "usa",
+            "summary": "特斯拉与SpaceX等企业创始人，商业航天与电动汽车推动者。",
+            "importance": 4,
+            "sources": [
+                "britannica_elon_musk"
+            ]
+        },
+        {
+            "key": "hawking",
+            "name": "斯蒂芬·霍金",
+            "name_en": "Stephen Hawking",
+            "gender": "male",
+            "birth_year": 1942,
+            "death_year": 2018,
+            "birth_place": "英国牛津",
+            "birth_lat": 51.752,
+            "birth_lng": -1.2577,
+            "occupation": "理论物理学家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "黑洞与宇宙学研究代表人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_hawking"
+            ]
+        },
+        {
+            "key": "kim_jong_il",
+            "name": "金正日",
+            "name_en": "Kim Jong Il",
+            "gender": "male",
+            "birth_year": 1941,
+            "death_year": 2011,
+            "birth_place": "苏联维亚茨科耶（出生地存在争议）",
+            "birth_lat": 48.1,
+            "birth_lng": 135.1,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "north_korea",
+            "summary": "朝鲜第二代最高领导人（1994—2011）。",
+            "importance": 4,
+            "confidence_level": "disputed",
+            "sources": [
+                "britannica_kim_jong_il"
+            ]
+        },
+        {
+            "key": "kim_jong_un",
+            "name": "金正恩",
+            "name_en": "Kim Jong Un",
+            "gender": "male",
+            "birth_year": 1984,
+            "death_year": null,
+            "birth_place": "朝鲜平壤",
+            "birth_lat": 39.0392,
+            "birth_lng": 125.7625,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "north_korea",
+            "summary": "朝鲜最高领导人，2011年继任。",
+            "importance": 4,
+            "confidence_level": "probable",
+            "sources": [
+                "britannica_kim_jong_un"
+            ]
+        },
+        {
+            "key": "modi",
+            "name": "纳伦德拉·莫迪",
+            "name_en": "Narendra Modi",
+            "gender": "male",
+            "birth_year": 1950,
+            "death_year": null,
+            "birth_place": "印度古吉拉特邦瓦德纳加尔",
+            "birth_lat": 23.785,
+            "birth_lng": 72.64,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "india",
+            "summary": "印度总理（2014年起）。",
+            "importance": 4,
+            "sources": [
+                "britannica_modi"
+            ]
+        },
+        {
+            "key": "greta_thunberg",
+            "name": "格蕾塔·通贝里",
+            "name_en": "Greta Thunberg",
+            "gender": "female",
+            "birth_year": 2003,
+            "death_year": null,
+            "birth_place": "瑞典斯德哥尔摩",
+            "birth_lat": 59.3293,
+            "birth_lng": 18.0686,
+            "occupation": "气候活动家",
+            "category": "社会运动人物",
+            "summary": "全球气候罢课运动发起者。",
+            "importance": 3,
+            "sources": [
+                "britannica_greta"
+            ]
+        },
+        {
+            "key": "bashar_al_assad",
+            "name": "巴沙尔·阿萨德",
+            "name_en": "Bashar al-Assad",
+            "gender": "male",
+            "birth_year": 1965,
+            "death_year": null,
+            "birth_place": "叙利亚大马士革",
+            "birth_lat": 33.5138,
+            "birth_lng": 36.2765,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "syria",
+            "summary": "叙利亚总统（2000—2024），叙利亚内战核心人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_assad",
+                "britannica_syrian_civil_war"
+            ]
+        },
+        {
+            "key": "alexei_navalny",
+            "name": "阿列克谢·纳瓦尔尼",
+            "name_en": "Alexei Navalny",
+            "gender": "male",
+            "birth_year": 1976,
+            "death_year": 2024,
+            "birth_place": "苏联莫斯科州布滕",
+            "birth_lat": 55.6,
+            "birth_lng": 36.9,
+            "occupation": "政治活动家",
+            "category": "社会运动人物",
+            "entity": "russian_federation",
+            "summary": "俄罗斯反对派领袖，2024年在狱中去世。",
+            "importance": 3,
+            "sources": [
+                "britannica_navalny"
+            ]
+        }
+    ],
+    "events": [
+        {
+            "key": "ibm_pc_1981",
+            "title": "IBM 个人电脑发布",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1981,
+            "start_month": 8,
+            "start_day": 12,
+            "precision": "day",
+            "location_name": "美国纽约州阿蒙克",
+            "lat": 41.1265,
+            "lng": -73.714,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "IBM PC 发布，推动个人电脑进入商业与家庭普及阶段。",
+            "detail": "1981年8月IBM推出IBM PC，采用开放架构并授权微软提供操作系统，带动兼容机产业与个人电脑市场的快速扩张。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_personal_computer"
+            ]
+        },
+        {
+            "key": "hiv_aids_1981",
+            "title": "艾滋病首次被报告",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1981,
+            "start_month": 6,
+            "start_day": 5,
+            "precision": "day",
+            "location_name": "美国佐治亚州亚特兰大",
+            "lat": 33.749,
+            "lng": -84.388,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国疾控中心报告罕见肺炎病例，标志艾滋病进入全球公共卫生视野。",
+            "detail": "1981年美国疾控中心在《发病率与死亡率周报》报告洛杉矶多名男男性行为者患罕见肺孢子菌肺炎，此后艾滋病被确认为全球性流行病。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "who_hiv",
+                "britannica_aids"
+            ]
+        },
+        {
+            "key": "falklands_war_1982",
+            "title": "马岛战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1982,
+            "start_month": 4,
+            "start_day": 2,
+            "end_year": 1982,
+            "end_month": 6,
+            "end_day": 14,
+            "precision": "day",
+            "location_name": "福克兰群岛（马尔维纳斯群岛）",
+            "lat": -51.6978,
+            "lng": -57.849,
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "英国与阿根廷围绕马岛主权爆发战争，英国获胜。",
+            "detail": "1982年阿根廷出兵占领马岛，英国派遣特遣舰队反击，经过海空战与登陆作战后于6月收复群岛，战争影响两国政治与拉美地区格局。",
+            "regions": [
+                "south_america"
+            ],
+            "people": [
+                {
+                    "person": "thatcher",
+                    "role": "英国首相"
+                }
+            ],
+            "sources": [
+                "britannica_falklands_war",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "sino_british_joint_declaration_1984",
+            "title": "《中英联合声明》签署",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1984,
+            "start_month": 12,
+            "start_day": 19,
+            "precision": "day",
+            "location_name": "中国北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "entity": "prc",
+            "importance": 4,
+            "summary": "中英确认香港于1997年回归中国，确立“一国两制”安排。",
+            "detail": "1984年12月19日中英两国政府在北京签署联合声明，确认中华人民共和国于1997年7月1日恢复对香港行使主权，并实行“一国两制”。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "archives_uk",
+                "un_history"
+            ]
+        },
+        {
+            "key": "bhopal_disaster_1984",
+            "title": "博帕尔毒气泄漏事故",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1984,
+            "start_month": 12,
+            "start_day": 3,
+            "precision": "day",
+            "location_name": "印度中央邦博帕尔",
+            "lat": 23.2599,
+            "lng": 77.4126,
+            "entity": "india",
+            "importance": 5,
+            "summary": "印度博帕尔农药厂毒气泄漏，造成重大人员伤亡。",
+            "detail": "1984年12月3日博帕尔一家农药厂发生异氰酸甲酯泄漏，数千人当场死亡，后续大量居民健康受损，成为工业安全史上的重大事故。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_bhopal"
+            ]
+        },
+        {
+            "key": "sahel_famine_1984",
+            "title": "萨赫勒与东非大饥荒",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1984,
+            "end_year": 1985,
+            "precision": "range",
+            "location_name": "萨赫勒与东非地区",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "representative_location": true,
+            "importance": 4,
+            "summary": "干旱、冲突与粮食危机叠加，造成非洲多国严重饥荒。",
+            "detail": "1984—1985年萨赫勒与东非多国遭遇严重干旱和粮食短缺，国际社会展开大规模救援，饥荒暴露出发展与治理的结构性问题。",
+            "regions": [
+                "west_africa",
+                "east_africa"
+            ],
+            "sources": [
+                "un_history",
+                "ourworldindata"
+            ]
+        },
+        {
+            "key": "gorbachev_reform_1985",
+            "title": "戈尔巴乔夫上台与改革",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1985,
+            "start_month": 3,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "苏联莫斯科",
+            "lat": 55.7558,
+            "lng": 37.6173,
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "戈尔巴乔夫出任苏共总书记，推行改革与“新思维”。",
+            "detail": "1985年戈尔巴乔夫上台后推动经济改革、公开性与外交缓和，政策调整深刻影响东欧局势并最终导致冷战格局变化。",
+            "regions": [
+                "eastern_europe",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "gorbachev",
+                    "role": "苏共总书记"
+                }
+            ],
+            "sources": [
+                "britannica_gorbachev",
+                "britannica_soviet_union"
+            ]
+        },
+        {
+            "key": "chernobyl_1986",
+            "title": "切尔诺贝利核事故",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1986,
+            "start_month": 4,
+            "start_day": 26,
+            "precision": "day",
+            "location_name": "苏联乌克兰切尔诺贝利",
+            "lat": 51.389,
+            "lng": 30.099,
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "切尔诺贝利核电站爆炸，成为最严重的核事故之一。",
+            "detail": "1986年4月26日切尔诺贝利4号反应堆发生爆炸与火灾，大量放射性物质释放，周边地区被迫疏散，事故对核能与环境政策产生长期影响。",
+            "regions": [
+                "eastern_europe",
+                "europe"
+            ],
+            "sources": [
+                "iaea_chernobyl",
+                "britannica_chernobyl"
+            ]
+        },
+        {
+            "key": "challenger_disaster_1986",
+            "title": "挑战者号航天飞机爆炸",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1986,
+            "start_month": 1,
+            "start_day": 28,
+            "precision": "day",
+            "location_name": "美国佛罗里达州卡纳维拉尔角",
+            "lat": 28.3922,
+            "lng": -80.6077,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "挑战者号升空后爆炸，七名宇航员遇难。",
+            "detail": "1986年1月28日挑战者号航天飞机在升空73秒后解体，机上七名宇航员全部遇难，事故导致美国航天飞机计划长期停飞并推动安全制度改革。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_challenger",
+                "nasa_space_race"
+            ]
+        },
+        {
+            "key": "people_power_1986",
+            "title": "菲律宾人民力量革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1986,
+            "start_month": 2,
+            "start_day": 22,
+            "end_year": 1986,
+            "end_month": 2,
+            "end_day": 25,
+            "precision": "day",
+            "location_name": "菲律宾马尼拉",
+            "lat": 14.5995,
+            "lng": 120.9842,
+            "importance": 4,
+            "summary": "大规模民众抗议迫使马科斯下台，被视为非暴力政权更替案例。",
+            "detail": "1986年菲律宾爆发大规模民众抗议与军队倒戈，总统马科斯流亡，科拉松·阿基诺就任总统，事件被称为“人民力量革命”。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "sources": [
+                "britannica_people_power",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "inf_treaty_1987",
+            "title": "《中程导弹条约》签署",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1987,
+            "start_month": 12,
+            "start_day": 8,
+            "precision": "day",
+            "location_name": "美国华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美苏签署中导条约，首次销毁一整类核武器。",
+            "detail": "1987年12月美苏领导人签署《中程核力量条约》，约定销毁射程500至5500公里的陆基中程导弹，是冷战军控的重要突破。",
+            "regions": [
+                "north_america",
+                "eastern_europe",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "reagan",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "gorbachev",
+                    "role": "苏联领导人"
+                }
+            ],
+            "sources": [
+                "britannica_inf_treaty"
+            ]
+        },
+        {
+            "key": "montreal_protocol_1987",
+            "title": "《蒙特利尔议定书》签署",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1987,
+            "start_month": 9,
+            "start_day": 16,
+            "precision": "day",
+            "location_name": "加拿大蒙特利尔",
+            "lat": 45.5017,
+            "lng": -73.5673,
+            "importance": 4,
+            "summary": "国际社会约定逐步淘汰消耗臭氧层物质。",
+            "detail": "1987年多国签署《蒙特利尔议定书》，限制并逐步淘汰氟氯烃等消耗臭氧层物质，被视为全球环境治理的成功案例。",
+            "regions": [
+                "global"
+            ],
+            "sources": [
+                "britannica_montreal_protocol",
+                "un_history"
+            ]
+        },
+        {
+            "key": "iran_iraq_war_end_1988",
+            "title": "两伊战争结束",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1988,
+            "start_month": 8,
+            "start_day": 20,
+            "precision": "day",
+            "location_name": "伊拉克巴格达",
+            "lat": 33.3152,
+            "lng": 44.3661,
+            "entity": "iran_islamic",
+            "importance": 4,
+            "summary": "伊朗接受停火决议，持续八年的两伊战争结束。",
+            "detail": "1980—1988年的两伊战争造成巨大伤亡与经济破坏，1988年伊朗接受联合国安理会第598号决议，双方实现停火。",
+            "regions": [
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_iran_iraq_war",
+                "un_history"
+            ]
+        },
+        {
+            "key": "berlin_wall_fall_1989",
+            "title": "柏林墙倒塌",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1989,
+            "start_month": 11,
+            "start_day": 9,
+            "precision": "day",
+            "location_name": "德国柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "entity": "east_germany",
+            "importance": 5,
+            "summary": "柏林墙开放，成为冷战结束与德国统一的象征。",
+            "detail": "1989年11月9日东德宣布开放边境，民众涌向柏林墙，墙体随后被拆除，事件加速东欧剧变与两德统一进程。",
+            "regions": [
+                "europe",
+                "eastern_europe"
+            ],
+            "people": [
+                {
+                    "person": "reagan",
+                    "role": "美国前总统（政策影响）"
+                }
+            ],
+            "sources": [
+                "britannica_berlin_wall"
+            ]
+        },
+        {
+            "key": "tiananmen_1989",
+            "title": "1989年北京政治风波",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1989,
+            "start_month": 6,
+            "start_day": 4,
+            "precision": "day",
+            "location_name": "中国北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "entity": "prc",
+            "importance": 5,
+            "confidence_level": "disputed",
+            "controversy": "事件性质、伤亡数字与责任认定存在显著争议，不同政府、学术机构与亲历者记述差异较大，本条目仅记录事件发生时间与地点，不对争议性结论作定论。",
+            "summary": "北京发生大规模抗议活动并于6月4日被武力清场，相关史实存在争议。",
+            "detail": "1989年春天北京出现大规模学生与市民抗议，6月3日至4日军队进入天安门广场周边实施清场。关于伤亡规模、决策过程与事件性质，各方记述与学术研究存在明显分歧，需结合多源档案谨慎研判。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_tiananmen"
+            ]
+        },
+        {
+            "key": "eastern_europe_1989",
+            "title": "东欧剧变",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1989,
+            "end_year": 1991,
+            "precision": "range",
+            "location_name": "东欧",
+            "lat": 50.0755,
+            "lng": 14.4378,
+            "representative_location": true,
+            "importance": 5,
+            "summary": "东欧多国共产党政权相继转型，冷战秩序瓦解。",
+            "detail": "1989年前后波兰、匈牙利、捷克斯洛伐克、罗马尼亚等国相继发生政治转型，多党选举与和平政权更替取代一党体制，苏联未进行军事干预。",
+            "regions": [
+                "eastern_europe",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "lech_walesa",
+                    "role": "波兰团结工会领袖"
+                },
+                {
+                    "person": "john_paul_ii",
+                    "role": "罗马天主教教宗（社会影响）"
+                }
+            ],
+            "sources": [
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "german_reunification_1990",
+            "title": "德国统一",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1990,
+            "start_month": 10,
+            "start_day": 3,
+            "precision": "day",
+            "location_name": "德国柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "entity": "germany",
+            "importance": 5,
+            "summary": "民主德国并入联邦德国，冷战分裂的德国重新统一。",
+            "detail": "1990年10月3日民主德国依据《统一条约》并入德意志联邦共和国，柏林成为统一德国首都，欧洲战后秩序发生根本变化。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_berlin_wall",
+                "eu_history"
+            ]
+        },
+        {
+            "key": "namibia_independence_1990",
+            "title": "纳米比亚独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1990,
+            "start_month": 3,
+            "start_day": 21,
+            "precision": "day",
+            "location_name": "纳米比亚温得和克",
+            "lat": -22.5609,
+            "lng": 17.0658,
+            "importance": 4,
+            "summary": "纳米比亚结束南非委任统治，成为独立国家。",
+            "detail": "在联合国监督与多方谈判下，纳米比亚于1990年3月21日独立，结束了南非长期的委任统治与西南非洲人民组织的武装斗争。",
+            "regions": [
+                "southern_africa"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "gulf_war_1991",
+            "title": "海湾战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1991,
+            "start_month": 1,
+            "start_day": 17,
+            "end_year": 1991,
+            "end_month": 2,
+            "end_day": 28,
+            "precision": "day",
+            "location_name": "科威特与伊拉克南部",
+            "lat": 29.3759,
+            "lng": 47.9774,
+            "entity": "iraq",
+            "importance": 5,
+            "summary": "多国部队将伊拉克军队逐出科威特，海湾战争结束。",
+            "detail": "1990年伊拉克入侵科威特，联合国安理会授权采取行动。1991年以美国为首的多国部队发动空袭与地面战，迫使伊拉克撤军，战后制裁与地区秩序长期受影响。",
+            "regions": [
+                "west_asia",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "saddam_hussein",
+                    "role": "伊拉克总统"
+                }
+            ],
+            "sources": [
+                "britannica_gulf_war",
+                "un_history"
+            ]
+        },
+        {
+            "key": "soviet_dissolution_1991",
+            "title": "苏联解体",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1991,
+            "start_month": 12,
+            "start_day": 26,
+            "precision": "day",
+            "location_name": "苏联莫斯科",
+            "lat": 55.7558,
+            "lng": 37.6173,
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "苏联最高苏维埃宣告苏联停止存在，冷战两极格局终结。",
+            "detail": "1991年8月政变失败后，各加盟共和国相继独立，12月《阿拉木图宣言》与苏联最高苏维埃决议宣告苏联解体，俄罗斯联邦继承其主要国际地位。",
+            "regions": [
+                "eastern_europe",
+                "central_asia",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "gorbachev",
+                    "role": "苏联总统"
+                },
+                {
+                    "person": "yeltsin",
+                    "role": "俄罗斯联邦总统"
+                }
+            ],
+            "sources": [
+                "britannica_soviet_union",
+                "britannica_gorbachev"
+            ]
+        },
+        {
+            "key": "yugoslavia_breakup_1991",
+            "title": "南斯拉夫解体",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1991,
+            "start_month": 6,
+            "start_day": 25,
+            "end_year": 1992,
+            "precision": "range",
+            "location_name": "南斯拉夫贝尔格莱德",
+            "lat": 44.7866,
+            "lng": 20.4489,
+            "entity": "yugoslavia",
+            "importance": 5,
+            "summary": "斯洛文尼亚、克罗地亚等共和国宣布独立，南斯拉夫联邦解体。",
+            "detail": "1991年起斯洛文尼亚、克罗地亚、波黑、马其顿相继宣布独立，联邦军与地方武装爆发冲突，南斯拉夫解体伴随长期战争与民族清洗。",
+            "regions": [
+                "balkans",
+                "europe"
+            ],
+            "sources": [
+                "britannica_yugoslavia"
+            ]
+        },
+        {
+            "key": "world_wide_web_1991",
+            "title": "万维网向公众开放",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1991,
+            "start_month": 8,
+            "start_day": 6,
+            "precision": "day",
+            "location_name": "瑞士日内瓦",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "importance": 5,
+            "summary": "蒂姆·伯纳斯-李公开万维网项目，互联网进入大众应用阶段。",
+            "detail": "1991年伯纳斯-李在欧洲核子研究中心发布首个网站并公开万维网技术，浏览器与超链接使互联网信息获取方式发生根本变化。",
+            "regions": [
+                "global",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "tim_berners_lee",
+                    "role": "万维网发明者"
+                }
+            ],
+            "sources": [
+                "britannica_tim_berners_lee",
+                "itu_portal"
+            ]
+        },
+        {
+            "key": "rio_earth_summit_1992",
+            "title": "里约地球峰会",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 1992,
+            "start_month": 6,
+            "start_day": 3,
+            "end_year": 1992,
+            "end_month": 6,
+            "end_day": 14,
+            "precision": "day",
+            "location_name": "巴西里约热内卢",
+            "lat": -22.9068,
+            "lng": -43.1729,
+            "importance": 4,
+            "summary": "联合国环境与发展大会召开，确立可持续发展议程。",
+            "detail": "1992年联合国环境与发展大会在里约举行，通过《里约宣言》《21世纪议程》并开放签署《生物多样性公约》《联合国气候变化框架公约》。",
+            "regions": [
+                "global",
+                "south_america"
+            ],
+            "sources": [
+                "un_history",
+                "unfccc_paris"
+            ]
+        },
+        {
+            "key": "maastricht_treaty_1992",
+            "title": "《马斯特里赫特条约》签署",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 1992,
+            "start_month": 2,
+            "start_day": 7,
+            "precision": "day",
+            "location_name": "荷兰马斯特里赫特",
+            "lat": 50.8514,
+            "lng": 5.691,
+            "entity": "european_union",
+            "importance": 4,
+            "summary": "欧洲共同体国家签署条约，为欧盟与欧元奠定基础。",
+            "detail": "1992年欧共体成员国签署《马斯特里赫特条约》，确立欧洲联盟框架、共同外交与安全政策以及经济货币联盟目标，1993年生效。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_maastricht",
+                "eu_history"
+            ]
+        },
+        {
+            "key": "eu_established_1993",
+            "title": "欧洲联盟正式成立",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 1993,
+            "start_month": 11,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "比利时布鲁塞尔",
+            "lat": 50.8503,
+            "lng": 4.3517,
+            "entity": "european_union",
+            "importance": 4,
+            "summary": "《马斯特里赫特条约》生效，欧洲联盟取代欧共体。",
+            "detail": "1993年11月1日《马斯特里赫特条约》生效，欧洲联盟正式成立，欧洲一体化从经济合作扩展到共同外交、司法与内政等领域。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "eu_history"
+            ]
+        },
+        {
+            "key": "oslo_accords_1993",
+            "title": "《奥斯陆协议》签署",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 1993,
+            "start_month": 9,
+            "start_day": 13,
+            "precision": "day",
+            "location_name": "美国华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "israel",
+            "importance": 4,
+            "summary": "以色列与巴勒斯坦解放组织达成相互承认与自治框架。",
+            "detail": "1993年以色列与巴解组织在挪威秘密谈判后于华盛顿签署《原则宣言》，确立巴勒斯坦有限自治安排，是巴以和平进程的重要节点，但最终地位问题未解决。",
+            "regions": [
+                "west_asia"
+            ],
+            "people": [
+                {
+                    "person": "arafat",
+                    "role": "巴解组织主席"
+                },
+                {
+                    "person": "bill_clinton",
+                    "role": "美国总统（调解）"
+                }
+            ],
+            "sources": [
+                "britannica_oslo_accords"
+            ]
+        },
+        {
+            "key": "rwandan_genocide_1994",
+            "title": "卢旺达大屠杀",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 1994,
+            "start_month": 4,
+            "start_day": 7,
+            "end_year": 1994,
+            "end_month": 7,
+            "end_day": 15,
+            "precision": "day",
+            "location_name": "卢旺达基加利",
+            "lat": -1.9441,
+            "lng": 30.0619,
+            "importance": 5,
+            "summary": "卢旺达胡图族极端分子发动大屠杀，约八十万人遇难。",
+            "detail": "1994年卢旺达总统专机坠毁后，胡图族极端势力在约百日内屠杀大量图西族与温和派胡图族，国际社会反应迟缓，成为种族灭绝与维和失败的典型案例。",
+            "regions": [
+                "east_africa",
+                "global"
+            ],
+            "sources": [
+                "britannica_rwandan_genocide",
+                "unhcr_portal"
+            ]
+        },
+        {
+            "key": "south_africa_election_1994",
+            "title": "南非首次不分种族大选",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 1994,
+            "start_month": 4,
+            "start_day": 27,
+            "precision": "day",
+            "location_name": "南非约翰内斯堡",
+            "lat": -26.2041,
+            "lng": 28.0473,
+            "entity": "south_africa",
+            "importance": 5,
+            "summary": "南非举行首次不分种族大选，曼德拉当选总统。",
+            "detail": "1994年4月南非举行首次全体成年人参与的大选，非洲人国民大会获胜，纳尔逊·曼德拉就任总统，种族隔离制度正式终结。",
+            "regions": [
+                "southern_africa"
+            ],
+            "people": [
+                {
+                    "person": "mandela",
+                    "role": "非国大领袖、当选总统"
+                },
+                {
+                    "person": "desmond_tutu",
+                    "role": "反种族隔离宗教领袖"
+                }
+            ],
+            "sources": [
+                "britannica_apartheid",
+                "britannica_mandela"
+            ]
+        },
+        {
+            "key": "nafta_1994",
+            "title": "北美自由贸易协定生效",
+            "type": "economy",
+            "period": "contemporary",
+            "start_year": 1994,
+            "start_month": 1,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "北美",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "representative_location": true,
+            "importance": 3,
+            "summary": "美国、加拿大、墨西哥建立自由贸易区。",
+            "detail": "1994年《北美自由贸易协定》生效，逐步取消三国间多数关税与非关税壁垒，推动区域贸易一体化，同时引发对就业与农业影响的长期争论。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_nafta"
+            ]
+        },
+        {
+            "key": "wto_founded_1995",
+            "title": "世界贸易组织成立",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 1995,
+            "start_month": 1,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "瑞士日内瓦",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "entity": "wto",
+            "importance": 4,
+            "summary": "世贸组织成立，取代关贸总协定成为全球贸易规则核心。",
+            "detail": "1995年世界贸易组织正式成立，承接关贸总协定的贸易规则与争端解决机制，推动全球贸易自由化与规则化。",
+            "regions": [
+                "global",
+                "europe"
+            ],
+            "sources": [
+                "wto_portal"
+            ]
+        },
+        {
+            "key": "srebrenica_1995",
+            "title": "斯雷布雷尼察大屠杀",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 1995,
+            "start_month": 7,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "波斯尼亚和黑塞哥维那斯雷布雷尼察",
+            "lat": 44.176,
+            "lng": 19.297,
+            "entity": "yugoslavia",
+            "importance": 5,
+            "summary": "波黑塞族部队杀害数千名穆斯林男子，被认定为种族灭绝。",
+            "detail": "1995年7月波黑塞族部队攻入联合国划定的安全区斯雷布雷尼察，屠杀约八千名波斯尼亚克族男子与男孩，前南斯拉夫问题国际刑事法庭将其定性为种族灭绝。",
+            "regions": [
+                "balkans",
+                "europe"
+            ],
+            "sources": [
+                "britannica_srebrenica",
+                "unhcr_portal"
+            ]
+        },
+        {
+            "key": "kobe_earthquake_1995",
+            "title": "阪神大地震",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 1995,
+            "start_month": 1,
+            "start_day": 17,
+            "precision": "day",
+            "location_name": "日本兵库县神户",
+            "lat": 34.6901,
+            "lng": 135.1955,
+            "importance": 4,
+            "summary": "日本神户发生强烈地震，造成重大伤亡与城市破坏。",
+            "detail": "1995年1月17日阪神地区发生7.3级地震，神户市区建筑与基础设施严重损毁，六千余人遇难，推动日本抗震标准与灾害管理改革。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_kobe_earthquake",
+                "ourworldindata"
+            ]
+        },
+        {
+            "key": "dolly_1996",
+            "title": "克隆羊多莉诞生",
+            "type": "science",
+            "period": "contemporary",
+            "start_year": 1996,
+            "start_month": 7,
+            "start_day": 5,
+            "precision": "day",
+            "location_name": "英国苏格兰罗斯林研究所",
+            "lat": 55.86,
+            "lng": -3.2,
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "首只由成年体细胞克隆的哺乳动物多莉诞生。",
+            "detail": "1996年罗斯林研究所利用成年羊体细胞核移植培育出克隆羊多莉，1997年成果公开，引发对生命科学与生物伦理的广泛讨论。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_dolly"
+            ]
+        },
+        {
+            "key": "hong_kong_handover_1997",
+            "title": "香港回归中国",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 1997,
+            "start_month": 7,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "中国香港",
+            "lat": 22.3193,
+            "lng": 114.1694,
+            "entity": "prc",
+            "importance": 5,
+            "summary": "中国恢复对香港行使主权，实行“一国两制”。",
+            "detail": "1997年7月1日英国将香港主权交还中国，香港特别行政区成立并实行“一国两制”、高度自治，成为20世纪末重要的主权交接事件。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "archives_uk",
+                "britannica_hong_kong"
+            ]
+        },
+        {
+            "key": "asian_financial_crisis_1997",
+            "title": "亚洲金融危机",
+            "type": "economy",
+            "period": "contemporary",
+            "start_year": 1997,
+            "start_month": 7,
+            "end_year": 1998,
+            "end_month": 12,
+            "precision": "range",
+            "location_name": "东南亚",
+            "lat": 13.7563,
+            "lng": 100.5018,
+            "representative_location": true,
+            "importance": 4,
+            "summary": "泰铢贬值引发区域性金融动荡，多国货币与银行体系受冲击。",
+            "detail": "1997年泰铢放弃固定汇率后大幅贬值，危机蔓延至印尼、韩国等国，导致货币暴跌、企业破产与社会动荡，促使亚洲国家加强金融监管与外汇储备。",
+            "regions": [
+                "southeast_asia",
+                "east_asia"
+            ],
+            "sources": [
+                "imf_history",
+                "worldbank_history"
+            ]
+        },
+        {
+            "key": "kyoto_protocol_1997",
+            "title": "《京都议定书》通过",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 1997,
+            "start_month": 12,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "日本京都",
+            "lat": 35.0116,
+            "lng": 135.7681,
+            "importance": 4,
+            "summary": "发达国家就温室气体减排目标达成协议。",
+            "detail": "1997年《联合国气候变化框架公约》第三次缔约方会议通过《京都议定书》，为发达国家设定量化减排目标，是全球气候治理的重要一步。",
+            "regions": [
+                "global",
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_kyoto_protocol",
+                "unfccc_paris"
+            ]
+        },
+        {
+            "key": "google_founded_1998",
+            "title": "谷歌公司成立",
+            "type": "economy",
+            "period": "contemporary",
+            "start_year": 1998,
+            "start_month": 9,
+            "start_day": 4,
+            "precision": "day",
+            "location_name": "美国加利福尼亚州门洛帕克",
+            "lat": 37.4529,
+            "lng": -122.1817,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "搜索引擎谷歌成立，重塑互联网信息获取与广告产业。",
+            "detail": "1998年拉里·佩奇与谢尔盖·布林创立谷歌，基于网页链接排序的搜索技术迅速普及，推动互联网搜索、在线广告与数字经济的发展。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_google"
+            ]
+        },
+        {
+            "key": "kosovo_war_1999",
+            "title": "科索沃战争",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 1999,
+            "start_month": 3,
+            "start_day": 24,
+            "end_year": 1999,
+            "end_month": 6,
+            "end_day": 10,
+            "precision": "day",
+            "location_name": "科索沃普里什蒂纳",
+            "lat": 42.6629,
+            "lng": 21.1655,
+            "entity": "yugoslavia",
+            "importance": 4,
+            "summary": "北约空袭南联盟，科索沃战争以国际托管安排结束。",
+            "detail": "1999年北约在未获联合国安理会授权的情况下对南联盟实施空袭，迫使南联盟从科索沃撤军，战后科索沃由联合国特派团管理，主权地位长期争议。",
+            "regions": [
+                "balkans",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "bill_clinton",
+                    "role": "美国总统（北约行动）"
+                }
+            ],
+            "sources": [
+                "britannica_kosovo",
+                "nato_portal"
+            ]
+        },
+        {
+            "key": "euro_launch_1999",
+            "title": "欧元正式启用",
+            "type": "economy",
+            "period": "contemporary",
+            "start_year": 1999,
+            "start_month": 1,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "比利时布鲁塞尔",
+            "lat": 50.8503,
+            "lng": 4.3517,
+            "entity": "european_union",
+            "importance": 4,
+            "summary": "欧元作为记账货币启用，欧洲货币一体化进入新阶段。",
+            "detail": "1999年1月1日欧元在11个欧盟成员国启用为记账货币，2002年发行纸币硬币，成为欧洲一体化的重要象征与全球主要储备货币之一。",
+            "regions": [
+                "europe",
+                "global"
+            ],
+            "sources": [
+                "eu_history",
+                "britannica_euro"
+            ]
+        },
+        {
+            "key": "millennium_summit_2000",
+            "title": "联合国千年首脑会议",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2000,
+            "start_month": 9,
+            "start_day": 6,
+            "end_year": 2000,
+            "end_month": 9,
+            "end_day": 8,
+            "precision": "day",
+            "location_name": "美国纽约",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "importance": 3,
+            "summary": "联合国通过《千年宣言》，确立千年发展目标。",
+            "detail": "2000年联合国千年首脑会议通过《千年宣言》，提出到2015年减少贫困、普及初等教育、改善妇幼健康等八项千年发展目标，成为全球发展合作框架。",
+            "regions": [
+                "global",
+                "north_america"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "human_genome_2000",
+            "title": "人类基因组工作草图完成",
+            "type": "science",
+            "period": "contemporary",
+            "start_year": 2000,
+            "start_month": 6,
+            "start_day": 26,
+            "precision": "day",
+            "location_name": "美国华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "representative_location": true,
+            "importance": 5,
+            "summary": "人类基因组计划与私人机构共同宣布完成基因组工作草图。",
+            "detail": "2000年6月国际人类基因组计划与塞莱拉公司联合宣布人类基因组工作草图完成，2003年完成精细测序，推动医学、生物技术与生命科学研究。",
+            "regions": [
+                "global",
+                "north_america",
+                "europe"
+            ],
+            "sources": [
+                "britannica_human_genome"
+            ]
+        },
+        {
+            "key": "nine_eleven_2001",
+            "title": "9·11恐怖袭击",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2001,
+            "start_month": 9,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "美国纽约",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "基地组织劫持客机袭击美国，造成近三千人死亡。",
+            "detail": "2001年9月11日基地组织劫持四架客机，撞击纽约世贸中心与华盛顿五角大楼，另一架在宾夕法尼亚坠毁，事件引发美国“反恐战争”与全球安全政策调整。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "osama_bin_laden",
+                    "role": "基地组织领导人、策划者"
+                }
+            ],
+            "sources": [
+                "britannica_9_11"
+            ]
+        },
+        {
+            "key": "afghanistan_war_2001",
+            "title": "阿富汗战争",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2001,
+            "start_month": 10,
+            "start_day": 7,
+            "end_year": 2021,
+            "end_month": 8,
+            "end_day": 30,
+            "precision": "day",
+            "location_name": "阿富汗喀布尔",
+            "lat": 34.5553,
+            "lng": 69.2075,
+            "entity": "afghanistan",
+            "importance": 5,
+            "summary": "美国及北约以反恐为名入侵阿富汗，战争持续二十年。",
+            "detail": "2001年美国要求塔利班交出本·拉登未果后发动空袭与地面行动，塔利班政权倒台。此后北约长期驻军，2021年美军撤离后塔利班重新掌权。",
+            "regions": [
+                "central_asia",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "george_w_bush",
+                    "role": "美国总统"
+                }
+            ],
+            "sources": [
+                "britannica_afghanistan_war",
+                "nato_portal"
+            ]
+        },
+        {
+            "key": "china_wto_2001",
+            "title": "中国加入世界贸易组织",
+            "type": "economy",
+            "period": "contemporary",
+            "start_year": 2001,
+            "start_month": 12,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "瑞士日内瓦",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "entity": "prc",
+            "importance": 5,
+            "summary": "中国正式成为世贸组织成员，深度融入全球经济体系。",
+            "detail": "2001年12月11日中国正式加入世界贸易组织，关税与市场准入承诺推动制造业与出口高速增长，也加速全球产业链重组。",
+            "regions": [
+                "east_asia",
+                "global"
+            ],
+            "sources": [
+                "wto_portal"
+            ]
+        },
+        {
+            "key": "african_union_2002",
+            "title": "非洲联盟成立",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2002,
+            "start_month": 7,
+            "start_day": 9,
+            "precision": "day",
+            "location_name": "埃塞俄比亚亚的斯亚贝巴",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "entity": "african_union",
+            "importance": 4,
+            "summary": "非洲统一组织改组为非洲联盟，推动非洲一体化。",
+            "detail": "2002年非洲联盟正式成立，接替非洲统一组织，致力于政治经济一体化、和平安全与区域合作，总部设在亚的斯亚贝巴。",
+            "regions": [
+                "east_africa",
+                "global"
+            ],
+            "sources": [
+                "britannica_african_union"
+            ]
+        },
+        {
+            "key": "icc_established_2002",
+            "title": "国际刑事法院成立",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2002,
+            "start_month": 7,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "荷兰海牙",
+            "lat": 52.0705,
+            "lng": 4.3007,
+            "entity": "icc",
+            "importance": 4,
+            "summary": "《罗马规约》生效，常设国际刑事司法机构成立。",
+            "detail": "2002年7月1日《国际刑事法院罗马规约》生效，国际刑事法院在海牙成立，对种族灭绝、危害人类罪、战争罪与侵略罪行使管辖权。",
+            "regions": [
+                "global",
+                "europe"
+            ],
+            "sources": [
+                "britannica_icc"
+            ]
+        },
+        {
+            "key": "iraq_war_2003",
+            "title": "伊拉克战争",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2003,
+            "start_month": 3,
+            "start_day": 20,
+            "end_year": 2011,
+            "end_month": 12,
+            "end_day": 18,
+            "precision": "day",
+            "location_name": "伊拉克巴格达",
+            "lat": 33.3152,
+            "lng": 44.3661,
+            "entity": "iraq",
+            "importance": 5,
+            "summary": "美国以大规模杀伤性武器为由入侵伊拉克，萨达姆政权倒台。",
+            "detail": "2003年美国绕开联合国安理会授权对伊拉克发动战争，迅速推翻萨达姆政权，但战后未发现大规模杀伤性武器，教派冲突与暴力长期持续，美军2011年撤出。",
+            "regions": [
+                "west_asia",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "george_w_bush",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "saddam_hussein",
+                    "role": "伊拉克总统"
+                }
+            ],
+            "sources": [
+                "britannica_iraq_war"
+            ]
+        },
+        {
+            "key": "sars_2003",
+            "title": "SARS 疫情",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2003,
+            "start_month": 2,
+            "end_year": 2003,
+            "end_month": 7,
+            "precision": "range",
+            "location_name": "中国香港",
+            "lat": 22.3193,
+            "lng": 114.1694,
+            "importance": 4,
+            "summary": "严重急性呼吸综合征疫情扩散至多国，推动全球公共卫生合作。",
+            "detail": "2003年SARS疫情自中国广东扩散至香港、台湾及多国，造成数百人死亡，世卫组织发布全球警报并协调防控，凸显新发传染病的全球传播风险。",
+            "regions": [
+                "east_asia",
+                "southeast_asia",
+                "global"
+            ],
+            "sources": [
+                "britannica_sars",
+                "who_sars"
+            ]
+        },
+        {
+            "key": "indian_ocean_tsunami_2004",
+            "title": "印度洋大地震与海啸",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2004,
+            "start_month": 12,
+            "start_day": 26,
+            "precision": "day",
+            "location_name": "印度尼西亚班达亚齐",
+            "lat": 5.5483,
+            "lng": 95.3238,
+            "importance": 5,
+            "summary": "印度洋强震引发跨洋海啸，造成二十余万人死亡。",
+            "detail": "2004年12月26日苏门答腊近海发生9.1级地震并引发海啸，印尼、斯里兰卡、印度、泰国及东非多国受灾，促使印度洋海啸预警系统建设。",
+            "regions": [
+                "southeast_asia",
+                "south_asia",
+                "east_africa"
+            ],
+            "sources": [
+                "britannica_tsunami_2004"
+            ]
+        },
+        {
+            "key": "eu_enlargement_2004",
+            "title": "欧盟东扩",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2004,
+            "start_month": 5,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "比利时布鲁塞尔",
+            "lat": 50.8503,
+            "lng": 4.3517,
+            "entity": "european_union",
+            "importance": 4,
+            "summary": "十个中东欧与地中海国家加入欧盟，欧盟规模显著扩大。",
+            "detail": "2004年5月1日波兰、捷克、匈牙利、斯洛伐克、斯洛文尼亚、爱沙尼亚、拉脱维亚、立陶宛、塞浦路斯与马耳他加入欧盟，冷战后欧洲一体化达到新阶段。",
+            "regions": [
+                "europe",
+                "eastern_europe"
+            ],
+            "sources": [
+                "eu_history"
+            ]
+        },
+        {
+            "key": "kyoto_force_2005",
+            "title": "《京都议定书》生效",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2005,
+            "start_month": 2,
+            "start_day": 16,
+            "precision": "day",
+            "location_name": "全球",
+            "lat": 0,
+            "lng": 0,
+            "representative_location": true,
+            "importance": 3,
+            "summary": "《京都议定书》正式生效，发达国家减排承诺进入实施阶段。",
+            "detail": "在俄罗斯批准后，《京都议定书》于2005年2月16日生效，附件一国家承担量化减排义务，但美国未批准，发展中国家未设强制目标，气候治理格局复杂。",
+            "regions": [
+                "global"
+            ],
+            "sources": [
+                "unfccc_paris",
+                "britannica_kyoto_protocol"
+            ]
+        },
+        {
+            "key": "iphone_2007",
+            "title": "iPhone 发布",
+            "type": "science",
+            "period": "contemporary",
+            "start_year": 2007,
+            "start_month": 1,
+            "start_day": 9,
+            "precision": "day",
+            "location_name": "美国加利福尼亚州旧金山",
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "苹果发布iPhone，推动智能手机与移动互联网普及。",
+            "detail": "2007年1月苹果发布首款iPhone，将触屏、互联网与移动通信整合，随后应用商店生态兴起，深刻改变通信、媒体与日常生活方式。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "steve_jobs",
+                    "role": "苹果公司CEO"
+                }
+            ],
+            "sources": [
+                "britannica_iphone"
+            ]
+        },
+        {
+            "key": "financial_crisis_2008",
+            "title": "全球金融危机",
+            "type": "economy",
+            "period": "contemporary",
+            "start_year": 2008,
+            "start_month": 9,
+            "start_day": 15,
+            "precision": "day",
+            "location_name": "美国纽约",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "雷曼兄弟破产引发全球金融动荡与严重经济衰退。",
+            "detail": "2008年9月雷曼兄弟破产，次贷危机演变为全球金融危机，多国金融机构获救，世界经济陷入二战后最严重衰退，推动金融监管改革。",
+            "regions": [
+                "north_america",
+                "global",
+                "europe"
+            ],
+            "sources": [
+                "britannica_financial_crisis_2008",
+                "imf_history"
+            ]
+        },
+        {
+            "key": "beijing_olympics_2008",
+            "title": "北京奥运会",
+            "type": "society_culture",
+            "period": "contemporary",
+            "start_year": 2008,
+            "start_month": 8,
+            "start_day": 8,
+            "end_year": 2008,
+            "end_month": 8,
+            "end_day": 24,
+            "precision": "day",
+            "location_name": "中国北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "entity": "prc",
+            "importance": 4,
+            "summary": "中国首次举办夏季奥运会，向世界展示国家形象。",
+            "detail": "2008年北京举办第29届夏季奥运会，中国代表团位居金牌榜首，赛事组织与基础设施建设受到广泛关注，成为中国现代化进程中的标志性事件。",
+            "regions": [
+                "east_asia",
+                "global"
+            ],
+            "sources": [
+                "britannica_beijing_olympics_2008"
+            ]
+        },
+        {
+            "key": "copenhagen_2009",
+            "title": "哥本哈根气候大会",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2009,
+            "start_month": 12,
+            "start_day": 7,
+            "end_year": 2009,
+            "end_month": 12,
+            "end_day": 18,
+            "precision": "day",
+            "location_name": "丹麦哥本哈根",
+            "lat": 55.6761,
+            "lng": 12.5683,
+            "importance": 3,
+            "summary": "气候谈判未能达成有约束力协议，仅形成政治共识。",
+            "detail": "2009年《联合国气候变化框架公约》第十五次缔约方会议在哥本哈根举行，最终通过不具法律约束力的《哥本哈根协议》，暴露出全球气候治理的分歧。",
+            "regions": [
+                "global",
+                "europe"
+            ],
+            "sources": [
+                "unfccc_paris",
+                "un_history"
+            ]
+        },
+        {
+            "key": "haiti_earthquake_2010",
+            "title": "海地大地震",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2010,
+            "start_month": 1,
+            "start_day": 12,
+            "precision": "day",
+            "location_name": "海地太子港",
+            "lat": 18.5944,
+            "lng": -72.3074,
+            "entity": "haiti",
+            "importance": 4,
+            "summary": "海地发生强震，首都太子港严重损毁，伤亡惨重。",
+            "detail": "2010年1月12日海地发生7.0级地震，太子港大量建筑倒塌，死亡人数超过二十万，国际社会展开大规模救援与重建，暴露脆弱国家的治理困境。",
+            "regions": [
+                "central_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_haiti_earthquake_2010"
+            ]
+        },
+        {
+            "key": "arab_spring_2010",
+            "title": "阿拉伯之春",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 2010,
+            "start_month": 12,
+            "start_day": 17,
+            "end_year": 2012,
+            "precision": "range",
+            "location_name": "突尼斯突尼斯市",
+            "lat": 36.8065,
+            "lng": 10.1815,
+            "representative_location": true,
+            "importance": 5,
+            "summary": "突尼斯、埃及、利比亚等国爆发大规模抗议，多个政权更迭。",
+            "detail": "2010年底突尼斯小贩自焚事件引发全国抗议，运动迅速蔓延至埃及、利比亚、叙利亚、也门等国，导致多国政权更迭或内战，深刻改变中东与北非政治格局。",
+            "regions": [
+                "north_africa",
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_arab_spring"
+            ]
+        },
+        {
+            "key": "japan_earthquake_2011",
+            "title": "东日本大地震与福岛核事故",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2011,
+            "start_month": 3,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "日本宫城县仙台附近海域",
+            "lat": 38.2682,
+            "lng": 140.8694,
+            "importance": 5,
+            "summary": "日本东北近海强震引发海啸与福岛核事故，造成重大灾难。",
+            "detail": "2011年3月11日东日本发生9.0级地震并引发巨大海啸，造成约一万八千人死亡或失踪，福岛第一核电站发生堆芯熔毁与放射性泄漏，推动全球核能政策反思。",
+            "regions": [
+                "east_asia",
+                "global"
+            ],
+            "sources": [
+                "britannica_fukushima"
+            ]
+        },
+        {
+            "key": "bin_laden_raid_2011",
+            "title": "本·拉登被击毙",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2011,
+            "start_month": 5,
+            "start_day": 2,
+            "precision": "day",
+            "location_name": "巴基斯坦阿伯塔巴德",
+            "lat": 34.1688,
+            "lng": 73.2215,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "美军特种部队在巴基斯坦击毙基地组织领导人本·拉登。",
+            "detail": "2011年5月2日美军海豹突击队在巴基斯坦阿伯塔巴德发动突袭，击毙本·拉登，成为美国反恐战争的重要节点，也引发关于主权与行动的争议。",
+            "regions": [
+                "south_asia",
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "obama",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "osama_bin_laden",
+                    "role": "被击毙目标"
+                }
+            ],
+            "sources": [
+                "britannica_bin_laden",
+                "britannica_9_11"
+            ]
+        },
+        {
+            "key": "south_sudan_independence_2011",
+            "title": "南苏丹独立",
+            "type": "colonial_independence",
+            "period": "contemporary",
+            "start_year": 2011,
+            "start_month": 7,
+            "start_day": 9,
+            "precision": "day",
+            "location_name": "南苏丹朱巴",
+            "lat": 4.8594,
+            "lng": 31.5713,
+            "entity": "south_sudan",
+            "importance": 4,
+            "summary": "南苏丹经公投独立，成为非洲第54个国家。",
+            "detail": "根据2005年《全面和平协议》与2011年公投结果，南苏丹于2011年7月9日独立，结束与苏丹的长期内战，但独立后仍面临族群冲突与经济困难。",
+            "regions": [
+                "east_africa"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "syrian_civil_war_2011",
+            "title": "叙利亚内战爆发",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2011,
+            "start_month": 3,
+            "start_day": 15,
+            "precision": "day",
+            "location_name": "叙利亚大马士革",
+            "lat": 33.5138,
+            "lng": 36.2765,
+            "entity": "syria",
+            "importance": 5,
+            "summary": "叙利亚爆发大规模抗议并演变为长期内战，多方势力介入。",
+            "detail": "2011年叙利亚抗议活动遭镇压后演变为武装冲突，政府军、反对派、库尔德武装与极端组织多方交战，引发严重人道危机与大国介入。",
+            "regions": [
+                "west_asia",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "bashar_al_assad",
+                    "role": "叙利亚总统"
+                }
+            ],
+            "sources": [
+                "britannica_syrian_civil_war"
+            ]
+        },
+        {
+            "key": "snowden_2013",
+            "title": "斯诺登泄露监控项目",
+            "type": "society_culture",
+            "period": "contemporary",
+            "start_year": 2013,
+            "start_month": 6,
+            "start_day": 5,
+            "precision": "day",
+            "location_name": "中国香港",
+            "lat": 22.3193,
+            "lng": 114.1694,
+            "importance": 3,
+            "summary": "斯诺登披露美国大规模监控项目，引发全球隐私与安全争论。",
+            "detail": "2013年美国国家安全局承包商雇员斯诺登向媒体披露大规模通信监控项目，引发关于隐私权、国家安全与数字治理的全球讨论。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_snowden"
+            ]
+        },
+        {
+            "key": "crimea_annexation_2014",
+            "title": "克里米亚并入俄罗斯",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2014,
+            "start_month": 3,
+            "start_day": 18,
+            "precision": "day",
+            "location_name": "克里米亚辛菲罗波尔",
+            "lat": 44.9521,
+            "lng": 34.1024,
+            "entity": "russian_federation",
+            "importance": 5,
+            "confidence_level": "disputed",
+            "controversy": "俄罗斯将其表述为公投后并入，乌克兰与国际多数国家认定为吞并，公投的合法性与武力环境存在重大争议。",
+            "summary": "俄罗斯在克里米亚举行公投后宣布并入，国际社会普遍不予承认。",
+            "detail": "2014年乌克兰政局变动后，俄军在克里米亚展开行动并举行公投，俄罗斯随后宣布克里米亚并入。乌克兰与多数国家认定此举违反国际法，事件导致西方制裁与地区冲突升级。",
+            "regions": [
+                "eastern_europe",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "putin",
+                    "role": "俄罗斯总统"
+                }
+            ],
+            "sources": [
+                "britannica_ukraine_war"
+            ]
+        },
+        {
+            "key": "ebola_2014",
+            "title": "西非埃博拉疫情",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2014,
+            "start_month": 3,
+            "end_year": 2016,
+            "end_month": 1,
+            "precision": "range",
+            "location_name": "西非",
+            "lat": 6.2907,
+            "lng": -10.7605,
+            "representative_location": true,
+            "importance": 4,
+            "summary": "埃博拉病毒在西非大规模暴发，造成上万人死亡。",
+            "detail": "2014—2016年埃博拉疫情主要在几内亚、利比里亚与塞拉利昂暴发，超过一万人死亡，暴露全球卫生应急体系短板，推动疫苗与公共卫生能力建设。",
+            "regions": [
+                "west_africa",
+                "global"
+            ],
+            "sources": [
+                "who_ebola",
+                "britannica_ebola"
+            ]
+        },
+        {
+            "key": "paris_agreement_2015",
+            "title": "《巴黎协定》达成",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2015,
+            "start_month": 12,
+            "start_day": 12,
+            "precision": "day",
+            "location_name": "法国巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "importance": 5,
+            "summary": "全球多数国家就控制温升达成具有普遍性的气候协定。",
+            "detail": "2015年《联合国气候变化框架公约》第二十一次缔约方会议通过《巴黎协定》，确立将全球平均气温升幅控制在2℃以内并努力限制在1.5℃的目标，采用国家自主贡献模式。",
+            "regions": [
+                "global",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "merkel",
+                    "role": "德国总理"
+                },
+                {
+                    "person": "modi",
+                    "role": "印度总理"
+                }
+            ],
+            "sources": [
+                "unfccc_paris",
+                "ipcc_portal"
+            ]
+        },
+        {
+            "key": "sdgs_2015",
+            "title": "联合国可持续发展目标通过",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2015,
+            "start_month": 9,
+            "start_day": 25,
+            "precision": "day",
+            "location_name": "美国纽约",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "importance": 4,
+            "summary": "联合国通过2030年可持续发展议程与17项目标。",
+            "detail": "2015年联合国峰会通过《2030年可持续发展议程》，提出消除贫困、教育、健康、气候行动等17项可持续发展目标，成为国际发展合作的新框架。",
+            "regions": [
+                "global",
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "xi_jinping",
+                    "role": "中国国家主席"
+                },
+                {
+                    "person": "malala",
+                    "role": "教育倡导者"
+                }
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "brexit_2016",
+            "title": "英国脱欧公投",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 2016,
+            "start_month": 6,
+            "start_day": 23,
+            "precision": "day",
+            "location_name": "英国伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "entity": "uk_gb_ireland",
+            "importance": 5,
+            "summary": "英国公投决定退出欧盟，欧洲一体化遭遇重大挫折。",
+            "detail": "2016年6月英国举行脱欧公投，52%选民支持退出欧盟，随后经历多年谈判，英国于2020年1月正式退出，对欧洲政治与经济格局产生深远影响。",
+            "regions": [
+                "europe",
+                "global"
+            ],
+            "sources": [
+                "britannica_brexit",
+                "eu_history"
+            ]
+        },
+        {
+            "key": "george_floyd_2020",
+            "title": "弗洛伊德事件与全球反种族主义运动",
+            "type": "society_culture",
+            "period": "contemporary",
+            "start_year": 2020,
+            "start_month": 5,
+            "start_day": 25,
+            "precision": "day",
+            "location_name": "美国明尼苏达州明尼阿波利斯",
+            "lat": 44.9778,
+            "lng": -93.265,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "弗洛伊德遭警察暴力致死，引发全球范围反种族主义抗议。",
+            "detail": "2020年5月乔治·弗洛伊德在明尼阿波利斯被警察跪压颈部后死亡，视频传播引发美国及多国大规模抗议，推动对警察执法与系统性种族歧视的讨论。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_george_floyd"
+            ]
+        },
+        {
+            "key": "covid_2020",
+            "title": "COVID-19 全球大流行",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2019,
+            "start_month": 12,
+            "end_year": 2023,
+            "end_month": 5,
+            "precision": "range",
+            "location_name": "全球（早期中心：中国武汉）",
+            "lat": 30.5928,
+            "lng": 114.3055,
+            "representative_location": true,
+            "importance": 5,
+            "summary": "新冠病毒引发全球大流行，造成重大公共卫生与经济影响。",
+            "detail": "2019年底武汉报告不明原因肺炎，2020年1月世卫组织宣布国际关注的突发公共卫生事件，3月宣布全球大流行。疫情导致数百万人死亡、全球供应链中断与大规模封锁政策。",
+            "regions": [
+                "global",
+                "east_asia"
+            ],
+            "sources": [
+                "who_covid",
+                "britannica_covid"
+            ]
+        },
+        {
+            "key": "jan6_2021",
+            "title": "美国国会山骚乱",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 2021,
+            "start_month": 1,
+            "start_day": 6,
+            "precision": "day",
+            "location_name": "美国华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "特朗普支持者冲击国会大厦，试图阻止选举结果认证。",
+            "detail": "2021年1月6日美国国会认证大选结果期间，大批示威者冲击国会大厦，造成人员伤亡与设施破坏，引发对民主制度与政治极化的广泛讨论。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_jan6"
+            ]
+        },
+        {
+            "key": "glasgow_cop26_2021",
+            "title": "格拉斯哥气候大会（COP26）",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2021,
+            "start_month": 10,
+            "start_day": 31,
+            "end_year": 2021,
+            "end_month": 11,
+            "end_day": 12,
+            "precision": "day",
+            "location_name": "英国苏格兰格拉斯哥",
+            "lat": 55.8642,
+            "lng": -4.2518,
+            "importance": 3,
+            "summary": "COP26通过《格拉斯哥气候公约》，强化减排与煤炭退出承诺。",
+            "detail": "2021年格拉斯哥气候大会通过《格拉斯哥气候公约》，首次明确提及逐步减少煤炭使用，并推动提高减排目标与气候融资，但落实力度仍受质疑。",
+            "regions": [
+                "global",
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "greta_thunberg",
+                    "role": "气候活动家"
+                }
+            ],
+            "sources": [
+                "unfccc_paris"
+            ]
+        },
+        {
+            "key": "ukraine_war_2022",
+            "title": "俄乌战争全面爆发",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2022,
+            "start_month": 2,
+            "start_day": 24,
+            "precision": "day",
+            "location_name": "乌克兰基辅",
+            "lat": 50.4501,
+            "lng": 30.5234,
+            "entity": "russian_federation",
+            "importance": 5,
+            "summary": "俄罗斯对乌克兰发动全面军事行动，欧洲爆发大规模战争。",
+            "detail": "2022年2月24日俄罗斯从多方向对乌克兰发动军事行动，乌克兰进行抵抗并获得西方军事与经济援助，战争造成大量伤亡、难民潮与全球能源粮食市场动荡。",
+            "regions": [
+                "eastern_europe",
+                "europe",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "putin",
+                    "role": "俄罗斯总统"
+                }
+            ],
+            "sources": [
+                "britannica_ukraine_war",
+                "un_history"
+            ]
+        },
+        {
+            "key": "webb_telescope_2022",
+            "title": "詹姆斯·韦布空间望远镜公布首批图像",
+            "type": "science",
+            "period": "contemporary",
+            "start_year": 2022,
+            "start_month": 7,
+            "start_day": 12,
+            "precision": "day",
+            "location_name": "美国马里兰州巴尔的摩",
+            "lat": 39.2904,
+            "lng": -76.6122,
+            "importance": 4,
+            "summary": "韦布望远镜发布首批深空图像，开启红外观测新时代。",
+            "detail": "2021年底发射的詹姆斯·韦布空间望远镜于2022年7月公布首批全彩图像，其在红外波段的观测能力推动系外行星、早期星系与恒星形成研究。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "nasa_webb"
+            ]
+        },
+        {
+            "key": "chatgpt_2022",
+            "title": "ChatGPT 发布与生成式 AI 浪潮",
+            "type": "science",
+            "period": "contemporary",
+            "start_year": 2022,
+            "start_month": 11,
+            "start_day": 30,
+            "precision": "day",
+            "location_name": "美国加利福尼亚州旧金山",
+            "lat": 37.7749,
+            "lng": -122.4194,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "ChatGPT 发布，生成式人工智能进入大规模应用阶段。",
+            "detail": "2022年11月OpenAI发布ChatGPT，基于大语言模型的对话式应用迅速普及，推动人工智能在教育、办公、软件与内容生产领域的广泛应用与监管讨论。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_ai"
+            ]
+        },
+        {
+            "key": "turkey_syria_earthquake_2023",
+            "title": "土耳其-叙利亚大地震",
+            "type": "disaster_health",
+            "period": "contemporary",
+            "start_year": 2023,
+            "start_month": 2,
+            "start_day": 6,
+            "precision": "day",
+            "location_name": "土耳其卡赫拉曼马拉什",
+            "lat": 37.5858,
+            "lng": 36.9371,
+            "importance": 4,
+            "summary": "土耳其南部与叙利亚北部发生强震，造成数万人死亡。",
+            "detail": "2023年2月6日土耳其南部连续发生7.8级与7.5级地震，叙利亚北部亦受重创，死亡人数超过五万，暴露出建筑抗震与跨境救援的挑战。",
+            "regions": [
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_turkey_syria_earthquake_2023"
+            ]
+        },
+        {
+            "key": "israel_hamas_war_2023",
+            "title": "以色列-哈马斯战争",
+            "type": "war",
+            "period": "contemporary",
+            "start_year": 2023,
+            "start_month": 10,
+            "start_day": 7,
+            "precision": "day",
+            "location_name": "加沙地带",
+            "lat": 31.5017,
+            "lng": 34.4668,
+            "entity": "israel",
+            "importance": 5,
+            "summary": "哈马斯袭击以色列后，以色列对加沙发动大规模军事行动。",
+            "detail": "2023年10月7日哈马斯对以色列发动突袭，造成大量人员伤亡与人质被劫持，以色列随后对加沙展开军事行动，冲突造成严重人道危机并引发国际社会分歧。",
+            "regions": [
+                "west_asia",
+                "global"
+            ],
+            "sources": [
+                "britannica_israel_hamas_war"
+            ]
+        },
+        {
+            "key": "mexico_city_earthquake_1985",
+            "title": "墨西哥城大地震",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1985,
+            "start_month": 9,
+            "start_day": 19,
+            "precision": "day",
+            "location_name": "墨西哥墨西哥城",
+            "lat": 19.4326,
+            "lng": -99.1332,
+            "importance": 4,
+            "summary": "墨西哥城发生强震，大量建筑倒塌，死亡逾万人。",
+            "detail": "1985年9月19日墨西哥城发生8.0级地震，软土盆地放大震害，大量建筑倒塌，死亡人数超过一万，推动墨西哥建筑规范与灾害应急改革。",
+            "regions": [
+                "central_america"
+            ],
+            "sources": [
+                "britannica_mexico_city_earthquake",
+                "ourworldindata"
+            ]
+        },
+        {
+            "key": "nz_nuclear_free_1987",
+            "title": "新西兰无核区政策",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1987,
+            "start_month": 6,
+            "start_day": 8,
+            "precision": "day",
+            "location_name": "新西兰惠灵顿",
+            "lat": -41.2865,
+            "lng": 174.7762,
+            "importance": 3,
+            "summary": "新西兰立法禁止核武器进入，与美国安全关系一度紧张。",
+            "detail": "1987年新西兰通过《无核区、裁军与军控法》，禁止核武器进入领土与领海，导致美国中止条约同盟义务，成为小国核裁军政策的标志性案例。",
+            "regions": [
+                "oceania"
+            ],
+            "sources": [
+                "britannica_new_zealand"
+            ]
+        },
+        {
+            "key": "myanmar_uprising_1988",
+            "title": "缅甸8888民主运动",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1988,
+            "start_month": 8,
+            "start_day": 8,
+            "precision": "day",
+            "location_name": "缅甸仰光",
+            "lat": 16.8661,
+            "lng": 96.1951,
+            "importance": 4,
+            "summary": "缅甸爆发全国民主抗议，遭军方镇压，昂山素季崛起。",
+            "detail": "1988年8月8日缅甸学生与市民发起大规模民主抗议，军方实施镇压并接管政权，昂山素季在运动中成为民主象征，随后长期被软禁。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "sources": [
+                "britannica_myanmar"
+            ]
+        },
+        {
+            "key": "indonesia_reformasi_1998",
+            "title": "印尼改革运动",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 1998,
+            "start_month": 5,
+            "start_day": 21,
+            "precision": "day",
+            "location_name": "印度尼西亚雅加达",
+            "lat": -6.2088,
+            "lng": 106.8456,
+            "importance": 4,
+            "summary": "苏哈托在亚洲金融危机与大规模抗议中辞职，印尼民主化启动。",
+            "detail": "1998年亚洲金融危机重创印尼经济，学生抗议与族群骚乱蔓延，执政三十二年的苏哈托于5月21日辞职，印尼进入民主转型与地方自治改革时期。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "sources": [
+                "britannica_indonesia"
+            ]
+        },
+        {
+            "key": "sydney_olympics_2000",
+            "title": "悉尼奥运会",
+            "type": "society_culture",
+            "period": "contemporary",
+            "start_year": 2000,
+            "start_month": 9,
+            "start_day": 15,
+            "end_year": 2000,
+            "end_month": 10,
+            "end_day": 1,
+            "precision": "day",
+            "location_name": "澳大利亚悉尼",
+            "lat": -33.8688,
+            "lng": 151.2093,
+            "importance": 3,
+            "summary": "澳大利亚举办第27届夏季奥运会，原住民议题受到关注。",
+            "detail": "2000年悉尼举办夏季奥运会，赛事组织与场馆建设获得好评，开幕式融入原住民文化元素，也引发对澳大利亚原住民权利与历史正义的讨论。",
+            "regions": [
+                "oceania"
+            ],
+            "sources": [
+                "britannica_sydney_olympics"
+            ]
+        },
+        {
+            "key": "timor_leste_independence_2002",
+            "title": "东帝汶独立",
+            "type": "colonial_independence",
+            "period": "contemporary",
+            "start_year": 2002,
+            "start_month": 5,
+            "start_day": 20,
+            "precision": "day",
+            "location_name": "东帝汶帝力",
+            "lat": -8.5569,
+            "lng": 125.5603,
+            "importance": 4,
+            "summary": "东帝汶经联合国托管后正式独立，成为21世纪首个新国家。",
+            "detail": "东帝汶在1999年公投选择独立后经历暴力冲突，联合国过渡行政当局接管，2002年5月20日正式独立，是21世纪第一个诞生的主权国家。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "colombia_farc_peace_2016",
+            "title": "哥伦比亚和平协议",
+            "type": "international",
+            "period": "contemporary",
+            "start_year": 2016,
+            "start_month": 11,
+            "start_day": 24,
+            "precision": "day",
+            "location_name": "哥伦比亚波哥大",
+            "lat": 4.711,
+            "lng": -74.0721,
+            "importance": 4,
+            "summary": "哥伦比亚政府与革命武装力量签署和平协议，结束长期内战。",
+            "detail": "2016年哥伦比亚政府与哥伦比亚革命武装力量签署和平协议，结束持续半个多世纪的冲突，协议在公投被否决后经修订获国会批准，部分武装派别继续活动。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_colombia"
+            ]
+        },
+        {
+            "key": "sudan_revolution_2019",
+            "title": "苏丹革命",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 2019,
+            "start_month": 4,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "苏丹喀土穆",
+            "lat": 15.5007,
+            "lng": 32.5599,
+            "importance": 4,
+            "summary": "苏丹大规模抗议迫使巴希尔下台，开启政治过渡。",
+            "detail": "2018年底苏丹因经济危机爆发抗议，2019年4月军方罢黜执政三十年的巴希尔，随后军方与平民反对派达成过渡协议，2021年政变再次打断转型。",
+            "regions": [
+                "east_africa"
+            ],
+            "sources": [
+                "britannica_sudan"
+            ]
+        },
+        {
+            "key": "chile_social_outburst_2019",
+            "title": "智利社会危机",
+            "type": "politics",
+            "period": "contemporary",
+            "start_year": 2019,
+            "start_month": 10,
+            "start_day": 18,
+            "precision": "day",
+            "location_name": "智利圣地亚哥",
+            "lat": -33.4489,
+            "lng": -70.6693,
+            "importance": 3,
+            "summary": "地铁票价上涨引发大规模抗议，推动制宪进程。",
+            "detail": "2019年10月智利地铁涨价引发学生抗议并迅速扩大为全国性社会运动，政府部署军队维持秩序，随后启动修宪公投，2022年新宪法草案被否决。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_chile"
+            ]
+        }
+    ],
+    "relations": [
+        {
+            "from": "person:reagan",
+            "to": "event:inf_treaty_1987",
+            "type": "participated_in",
+            "description": "里根与戈尔巴乔夫签署中导条约"
+        },
+        {
+            "from": "person:gorbachev",
+            "to": "event:inf_treaty_1987",
+            "type": "participated_in",
+            "description": "戈尔巴乔夫签署中导条约"
+        },
+        {
+            "from": "person:gorbachev",
+            "to": "event:soviet_dissolution_1991",
+            "type": "participated_in",
+            "description": "戈尔巴乔夫在苏联解体中辞职"
+        },
+        {
+            "from": "person:thatcher",
+            "to": "event:falklands_war_1982",
+            "type": "participated_in",
+            "description": "撒切尔领导英国应对马岛战争"
+        },
+        {
+            "from": "person:yeltsin",
+            "to": "event:soviet_dissolution_1991",
+            "type": "participated_in",
+            "description": "叶利钦推动俄罗斯独立并主导苏联解体进程"
+        },
+        {
+            "from": "person:mandela",
+            "to": "event:south_africa_election_1994",
+            "type": "participated_in",
+            "description": "曼德拉领导非国大赢得首次不分种族大选"
+        },
+        {
+            "from": "person:desmond_tutu",
+            "to": "event:south_africa_election_1994",
+            "type": "participated_in",
+            "description": "图图推动种族和解与民主转型"
+        },
+        {
+            "from": "person:bill_clinton",
+            "to": "event:oslo_accords_1993",
+            "type": "participated_in",
+            "description": "克林顿主持奥斯陆协议签署仪式"
+        },
+        {
+            "from": "person:obama",
+            "to": "event:bin_laden_raid_2011",
+            "type": "participated_in",
+            "description": "奥巴马下令实施击毙本·拉登的行动"
+        },
+        {
+            "from": "person:george_w_bush",
+            "to": "event:afghanistan_war_2001",
+            "type": "participated_in",
+            "description": "小布什政府发动阿富汗战争"
+        },
+        {
+            "from": "person:george_w_bush",
+            "to": "event:iraq_war_2003",
+            "type": "participated_in",
+            "description": "小布什政府发动伊拉克战争"
+        },
+        {
+            "from": "person:putin",
+            "to": "event:crimea_annexation_2014",
+            "type": "participated_in",
+            "description": "普京主导克里米亚并入俄罗斯"
+        },
+        {
+            "from": "person:putin",
+            "to": "event:ukraine_war_2022",
+            "type": "participated_in",
+            "description": "普京宣布对乌克兰发动军事行动"
+        },
+        {
+            "from": "person:merkel",
+            "to": "event:paris_agreement_2015",
+            "type": "participated_in",
+            "description": "默克尔参与巴黎气候协定谈判"
+        },
+        {
+            "from": "person:xi_jinping",
+            "to": "event:sdgs_2015",
+            "type": "participated_in",
+            "description": "习近平出席联合国可持续发展峰会"
+        },
+        {
+            "from": "person:modi",
+            "to": "event:paris_agreement_2015",
+            "type": "participated_in",
+            "description": "莫迪推动印度参与巴黎协定"
+        },
+        {
+            "from": "person:malala",
+            "to": "event:sdgs_2015",
+            "type": "participated_in",
+            "description": "马拉拉呼吁将教育纳入可持续发展目标"
+        },
+        {
+            "from": "person:greta_thunberg",
+            "to": "event:glasgow_cop26_2021",
+            "type": "participated_in",
+            "description": "通贝里在COP26期间组织气候抗议"
+        },
+        {
+            "from": "person:saddam_hussein",
+            "to": "event:gulf_war_1991",
+            "type": "participated_in",
+            "description": "萨达姆领导伊拉克应对海湾战争"
+        },
+        {
+            "from": "person:osama_bin_laden",
+            "to": "event:nine_eleven_2001",
+            "type": "participated_in",
+            "description": "本·拉登策划9·11恐怖袭击"
+        },
+        {
+            "from": "person:bashar_al_assad",
+            "to": "event:syrian_civil_war_2011",
+            "type": "participated_in",
+            "description": "阿萨德政府镇压抗议并主导内战"
+        },
+        {
+            "from": "person:lech_walesa",
+            "to": "event:eastern_europe_1989",
+            "type": "participated_in",
+            "description": "瓦文萨领导团结工会推动波兰转型"
+        },
+        {
+            "from": "person:bill_gates",
+            "to": "event:ibm_pc_1981",
+            "type": "related_to",
+            "description": "微软为IBM PC提供操作系统"
+        },
+        {
+            "from": "person:steve_jobs",
+            "to": "event:iphone_2007",
+            "type": "participated_in",
+            "description": "乔布斯发布首款iPhone"
+        },
+        {
+            "from": "person:tim_berners_lee",
+            "to": "event:world_wide_web_1991",
+            "type": "participated_in",
+            "description": "伯纳斯-李公开万维网"
+        },
+        {
+            "from": "person:reagan",
+            "to": "event:berlin_wall_fall_1989",
+            "type": "related_to",
+            "description": "里根1987年呼吁拆除柏林墙，影响冷战舆论"
+        },
+        {
+            "from": "person:john_paul_ii",
+            "to": "event:eastern_europe_1989",
+            "type": "related_to",
+            "description": "若望保禄二世对东欧社会运动产生道义影响"
+        },
+        {
+            "from": "political_entity:soviet_union",
+            "to": "political_entity:russian_federation",
+            "type": "related_to",
+            "description": "俄罗斯联邦为苏联主要继承国"
+        },
+        {
+            "from": "political_entity:eec",
+            "to": "political_entity:european_union",
+            "type": "related_to",
+            "description": "欧洲经济共同体发展为欧洲联盟"
+        },
+        {
+            "from": "political_entity:oau",
+            "to": "political_entity:african_union",
+            "type": "related_to",
+            "description": "非洲统一组织改组为非洲联盟"
+        }
+    ]
+}

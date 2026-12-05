@@ -39,4 +39,25 @@ Route::group([
 
     // 历史路线节点
     $router->resource('history/route-stops', \App\Admin\Controllers\HistoricalRouteStopController::class);
+
+    // ============ 数据源与数据治理 ============
+
+    // 数据源目录（授权、覆盖范围、接入状态）
+    $router->resource('data/sources', \App\Admin\Controllers\DataSourceController::class);
+
+    // 采集/导入运行日志
+    $router->resource('data/import-runs', \App\Admin\Controllers\ImportRunController::class);
+
+    // 原始记录层（只读）
+    $router->resource('data/raw-records', \App\Admin\Controllers\RawRecordController::class);
+
+    // 待合并实体审核队列
+    $router->resource('data/merge-candidates', \App\Admin\Controllers\MergeCandidateController::class);
+
+    // 数据覆盖率与质量管理
+    $router->get('data/coverage', [\App\Admin\Controllers\CoverageController::class, 'index']);
+
+    // 轻量数据任务入口（同步目录、快照、去重扫描）
+    $router->get('data/tasks', [\App\Admin\Controllers\DataTaskController::class, 'index']);
+    $router->post('data/tasks/{task}', [\App\Admin\Controllers\DataTaskController::class, 'run']);
 });

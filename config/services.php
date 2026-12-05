@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    /*
+    | Wikidata SPARQL 访问配置。
+    | endpoint 留空时自动在官方端点与 QLever Wikidata 镜像之间回退，
+    | 便于 query.wikidata.org 不可达的网络环境（如国内直连）。
+    */
+    'wikidata' => [
+        'endpoint' => env('WIKIDATA_SPARQL_ENDPOINT'),
+        'timeout' => (int) env('WIKIDATA_SPARQL_TIMEOUT', 60),
+    ],
+
 ];

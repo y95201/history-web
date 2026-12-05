@@ -17,6 +17,7 @@ class Region extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'external_id',
         'name',
         'name_en',
         'parent_id',

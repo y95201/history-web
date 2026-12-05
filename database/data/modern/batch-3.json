@@ -1,0 +1,3167 @@
+{
+    "_meta": {
+        "batch": 3,
+        "range": "1946-1980"
+    },
+    "entities": [
+        {
+            "key": "prc",
+            "name": "中华人民共和国",
+            "name_en": "People's Republic of China",
+            "type": "社会主义共和国",
+            "capital": "北京",
+            "region": "east_asia",
+            "start_year": 1949,
+            "end_year": null,
+            "description": "1949年成立的社会主义国家。",
+            "sources": [
+                "britannica_mao"
+            ]
+        },
+        {
+            "key": "india",
+            "name": "印度",
+            "name_en": "Republic of India",
+            "type": "联邦共和国",
+            "capital": "新德里",
+            "region": "south_asia",
+            "start_year": 1947,
+            "end_year": null,
+            "description": "1947年独立、1950年成为共和国的南亚大国。",
+            "sources": [
+                "britannica_partition_india",
+                "britannica_gandhi"
+            ]
+        },
+        {
+            "key": "pakistan",
+            "name": "巴基斯坦",
+            "name_en": "Pakistan",
+            "type": "联邦共和国",
+            "capital": "卡拉奇",
+            "region": "south_asia",
+            "start_year": 1947,
+            "end_year": null,
+            "description": "印巴分治后建立的南亚国家，1971年东巴独立为孟加拉国。",
+            "sources": [
+                "britannica_partition_india"
+            ]
+        },
+        {
+            "key": "israel",
+            "name": "以色列",
+            "name_en": "State of Israel",
+            "type": "共和国",
+            "capital": "耶路撒冷",
+            "region": "west_asia",
+            "start_year": 1948,
+            "end_year": null,
+            "description": "1948年建立的犹太国家，中东冲突核心之一。",
+            "sources": [
+                "britannica_israel",
+                "un_history"
+            ]
+        },
+        {
+            "key": "egypt",
+            "name": "埃及",
+            "name_en": "Egypt",
+            "type": "共和国",
+            "capital": "开罗",
+            "region": "north_africa",
+            "start_year": 1953,
+            "end_year": null,
+            "description": "1952年革命后由君主制转为共和国，纳赛尔时期成为阿拉伯民族主义中心。",
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "ghana",
+            "name": "加纳",
+            "name_en": "Ghana",
+            "type": "共和国",
+            "capital": "阿克拉",
+            "region": "west_africa",
+            "start_year": 1957,
+            "end_year": null,
+            "description": "撒哈拉以南非洲首个独立国家（1957）。",
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "congo",
+            "name": "刚果共和国",
+            "name_en": "Republic of the Congo",
+            "type": "共和国",
+            "capital": "利奥波德维尔",
+            "region": "central_africa",
+            "start_year": 1960,
+            "end_year": null,
+            "description": "1960年脱离比利时独立，随即陷入危机。",
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "cuba",
+            "name": "古巴",
+            "name_en": "Cuba",
+            "type": "社会主义共和国",
+            "capital": "哈瓦那",
+            "region": "central_america",
+            "start_year": 1959,
+            "end_year": null,
+            "description": "1959年革命后由卡斯特罗领导，冷战时期苏联盟友。",
+            "sources": [
+                "britannica_cuban_revolution"
+            ]
+        },
+        {
+            "key": "north_vietnam",
+            "name": "越南民主共和国",
+            "name_en": "North Vietnam",
+            "type": "社会主义共和国",
+            "capital": "河内",
+            "region": "southeast_asia",
+            "start_year": 1945,
+            "end_year": 1976,
+            "description": "越南北部政权，越南战争主要一方。",
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "south_vietnam",
+            "name": "越南共和国",
+            "name_en": "South Vietnam",
+            "type": "共和国",
+            "capital": "西贡",
+            "region": "southeast_asia",
+            "start_year": 1955,
+            "end_year": 1975,
+            "description": "越南南部政权，1975年被北越统一。",
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "north_korea",
+            "name": "朝鲜民主主义人民共和国",
+            "name_en": "North Korea",
+            "type": "社会主义国家",
+            "capital": "平壤",
+            "region": "east_asia",
+            "start_year": 1948,
+            "end_year": null,
+            "description": "朝鲜半岛北部政权。",
+            "sources": [
+                "britannica_korean_war"
+            ]
+        },
+        {
+            "key": "south_korea",
+            "name": "大韩民国",
+            "name_en": "South Korea",
+            "type": "共和国",
+            "capital": "首尔",
+            "region": "east_asia",
+            "start_year": 1948,
+            "end_year": null,
+            "description": "朝鲜半岛南部政权，20世纪后期实现工业化。",
+            "sources": [
+                "britannica_korean_war"
+            ]
+        },
+        {
+            "key": "west_germany",
+            "name": "德意志联邦共和国",
+            "name_en": "West Germany",
+            "type": "联邦共和国",
+            "capital": "波恩",
+            "region": "europe",
+            "start_year": 1949,
+            "end_year": 1990,
+            "description": "冷战时期西部德国，1990年与东德统一。",
+            "sources": [
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "east_germany",
+            "name": "德意志民主共和国",
+            "name_en": "East Germany",
+            "type": "社会主义国家",
+            "capital": "东柏林",
+            "region": "europe",
+            "start_year": 1949,
+            "end_year": 1990,
+            "description": "冷战时期东部德国，华约成员。",
+            "sources": [
+                "britannica_berlin_wall"
+            ]
+        },
+        {
+            "key": "nigeria",
+            "name": "尼日利亚",
+            "name_en": "Nigeria",
+            "type": "联邦共和国",
+            "capital": "拉各斯",
+            "region": "west_africa",
+            "start_year": 1960,
+            "end_year": null,
+            "description": "1960年独立的非洲人口大国，1967—1970年经历比夫拉战争。",
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "iran_islamic",
+            "name": "伊朗伊斯兰共和国",
+            "name_en": "Islamic Republic of Iran",
+            "type": "神权共和国",
+            "capital": "德黑兰",
+            "region": "west_asia",
+            "start_year": 1979,
+            "end_year": null,
+            "description": "1979年革命后建立的伊斯兰共和国。",
+            "sources": [
+                "britannica_iranian_rev"
+            ]
+        },
+        {
+            "key": "eec",
+            "name": "欧洲经济共同体",
+            "name_en": "European Economic Community",
+            "type": "国际组织",
+            "capital": "布鲁塞尔",
+            "region": "europe",
+            "start_year": 1957,
+            "end_year": 1993,
+            "description": "欧洲一体化核心组织，后发展为欧盟。",
+            "sources": [
+                "eu_history"
+            ]
+        },
+        {
+            "key": "oau",
+            "name": "非洲统一组织",
+            "name_en": "Organization of African Unity",
+            "type": "国际组织",
+            "capital": "亚的斯亚贝巴",
+            "region": "east_africa",
+            "start_year": 1963,
+            "end_year": 2002,
+            "description": "非洲国家区域合作组织，2002年改组为非洲联盟。",
+            "sources": [
+                "britannica_oau"
+            ]
+        }
+    ],
+    "places": [
+        {
+            "key": "beijing",
+            "name": "北京",
+            "name_en": "Beijing",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "modern_location": "中国北京",
+            "description": "中华人民共和国首都。"
+        },
+        {
+            "key": "delhi",
+            "name": "德里",
+            "name_en": "Delhi",
+            "place_type": "capital",
+            "region": "south_asia",
+            "lat": 28.6139,
+            "lng": 77.209,
+            "modern_location": "印度新德里",
+            "description": "印度首都。"
+        },
+        {
+            "key": "karachi",
+            "name": "卡拉奇",
+            "name_en": "Karachi",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 24.8607,
+            "lng": 67.0011,
+            "modern_location": "巴基斯坦卡拉奇",
+            "description": "巴基斯坦初期首都。"
+        },
+        {
+            "key": "dhaka",
+            "name": "达卡",
+            "name_en": "Dhaka",
+            "place_type": "capital",
+            "region": "south_asia",
+            "lat": 23.8103,
+            "lng": 90.4125,
+            "modern_location": "孟加拉国达卡",
+            "description": "孟加拉国首都。"
+        },
+        {
+            "key": "tel_aviv",
+            "name": "特拉维夫",
+            "name_en": "Tel Aviv",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 32.0853,
+            "lng": 34.7818,
+            "modern_location": "以色列特拉维夫",
+            "description": "以色列建国初期临时首都。"
+        },
+        {
+            "key": "jerusalem",
+            "name": "耶路撒冷",
+            "name_en": "Jerusalem",
+            "place_type": "city",
+            "region": "west_asia",
+            "lat": 31.7683,
+            "lng": 35.2137,
+            "modern_location": "耶路撒冷",
+            "description": "中东宗教与政治争议核心城市。"
+        },
+        {
+            "key": "cairo",
+            "name": "开罗",
+            "name_en": "Cairo",
+            "place_type": "capital",
+            "region": "north_africa",
+            "lat": 30.0444,
+            "lng": 31.2357,
+            "modern_location": "埃及开罗",
+            "description": "埃及首都。"
+        },
+        {
+            "key": "suez",
+            "name": "苏伊士",
+            "name_en": "Suez",
+            "place_type": "city",
+            "region": "north_africa",
+            "lat": 29.9668,
+            "lng": 32.5498,
+            "modern_location": "埃及苏伊士",
+            "description": "苏伊士运河城市。"
+        },
+        {
+            "key": "bandung",
+            "name": "万隆",
+            "name_en": "Bandung",
+            "place_type": "city",
+            "region": "southeast_asia",
+            "lat": -6.9175,
+            "lng": 107.6191,
+            "modern_location": "印度尼西亚万隆",
+            "description": "1955年亚非会议举办地。"
+        },
+        {
+            "key": "hanoi",
+            "name": "河内",
+            "name_en": "Hanoi",
+            "place_type": "capital",
+            "region": "southeast_asia",
+            "lat": 21.0278,
+            "lng": 105.8342,
+            "modern_location": "越南河内",
+            "description": "越南民主共和国首都。"
+        },
+        {
+            "key": "saigon",
+            "name": "西贡",
+            "name_en": "Saigon",
+            "place_type": "capital",
+            "region": "southeast_asia",
+            "lat": 10.8231,
+            "lng": 106.6297,
+            "modern_location": "越南胡志明市",
+            "description": "南越首都，1975年陷落。"
+        },
+        {
+            "key": "dien_bien_phu",
+            "name": "奠边府",
+            "name_en": "Dien Bien Phu",
+            "place_type": "battlefield",
+            "region": "southeast_asia",
+            "lat": 21.386,
+            "lng": 103.023,
+            "modern_location": "越南奠边省",
+            "description": "1954年越盟击败法军的地点。"
+        },
+        {
+            "key": "seoul",
+            "name": "汉城",
+            "name_en": "Seoul",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 37.5665,
+            "lng": 126.978,
+            "modern_location": "韩国首尔",
+            "description": "韩国首都。"
+        },
+        {
+            "key": "pyongyang",
+            "name": "平壤",
+            "name_en": "Pyongyang",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 39.0392,
+            "lng": 125.7625,
+            "modern_location": "朝鲜平壤",
+            "description": "朝鲜首都。"
+        },
+        {
+            "key": "tokyo",
+            "name": "东京",
+            "name_en": "Tokyo",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 35.6762,
+            "lng": 139.6503,
+            "modern_location": "日本东京",
+            "description": "日本首都。"
+        },
+        {
+            "key": "washington",
+            "name": "华盛顿",
+            "name_en": "Washington, D.C.",
+            "place_type": "capital",
+            "region": "north_america",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "modern_location": "美国华盛顿哥伦比亚特区",
+            "description": "美国首都。"
+        },
+        {
+            "key": "new_york",
+            "name": "纽约",
+            "name_en": "New York City",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "modern_location": "美国纽约",
+            "description": "联合国总部所在地。"
+        },
+        {
+            "key": "dallas",
+            "name": "达拉斯",
+            "name_en": "Dallas",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 32.7767,
+            "lng": -96.797,
+            "modern_location": "美国达拉斯",
+            "description": "1963年肯尼迪遇刺地。"
+        },
+        {
+            "key": "houston",
+            "name": "休斯敦",
+            "name_en": "Houston",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 29.7604,
+            "lng": -95.3698,
+            "modern_location": "美国休斯敦",
+            "description": "NASA载人航天中心所在地。"
+        },
+        {
+            "key": "cape_canaveral",
+            "name": "卡纳维拉尔角",
+            "name_en": "Cape Canaveral",
+            "place_type": "other",
+            "region": "north_america",
+            "lat": 28.3922,
+            "lng": -80.6077,
+            "modern_location": "美国佛罗里达州",
+            "description": "阿波罗计划发射场。"
+        },
+        {
+            "key": "los_angeles",
+            "name": "洛杉矶",
+            "name_en": "Los Angeles",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 34.0522,
+            "lng": -118.2437,
+            "modern_location": "美国洛杉矶",
+            "description": "ARPANET首个节点所在地之一。"
+        },
+        {
+            "key": "bethel",
+            "name": "贝瑟尔",
+            "name_en": "Bethel",
+            "place_type": "other",
+            "region": "north_america",
+            "lat": 41.7032,
+            "lng": -74.8804,
+            "modern_location": "美国纽约州",
+            "description": "1969年伍德斯托克音乐节举办地。"
+        },
+        {
+            "key": "paris",
+            "name": "巴黎",
+            "name_en": "Paris",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "modern_location": "法国巴黎",
+            "description": "1968年五月风暴中心。"
+        },
+        {
+            "key": "berlin",
+            "name": "柏林",
+            "name_en": "Berlin",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 52.52,
+            "lng": 13.405,
+            "modern_location": "德国柏林",
+            "description": "冷战分裂与柏林墙城市。"
+        },
+        {
+            "key": "budapest",
+            "name": "布达佩斯",
+            "name_en": "Budapest",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 47.4979,
+            "lng": 19.0402,
+            "modern_location": "匈牙利布达佩斯",
+            "description": "1956年匈牙利事件中心。"
+        },
+        {
+            "key": "prague",
+            "name": "布拉格",
+            "name_en": "Prague",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 50.0755,
+            "lng": 14.4378,
+            "modern_location": "捷克布拉格",
+            "description": "1968年布拉格之春中心。"
+        },
+        {
+            "key": "warsaw",
+            "name": "华沙",
+            "name_en": "Warsaw",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 52.2297,
+            "lng": 21.0122,
+            "modern_location": "波兰华沙",
+            "description": "华约总部所在地。"
+        },
+        {
+            "key": "moscow",
+            "name": "莫斯科",
+            "name_en": "Moscow",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 55.7558,
+            "lng": 37.6173,
+            "modern_location": "俄罗斯莫斯科",
+            "description": "苏联首都。"
+        },
+        {
+            "key": "lisbon",
+            "name": "里斯本",
+            "name_en": "Lisbon",
+            "place_type": "capital",
+            "region": "southern_europe",
+            "lat": 38.7223,
+            "lng": -9.1393,
+            "modern_location": "葡萄牙里斯本",
+            "description": "1974年康乃馨革命中心。"
+        },
+        {
+            "key": "accra",
+            "name": "阿克拉",
+            "name_en": "Accra",
+            "place_type": "capital",
+            "region": "west_africa",
+            "lat": 5.6037,
+            "lng": -0.187,
+            "modern_location": "加纳阿克拉",
+            "description": "加纳首都。"
+        },
+        {
+            "key": "kinshasa",
+            "name": "金沙萨",
+            "name_en": "Kinshasa",
+            "place_type": "capital",
+            "region": "central_africa",
+            "lat": -4.4419,
+            "lng": 15.2663,
+            "modern_location": "刚果（金）金沙萨",
+            "description": "刚果首都，1960年独立危机中心。"
+        },
+        {
+            "key": "lagos",
+            "name": "拉各斯",
+            "name_en": "Lagos",
+            "place_type": "city",
+            "region": "west_africa",
+            "lat": 6.5244,
+            "lng": 3.3792,
+            "modern_location": "尼日利亚拉各斯",
+            "description": "尼日利亚首都（至1991年）。"
+        },
+        {
+            "key": "nairobi",
+            "name": "内罗毕",
+            "name_en": "Nairobi",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": -1.2921,
+            "lng": 36.8219,
+            "modern_location": "肯尼亚内罗毕",
+            "description": "肯尼亚首都。"
+        },
+        {
+            "key": "harare",
+            "name": "哈拉雷",
+            "name_en": "Harare",
+            "place_type": "capital",
+            "region": "southern_africa",
+            "lat": -17.8252,
+            "lng": 31.0335,
+            "modern_location": "津巴布韦哈拉雷",
+            "description": "津巴布韦首都。"
+        },
+        {
+            "key": "addis_ababa",
+            "name": "亚的斯亚贝巴",
+            "name_en": "Addis Ababa",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "modern_location": "埃塞俄比亚亚的斯亚贝巴",
+            "description": "非统组织总部所在地。"
+        },
+        {
+            "key": "camp_david",
+            "name": "戴维营",
+            "name_en": "Camp David",
+            "place_type": "other",
+            "region": "north_america",
+            "lat": 39.6483,
+            "lng": -77.4661,
+            "modern_location": "美国马里兰州",
+            "description": "1978年埃以和谈地点。"
+        },
+        {
+            "key": "geneva",
+            "name": "日内瓦",
+            "name_en": "Geneva",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "modern_location": "瑞士日内瓦",
+            "description": "1954年印度支那会议与多个国际组织所在地。"
+        },
+        {
+            "key": "brussels",
+            "name": "布鲁塞尔",
+            "name_en": "Brussels",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 50.8503,
+            "lng": 4.3517,
+            "modern_location": "比利时布鲁塞尔",
+            "description": "欧洲经济共同体机构所在地。"
+        },
+        {
+            "key": "london",
+            "name": "伦敦",
+            "name_en": "London",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "modern_location": "英国伦敦",
+            "description": "英国首都。"
+        },
+        {
+            "key": "tehran",
+            "name": "德黑兰",
+            "name_en": "Tehran",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 35.6892,
+            "lng": 51.389,
+            "modern_location": "伊朗德黑兰",
+            "description": "伊朗首都，1979年革命中心。"
+        },
+        {
+            "key": "kabul",
+            "name": "喀布尔",
+            "name_en": "Kabul",
+            "place_type": "capital",
+            "region": "central_asia",
+            "lat": 34.5553,
+            "lng": 69.2075,
+            "modern_location": "阿富汗喀布尔",
+            "description": "阿富汗首都。"
+        }
+    ],
+    "people": [
+        {
+            "key": "marshall",
+            "name": "乔治·马歇尔",
+            "name_en": "George Marshall",
+            "gender": "male",
+            "birth_year": 1880,
+            "death_year": 1959,
+            "birth_place": "尤宁敦",
+            "birth_lat": 39.9,
+            "birth_lng": -79.72,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国国务卿，提出马歇尔计划。",
+            "importance": 4,
+            "sources": [
+                "britannica_marshall_plan"
+            ]
+        },
+        {
+            "key": "zhou_enlai",
+            "name": "周恩来",
+            "name_en": "Zhou Enlai",
+            "gender": "male",
+            "birth_year": 1898,
+            "death_year": 1976,
+            "birth_place": "淮安",
+            "birth_lat": 33.5,
+            "birth_lng": 119.15,
+            "occupation": "政治家、外交家",
+            "category": "政治家",
+            "entity": "prc",
+            "summary": "中华人民共和国首任总理，主导早期外交。",
+            "importance": 5,
+            "sources": [
+                "britannica_mao"
+            ]
+        },
+        {
+            "key": "deng",
+            "name": "邓小平",
+            "name_en": "Deng Xiaoping",
+            "gender": "male",
+            "birth_year": 1904,
+            "death_year": 1997,
+            "birth_place": "广安",
+            "birth_lat": 30.47,
+            "birth_lng": 106.63,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "prc",
+            "summary": "中国改革开放的主要推动者。",
+            "importance": 5,
+            "sources": [
+                "britannica_mao"
+            ]
+        },
+        {
+            "key": "kim_il_sung",
+            "name": "金日成",
+            "name_en": "Kim Il-sung",
+            "gender": "male",
+            "birth_year": 1912,
+            "death_year": 1994,
+            "birth_place": "平壤",
+            "birth_lat": 39.0392,
+            "birth_lng": 125.7625,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "north_korea",
+            "summary": "朝鲜民主主义人民共和国创立者。",
+            "importance": 4,
+            "sources": [
+                "britannica_korean_war"
+            ]
+        },
+        {
+            "key": "syngman_rhee",
+            "name": "李承晚",
+            "name_en": "Syngman Rhee",
+            "gender": "male",
+            "birth_year": 1875,
+            "death_year": 1965,
+            "birth_place": "黄海道",
+            "birth_lat": 38,
+            "birth_lng": 126,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "south_korea",
+            "summary": "韩国首任总统。",
+            "importance": 3,
+            "sources": [
+                "britannica_korean_war"
+            ]
+        },
+        {
+            "key": "nasser",
+            "name": "贾迈勒·阿卜杜·纳赛尔",
+            "name_en": "Gamal Abdel Nasser",
+            "gender": "male",
+            "birth_year": 1918,
+            "death_year": 1970,
+            "birth_place": "亚历山大",
+            "birth_lat": 31.2001,
+            "birth_lng": 29.9187,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "egypt",
+            "summary": "埃及总统，阿拉伯民族主义与不结盟运动领袖。",
+            "importance": 5,
+            "sources": [
+                "britannica_suez_crisis"
+            ]
+        },
+        {
+            "key": "nkrumah",
+            "name": "夸梅·恩克鲁玛",
+            "name_en": "Kwame Nkrumah",
+            "gender": "male",
+            "birth_year": 1909,
+            "death_year": 1972,
+            "birth_place": "恩克罗富尔",
+            "birth_lat": 5,
+            "birth_lng": -2,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "ghana",
+            "summary": "加纳首任总理与总统，泛非主义领袖。",
+            "importance": 4,
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "lumumba",
+            "name": "帕特里斯·卢蒙巴",
+            "name_en": "Patrice Lumumba",
+            "gender": "male",
+            "birth_year": 1925,
+            "death_year": 1961,
+            "birth_place": "卡塔科孔贝",
+            "birth_lat": -3,
+            "birth_lng": 23,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "congo",
+            "summary": "刚果首任总理，反殖民领袖。",
+            "importance": 4,
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "castro",
+            "name": "菲德尔·卡斯特罗",
+            "name_en": "Fidel Castro",
+            "gender": "male",
+            "birth_year": 1926,
+            "death_year": 2016,
+            "birth_place": "比兰",
+            "birth_lat": 20.5,
+            "birth_lng": -75.4,
+            "occupation": "革命家、政治家",
+            "category": "政治家",
+            "entity": "cuba",
+            "summary": "古巴革命领袖，长期领导古巴。",
+            "importance": 5,
+            "sources": [
+                "britannica_cuban_revolution"
+            ]
+        },
+        {
+            "key": "guevara",
+            "name": "切·格瓦拉",
+            "name_en": "Che Guevara",
+            "gender": "male",
+            "birth_year": 1928,
+            "death_year": 1967,
+            "birth_place": "罗萨里奥",
+            "birth_lat": -32.95,
+            "birth_lng": -60.65,
+            "occupation": "革命家",
+            "category": "社会运动人物",
+            "entity": "cuba",
+            "summary": "古巴革命核心人物，国际主义游击战士。",
+            "importance": 4,
+            "sources": [
+                "britannica_cuban_revolution"
+            ]
+        },
+        {
+            "key": "kennedy",
+            "name": "约翰·肯尼迪",
+            "name_en": "John F. Kennedy",
+            "gender": "male",
+            "birth_year": 1917,
+            "death_year": 1963,
+            "birth_place": "布鲁克莱恩",
+            "birth_lat": 42.33,
+            "birth_lng": -71.12,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第35任总统，处理古巴导弹危机并推动民权。",
+            "importance": 5,
+            "sources": [
+                "britannica_cuban_missile",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "johnson",
+            "name": "林登·约翰逊",
+            "name_en": "Lyndon B. Johnson",
+            "gender": "male",
+            "birth_year": 1908,
+            "death_year": 1973,
+            "birth_place": "斯通沃尔",
+            "birth_lat": 30.2,
+            "birth_lng": -98.6,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第36任总统，签署民权法案并扩大越战。",
+            "importance": 4,
+            "sources": [
+                "britannica_civil_rights"
+            ]
+        },
+        {
+            "key": "nixon",
+            "name": "理查德·尼克松",
+            "name_en": "Richard Nixon",
+            "gender": "male",
+            "birth_year": 1913,
+            "death_year": 1994,
+            "birth_place": "约巴林达",
+            "birth_lat": 33.89,
+            "birth_lng": -117.81,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第37任总统，1972年访华并结束越战。",
+            "importance": 5,
+            "sources": [
+                "archives_us"
+            ]
+        },
+        {
+            "key": "khrushchev",
+            "name": "尼基塔·赫鲁晓夫",
+            "name_en": "Nikita Khrushchev",
+            "gender": "male",
+            "birth_year": 1894,
+            "death_year": 1971,
+            "birth_place": "卡利诺夫卡",
+            "birth_lat": 51.5,
+            "birth_lng": 34.5,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "soviet_union",
+            "summary": "苏联领导人，推动去斯大林化与冷战对抗。",
+            "importance": 5,
+            "sources": [
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "brezhnev",
+            "name": "列昂尼德·勃列日涅夫",
+            "name_en": "Leonid Brezhnev",
+            "gender": "male",
+            "birth_year": 1906,
+            "death_year": 1982,
+            "birth_place": "卡缅斯科耶",
+            "birth_lat": 48.5,
+            "birth_lng": 35,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "soviet_union",
+            "summary": "苏联领导人，冷战缓和与对峙并存时期。",
+            "importance": 4,
+            "sources": [
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "de_gaulle",
+            "name": "夏尔·戴高乐",
+            "name_en": "Charles de Gaulle",
+            "gender": "male",
+            "birth_year": 1890,
+            "death_year": 1970,
+            "birth_place": "里尔",
+            "birth_lat": 50.6292,
+            "birth_lng": 3.0573,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "france_third_republic",
+            "summary": "法国第五共和国创立者，推行独立外交。",
+            "importance": 5,
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "adenauer",
+            "name": "康拉德·阿登纳",
+            "name_en": "Konrad Adenauer",
+            "gender": "male",
+            "birth_year": 1876,
+            "death_year": 1967,
+            "birth_place": "科隆",
+            "birth_lat": 50.9375,
+            "birth_lng": 6.9603,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "west_germany",
+            "summary": "联邦德国首任总理，推动西欧一体化。",
+            "importance": 4,
+            "sources": [
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "ho_chi_minh",
+            "name": "胡志明",
+            "name_en": "Ho Chi Minh",
+            "gender": "male",
+            "birth_year": 1890,
+            "death_year": 1969,
+            "birth_place": "金莲",
+            "birth_lat": 18.7,
+            "birth_lng": 105.6,
+            "occupation": "革命家、政治家",
+            "category": "政治家",
+            "entity": "north_vietnam",
+            "summary": "越南民主共和国创立者。",
+            "importance": 5,
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "pol_pot",
+            "name": "波尔布特",
+            "name_en": "Pol Pot",
+            "gender": "male",
+            "birth_year": 1925,
+            "death_year": 1998,
+            "birth_place": "磅同省",
+            "birth_lat": 12.7,
+            "birth_lng": 104.9,
+            "occupation": "政治家",
+            "category": "政治家",
+            "summary": "红色高棉领导人，1975—1979年实施极端政策。",
+            "importance": 4,
+            "sources": [
+                "britannica_khmer_rouge"
+            ]
+        },
+        {
+            "key": "khomeini",
+            "name": "鲁霍拉·霍梅尼",
+            "name_en": "Ruhollah Khomeini",
+            "gender": "male",
+            "birth_year": 1902,
+            "death_year": 1989,
+            "birth_place": "霍梅因",
+            "birth_lat": 33.64,
+            "birth_lng": 50.08,
+            "occupation": "宗教领袖、政治家",
+            "category": "政治家",
+            "entity": "iran_islamic",
+            "summary": "1979年伊朗伊斯兰革命领袖。",
+            "importance": 5,
+            "sources": [
+                "britannica_iranian_rev"
+            ]
+        },
+        {
+            "key": "sadat",
+            "name": "安瓦尔·萨达特",
+            "name_en": "Anwar Sadat",
+            "gender": "male",
+            "birth_year": 1918,
+            "death_year": 1981,
+            "birth_place": "米特阿布库姆",
+            "birth_lat": 30.5,
+            "birth_lng": 31.2,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "egypt",
+            "summary": "埃及总统，与以色列达成戴维营协议。",
+            "importance": 4,
+            "sources": [
+                "britannica_camp_david"
+            ]
+        },
+        {
+            "key": "begin",
+            "name": "梅纳赫姆·贝京",
+            "name_en": "Menachem Begin",
+            "gender": "male",
+            "birth_year": 1913,
+            "death_year": 1992,
+            "birth_place": "布列斯特",
+            "birth_lat": 52.1,
+            "birth_lng": 23.7,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "israel",
+            "summary": "以色列总理，签署戴维营协议。",
+            "importance": 3,
+            "sources": [
+                "britannica_camp_david"
+            ]
+        },
+        {
+            "key": "arafat",
+            "name": "亚西尔·阿拉法特",
+            "name_en": "Yasser Arafat",
+            "gender": "male",
+            "birth_year": 1929,
+            "death_year": 2004,
+            "birth_place": "开罗",
+            "birth_lat": 30.0444,
+            "birth_lng": 31.2357,
+            "occupation": "政治家",
+            "category": "政治家",
+            "summary": "巴勒斯坦解放组织领导人。",
+            "importance": 4,
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "mlk",
+            "name": "马丁·路德·金",
+            "name_en": "Martin Luther King, Jr.",
+            "gender": "male",
+            "birth_year": 1929,
+            "death_year": 1968,
+            "birth_place": "亚特兰大",
+            "birth_lat": 33.749,
+            "birth_lng": -84.388,
+            "occupation": "社会运动领袖",
+            "category": "社会运动人物",
+            "entity": "usa",
+            "summary": "美国民权运动领袖，倡导非暴力抗争。",
+            "importance": 5,
+            "sources": [
+                "britannica_mlk",
+                "britannica_civil_rights"
+            ]
+        },
+        {
+            "key": "malcolm_x",
+            "name": "马尔科姆·X",
+            "name_en": "Malcolm X",
+            "gender": "male",
+            "birth_year": 1925,
+            "death_year": 1965,
+            "birth_place": "奥马哈",
+            "birth_lat": 41.2565,
+            "birth_lng": -95.9345,
+            "occupation": "社会运动领袖",
+            "category": "社会运动人物",
+            "entity": "usa",
+            "summary": "美国黑人民权与民族主义活动家。",
+            "importance": 4,
+            "sources": [
+                "britannica_civil_rights"
+            ]
+        },
+        {
+            "key": "rosa_parks",
+            "name": "罗莎·帕克斯",
+            "name_en": "Rosa Parks",
+            "gender": "female",
+            "birth_year": 1913,
+            "death_year": 2005,
+            "birth_place": "塔斯基吉",
+            "birth_lat": 32.43,
+            "birth_lng": -85.69,
+            "occupation": "民权活动家",
+            "category": "社会运动人物",
+            "entity": "usa",
+            "summary": "蒙哥马利公交抵制运动触发者。",
+            "importance": 4,
+            "sources": [
+                "britannica_civil_rights",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "mandela",
+            "name": "纳尔逊·曼德拉",
+            "name_en": "Nelson Mandela",
+            "gender": "male",
+            "birth_year": 1918,
+            "death_year": 2013,
+            "birth_place": "姆韦佐",
+            "birth_lat": -31.5,
+            "birth_lng": 28.5,
+            "occupation": "政治家、社会运动领袖",
+            "category": "政治家",
+            "summary": "南非反种族隔离领袖，后任总统。",
+            "importance": 5,
+            "sources": [
+                "britannica_mandela",
+                "britannica_apartheid"
+            ]
+        },
+        {
+            "key": "nyerere",
+            "name": "朱利叶斯·尼雷尔",
+            "name_en": "Julius Nyerere",
+            "gender": "male",
+            "birth_year": 1922,
+            "death_year": 1999,
+            "birth_place": "布蒂亚马",
+            "birth_lat": -2.5,
+            "birth_lng": 33.5,
+            "occupation": "政治家",
+            "category": "政治家",
+            "summary": "坦桑尼亚首任总统，非洲社会主义代表。",
+            "importance": 3,
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "kenyatta",
+            "name": "乔莫·肯雅塔",
+            "name_en": "Jomo Kenyatta",
+            "gender": "male",
+            "birth_year": 1891,
+            "death_year": 1978,
+            "birth_place": "加通杜",
+            "birth_lat": -1,
+            "birth_lng": 36.8,
+            "occupation": "政治家",
+            "category": "政治家",
+            "summary": "肯尼亚首任总统，反殖民领袖。",
+            "importance": 3,
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "sukarno",
+            "name": "苏加诺",
+            "name_en": "Sukarno",
+            "gender": "male",
+            "birth_year": 1901,
+            "death_year": 1970,
+            "birth_place": "泗水",
+            "birth_lat": -7.2575,
+            "birth_lng": 112.7521,
+            "occupation": "政治家",
+            "category": "政治家",
+            "summary": "印度尼西亚首任总统，万隆会议关键人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_bandung"
+            ]
+        }
+    ],
+    "events": [
+        {
+            "key": "indian_independence_1947",
+            "title": "印度独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1947,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 15,
+            "location_name": "德里",
+            "lat": 28.6139,
+            "lng": 77.209,
+            "entity": "india",
+            "importance": 5,
+            "summary": "英属印度结束殖民统治，印度与巴基斯坦分别独立。",
+            "detail": "1947年8月15日印度独立，结束英国近两百年统治，但印巴分治伴随大规模人口迁移与暴力冲突。",
+            "regions": [
+                "south_asia"
+            ],
+            "people": [
+                {
+                    "person": "gandhi",
+                    "role": "独立运动领袖"
+                }
+            ],
+            "sources": [
+                "britannica_partition_india",
+                "britannica_gandhi"
+            ]
+        },
+        {
+            "key": "partition_india_1947",
+            "title": "印巴分治",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1947,
+            "precision": "year",
+            "location_name": "印度次大陆",
+            "lat": 28.6139,
+            "lng": 77.209,
+            "entity": "pakistan",
+            "importance": 5,
+            "summary": "英属印度分为印度与巴基斯坦，引发大规模人口迁移。",
+            "detail": "1947年印巴分治导致约千万人迁移，教派暴力造成数十万人死亡，克什米尔归属争端延续至今。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_partition_india"
+            ]
+        },
+        {
+            "key": "truman_doctrine_1947",
+            "title": "杜鲁门主义",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1947,
+            "precision": "day",
+            "start_month": 3,
+            "start_day": 12,
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国宣布遏制共产主义扩张，标志冷战开始。",
+            "detail": "1947年3月杜鲁门在国会提出援助希腊与土耳其、遏制共产主义，成为美国冷战政策起点。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "people": [
+                {
+                    "person": "truman",
+                    "role": "提出者"
+                }
+            ],
+            "sources": [
+                "britannica_truman_doctrine",
+                "un_history"
+            ]
+        },
+        {
+            "key": "marshall_plan_1948",
+            "title": "马歇尔计划",
+            "type": "economy",
+            "period": "cold_war",
+            "start_year": 1948,
+            "end_year": 1952,
+            "precision": "range",
+            "location_name": "西欧",
+            "lat": 50,
+            "lng": 8,
+            "representative_location": true,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国大规模援助西欧重建，促进欧洲一体化。",
+            "detail": "1948—1952年美国实施马歇尔计划，向西欧提供约130亿美元援助，推动战后经济复苏并巩固西方阵营。",
+            "regions": [
+                "europe",
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "marshall",
+                    "role": "计划提出者"
+                }
+            ],
+            "sources": [
+                "britannica_marshall_plan",
+                "worldbank_history"
+            ]
+        },
+        {
+            "key": "israel_founding_1948",
+            "title": "以色列建国",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1948,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 14,
+            "location_name": "特拉维夫",
+            "lat": 32.0853,
+            "lng": 34.7818,
+            "entity": "israel",
+            "importance": 5,
+            "summary": "以色列宣布建国，第一次中东战争随即爆发。",
+            "detail": "1948年5月14日以色列宣布独立，次日阿拉伯国家联军进攻，战争导致大量巴勒斯坦人流离失所。",
+            "regions": [
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_israel",
+                "un_history"
+            ]
+        },
+        {
+            "key": "berlin_blockade_1948",
+            "title": "柏林封锁",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1948,
+            "end_year": 1949,
+            "precision": "range",
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "entity": "west_germany",
+            "importance": 4,
+            "summary": "苏联封锁西柏林，西方以空运应对。",
+            "detail": "1948—1949年苏联封锁西柏林陆路通道，美英法实施柏林空运维持城市供应，成为冷战首次重大对抗。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_berlin_blockade",
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "nato_1949",
+            "title": "北约成立",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1949,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 4,
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "北大西洋公约组织成立，形成西方集体防务体系。",
+            "detail": "1949年4月4日《北大西洋公约》签署，北约成立，标志冷战军事集团对峙制度化。",
+            "regions": [
+                "north_america",
+                "europe"
+            ],
+            "sources": [
+                "nato_portal",
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "prc_founding_1949",
+            "title": "中华人民共和国成立",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1949,
+            "precision": "day",
+            "start_month": 10,
+            "start_day": 1,
+            "location_name": "北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "entity": "prc",
+            "importance": 5,
+            "summary": "中华人民共和国在北京宣告成立。",
+            "detail": "1949年10月1日毛泽东在天安门宣布中华人民共和国成立，中国进入新的政治与社会阶段。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "mao",
+                    "role": "主要领导人"
+                },
+                {
+                    "person": "zhou_enlai",
+                    "role": "总理"
+                }
+            ],
+            "sources": [
+                "britannica_mao"
+            ]
+        },
+        {
+            "key": "korean_war_1950",
+            "title": "朝鲜战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1950,
+            "end_year": 1953,
+            "precision": "range",
+            "location_name": "朝鲜半岛",
+            "lat": 37.5665,
+            "lng": 126.978,
+            "entity": "north_korea",
+            "importance": 5,
+            "summary": "朝鲜半岛南北双方及多国参战，最终停战而非和约。",
+            "detail": "1950—1953年朝鲜战争爆发，联合国军与中国人民志愿军参战，1953年签署停战协定，半岛仍处分裂状态。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "kim_il_sung",
+                    "role": "朝鲜领导人"
+                },
+                {
+                    "person": "syngman_rhee",
+                    "role": "韩国总统"
+                },
+                {
+                    "person": "macarthur",
+                    "role": "联合国军司令"
+                }
+            ],
+            "sources": [
+                "britannica_korean_war"
+            ]
+        },
+        {
+            "key": "tibet_1950",
+            "title": "中国人民解放军进入西藏",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1950,
+            "precision": "year",
+            "location_name": "昌都",
+            "lat": 31.14,
+            "lng": 97.17,
+            "entity": "prc",
+            "importance": 4,
+            "confidence_level": "disputed",
+            "controversy": "事件性质、法律地位与后续协议解释存在显著争议，不同方面叙述差异较大。",
+            "summary": "中国人民解放军进入西藏，随后签订《十七条协议》。",
+            "detail": "1950年解放军在昌都战役后进入西藏，1951年签订《十七条协议》，西藏地位与历史解释至今存在争议。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "archives_us"
+            ]
+        },
+        {
+            "key": "transistor_1947",
+            "title": "晶体管发明",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1947,
+            "precision": "year",
+            "location_name": "默里希尔",
+            "lat": 40.6844,
+            "lng": -74.4019,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "贝尔实验室发明晶体管，奠定现代电子工业基础。",
+            "detail": "1947年贝尔实验室的巴丁、布拉顿与肖克利发明晶体管，取代真空管，推动计算机与通信革命。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_transistor"
+            ]
+        },
+        {
+            "key": "dna_1953",
+            "title": "DNA双螺旋结构发现",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1953,
+            "precision": "year",
+            "location_name": "剑桥",
+            "lat": 52.2043,
+            "lng": 0.1149,
+            "entity": "uk_gb_ireland",
+            "importance": 5,
+            "summary": "沃森与克里克提出DNA双螺旋模型，开启分子生物学时代。",
+            "detail": "1953年沃森与克里克在剑桥提出DNA双螺旋结构，依赖富兰克林与威尔金斯的X射线衍射数据，奠定现代遗传学基础。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_dna"
+            ]
+        },
+        {
+            "key": "everest_1953",
+            "title": "珠穆朗玛峰首登",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1953,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 29,
+            "location_name": "珠穆朗玛峰",
+            "lat": 27.9881,
+            "lng": 86.925,
+            "importance": 3,
+            "summary": "希拉里与丹增首次登上世界最高峰。",
+            "detail": "1953年5月29日新西兰人希拉里与夏尔巴人丹增·诺尔盖首次登顶珠穆朗玛峰。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_everest"
+            ]
+        },
+        {
+            "key": "dien_bien_phu_1954",
+            "title": "奠边府战役",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1954,
+            "precision": "range",
+            "start_month": 3,
+            "end_year": 1954,
+            "end_month": 5,
+            "location_name": "奠边府",
+            "lat": 21.386,
+            "lng": 103.023,
+            "entity": "north_vietnam",
+            "importance": 5,
+            "summary": "越盟击败法军，导致法国结束在印度支那的殖民统治。",
+            "detail": "1954年越盟在奠边府围歼法军主力，迫使法国谈判，日内瓦会议后越南暂时分为南北两部分。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "people": [
+                {
+                    "person": "ho_chi_minh",
+                    "role": "越盟领袖"
+                }
+            ],
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "geneva_conference_1954",
+            "title": "日内瓦会议",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1954,
+            "precision": "range",
+            "start_month": 4,
+            "end_year": 1954,
+            "end_month": 7,
+            "location_name": "日内瓦",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "importance": 4,
+            "summary": "会议结束印度支那战争，暂时划分越南南北。",
+            "detail": "1954年日内瓦会议达成停战与越南暂时分治协议，并讨论朝鲜问题，但未达成统一方案。",
+            "regions": [
+                "europe",
+                "southeast_asia"
+            ],
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "bandung_1955",
+            "title": "万隆会议",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1955,
+            "precision": "range",
+            "start_month": 4,
+            "end_year": 1955,
+            "end_month": 4,
+            "location_name": "万隆",
+            "lat": -6.9175,
+            "lng": 107.6191,
+            "entity": "india",
+            "importance": 5,
+            "summary": "亚非国家首次大规模会议，推动不结盟与反殖民合作。",
+            "detail": "1955年29个亚非国家在万隆召开会议，提出和平共处与反殖民原则，成为第三世界运动重要起点。",
+            "regions": [
+                "southeast_asia",
+                "south_asia"
+            ],
+            "people": [
+                {
+                    "person": "sukarno",
+                    "role": "东道主"
+                },
+                {
+                    "person": "zhou_enlai",
+                    "role": "中国代表"
+                },
+                {
+                    "person": "nasser",
+                    "role": "埃及代表"
+                }
+            ],
+            "sources": [
+                "britannica_bandung"
+            ]
+        },
+        {
+            "key": "warsaw_pact_1955",
+            "title": "华沙条约组织成立",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1955,
+            "precision": "year",
+            "location_name": "华沙",
+            "lat": 52.2297,
+            "lng": 21.0122,
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "苏联与东欧国家建立军事同盟，冷战两极格局固化。",
+            "detail": "1955年华约成立，作为对北约的回应，苏联与东欧卫星国形成军事集团，直至1991年解散。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "sources": [
+                "britannica_warsaw_pact",
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "suez_crisis_1956",
+            "title": "苏伊士运河危机",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1956,
+            "precision": "year",
+            "location_name": "苏伊士",
+            "lat": 29.9668,
+            "lng": 32.5498,
+            "entity": "egypt",
+            "importance": 5,
+            "summary": "埃及收回运河引发英法以入侵，美苏施压后撤军。",
+            "detail": "1956年纳赛尔宣布运河国有化，英法以出兵，联合国与美苏压力下撤军，标志欧洲殖民强权衰落。",
+            "regions": [
+                "north_africa",
+                "west_asia"
+            ],
+            "people": [
+                {
+                    "person": "nasser",
+                    "role": "埃及总统"
+                }
+            ],
+            "sources": [
+                "britannica_suez_crisis"
+            ]
+        },
+        {
+            "key": "hungarian_uprising_1956",
+            "title": "匈牙利事件",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1956,
+            "precision": "range",
+            "start_month": 10,
+            "end_year": 1956,
+            "end_month": 11,
+            "location_name": "布达佩斯",
+            "lat": 47.4979,
+            "lng": 19.0402,
+            "entity": "soviet_union",
+            "importance": 4,
+            "summary": "匈牙利民众起义反对苏联控制，遭苏军镇压。",
+            "detail": "1956年布达佩斯爆发反苏起义，纳吉政府宣布中立，苏军随后入侵镇压，造成大量伤亡与逃亡。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "sources": [
+                "britannica_hungarian_revolution"
+            ]
+        },
+        {
+            "key": "sputnik_1957",
+            "title": "斯普特尼克1号发射",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1957,
+            "precision": "day",
+            "start_month": 10,
+            "start_day": 4,
+            "location_name": "拜科努尔",
+            "lat": 45.9646,
+            "lng": 63.3052,
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "苏联发射首颗人造卫星，开启太空竞赛。",
+            "detail": "1957年10月4日苏联发射斯普特尼克1号，美国加速太空与教育投入，冷战科技竞争升级。",
+            "regions": [
+                "central_asia",
+                "global"
+            ],
+            "sources": [
+                "nasa_space_race"
+            ]
+        },
+        {
+            "key": "ghana_independence_1957",
+            "title": "加纳独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1957,
+            "precision": "day",
+            "start_month": 3,
+            "start_day": 6,
+            "location_name": "阿克拉",
+            "lat": 5.6037,
+            "lng": -0.187,
+            "entity": "ghana",
+            "importance": 5,
+            "summary": "加纳成为撒哈拉以南非洲首个独立国家。",
+            "detail": "1957年3月6日加纳独立，恩克鲁玛领导，激励非洲去殖民化运动。",
+            "regions": [
+                "west_africa"
+            ],
+            "people": [
+                {
+                    "person": "nkrumah",
+                    "role": "首任总理"
+                }
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "great_leap_forward_1958",
+            "title": "大跃进",
+            "type": "economy",
+            "period": "cold_war",
+            "start_year": 1958,
+            "end_year": 1962,
+            "precision": "range",
+            "location_name": "中国",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "representative_location": true,
+            "entity": "prc",
+            "importance": 5,
+            "confidence_level": "disputed",
+            "controversy": "饥荒死亡人数估计差异很大，学界对政策责任与统计口径存在争议。",
+            "summary": "中国推行激进工业化与集体化，造成严重经济困难与饥荒。",
+            "detail": "1958年起大跃进推行人民公社与土法炼钢，叠加自然灾害与政策失误，导致1959—1961年严重饥荒，死亡人数估计存在争议。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "mao",
+                    "role": "发动者"
+                }
+            ],
+            "sources": [
+                "britannica_mao",
+                "ourworldindata"
+            ]
+        },
+        {
+            "key": "cuban_revolution_1959",
+            "title": "古巴革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1959,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 1,
+            "location_name": "哈瓦那",
+            "lat": 23.1136,
+            "lng": -82.3666,
+            "entity": "cuba",
+            "importance": 5,
+            "summary": "卡斯特罗推翻巴蒂斯塔政权，建立社会主义古巴。",
+            "detail": "1959年卡斯特罗率起义军进入哈瓦那，巴蒂斯塔出逃，随后古巴转向社会主义并与美国对抗。",
+            "regions": [
+                "central_america"
+            ],
+            "people": [
+                {
+                    "person": "castro",
+                    "role": "革命领袖"
+                },
+                {
+                    "person": "guevara",
+                    "role": "革命核心人物"
+                }
+            ],
+            "sources": [
+                "britannica_cuban_revolution"
+            ]
+        },
+        {
+            "key": "year_of_africa_1960",
+            "title": "非洲独立年",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1960,
+            "precision": "year",
+            "location_name": "非洲",
+            "lat": 0,
+            "lng": 20,
+            "representative_location": true,
+            "importance": 5,
+            "summary": "17个非洲国家独立，去殖民化达到高潮。",
+            "detail": "1960年喀麦隆、刚果、尼日利亚等17个非洲国家独立，殖民体系加速瓦解，但新国家面临边界与治理挑战。",
+            "regions": [
+                "west_africa",
+                "central_africa",
+                "east_africa",
+                "southern_africa",
+                "north_africa"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "u2_incident_1960",
+            "title": "U-2事件",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1960,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 1,
+            "location_name": "斯维尔德洛夫斯克",
+            "lat": 56.8389,
+            "lng": 60.6057,
+            "entity": "usa",
+            "importance": 3,
+            "summary": "美国侦察机被苏联击落，巴黎峰会破裂。",
+            "detail": "1960年5月美国U-2侦察机在苏联上空被击落，艾森豪威尔与赫鲁晓夫巴黎峰会因此破裂。",
+            "regions": [
+                "eastern_europe",
+                "north_america"
+            ],
+            "sources": [
+                "archives_us",
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "berlin_wall_1961",
+            "title": "柏林墙修建",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1961,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 13,
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "entity": "east_germany",
+            "importance": 5,
+            "summary": "东德修建柏林墙，象征冷战分裂。",
+            "detail": "1961年8月13日东德开始修建柏林墙，阻止居民逃往西柏林，成为冷战铁幕的象征，1989年倒塌。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_berlin_wall",
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "cuban_missile_1962",
+            "title": "古巴导弹危机",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1962,
+            "precision": "range",
+            "start_month": 10,
+            "end_year": 1962,
+            "end_month": 11,
+            "location_name": "古巴",
+            "lat": 23.1136,
+            "lng": -82.3666,
+            "entity": "cuba",
+            "importance": 5,
+            "summary": "美苏因苏联在古巴部署导弹而对峙，世界濒临核战。",
+            "detail": "1962年10月美国发现苏联在古巴部署核导弹并实施海上封锁，双方对峙后苏联撤弹、美国承诺不入侵古巴并撤出土耳其导弹。",
+            "regions": [
+                "central_america",
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "kennedy",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "khrushchev",
+                    "role": "苏联领导人"
+                },
+                {
+                    "person": "castro",
+                    "role": "古巴领导人"
+                }
+            ],
+            "sources": [
+                "britannica_cuban_missile"
+            ]
+        },
+        {
+            "key": "sino_indian_war_1962",
+            "title": "中印边境战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1962,
+            "precision": "range",
+            "start_month": 10,
+            "end_year": 1962,
+            "end_month": 11,
+            "location_name": "阿克赛钦与藏南",
+            "lat": 35,
+            "lng": 79,
+            "representative_location": true,
+            "entity": "india",
+            "importance": 4,
+            "summary": "中印因边界争端爆发短暂战争。",
+            "detail": "1962年中印在阿克赛钦与藏南爆发边境战争，中国军队在取得进展后单方面停火撤军，边界问题延续至今。",
+            "regions": [
+                "south_asia",
+                "east_asia"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "march_on_washington_1963",
+            "title": "华盛顿大游行",
+            "type": "society_culture",
+            "period": "cold_war",
+            "start_year": 1963,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 28,
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "马丁·路德·金发表《我有一个梦想》，推动民权立法。",
+            "detail": "1963年8月28日约25万人参加华盛顿大游行，马丁·路德·金发表《我有一个梦想》演讲，推动1964年民权法案。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "mlk",
+                    "role": "演讲者"
+                }
+            ],
+            "sources": [
+                "britannica_mlk",
+                "britannica_civil_rights"
+            ]
+        },
+        {
+            "key": "kennedy_assassination_1963",
+            "title": "肯尼迪遇刺",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1963,
+            "precision": "day",
+            "start_month": 11,
+            "start_day": 22,
+            "location_name": "达拉斯",
+            "lat": 32.7767,
+            "lng": -96.797,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国总统肯尼迪在达拉斯遇刺身亡。",
+            "detail": "1963年11月22日肯尼迪在达拉斯遇刺，副总统约翰逊继任，事件引发广泛阴谋论与调查争议。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "kennedy",
+                    "role": "遇刺总统"
+                }
+            ],
+            "sources": [
+                "archives_us"
+            ]
+        },
+        {
+            "key": "oau_1963",
+            "title": "非洲统一组织成立",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1963,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 25,
+            "location_name": "亚的斯亚贝巴",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "entity": "oau",
+            "importance": 4,
+            "summary": "非洲国家建立区域合作组织，推动去殖民化与团结。",
+            "detail": "1963年32个非洲国家在亚的斯亚贝巴成立非洲统一组织，倡导反殖民与非洲团结，2002年改组为非盟。",
+            "regions": [
+                "east_africa"
+            ],
+            "sources": [
+                "britannica_oau"
+            ]
+        },
+        {
+            "key": "gulf_of_tonkin_1964",
+            "title": "北部湾事件",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1964,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 2,
+            "location_name": "北部湾",
+            "lat": 19,
+            "lng": 107,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "美国称军舰遭袭，国会通过决议扩大越战。",
+            "detail": "1964年8月美国称在北部湾遭北越袭击，国会通过《北部湾决议》，授权总统扩大军事行动，越战全面升级。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "people": [
+                {
+                    "person": "johnson",
+                    "role": "美国总统"
+                }
+            ],
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "civil_rights_act_1964",
+            "title": "美国民权法案",
+            "type": "society_culture",
+            "period": "cold_war",
+            "start_year": 1964,
+            "precision": "day",
+            "start_month": 7,
+            "start_day": 2,
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国禁止基于种族、性别等的歧视，标志民权运动重大胜利。",
+            "detail": "1964年《民权法案》禁止公共场所与就业中的种族、性别等歧视，随后1965年《投票权法案》保障黑人选举权。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "johnson",
+                    "role": "签署总统"
+                },
+                {
+                    "person": "mlk",
+                    "role": "民权领袖"
+                }
+            ],
+            "sources": [
+                "britannica_civil_rights",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "cultural_revolution_1966",
+            "title": "文化大革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1966,
+            "end_year": 1976,
+            "precision": "range",
+            "location_name": "中国",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "representative_location": true,
+            "entity": "prc",
+            "importance": 5,
+            "confidence_level": "disputed",
+            "controversy": "官方与学界对性质、责任与影响的评价存在差异，死亡与受害规模统计口径不一。",
+            "summary": "中国发生长达十年的政治运动，社会与文化遭受严重破坏。",
+            "detail": "1966年毛泽东发动文化大革命，红卫兵运动与政治迫害造成大量人员伤亡与文化损失，1976年结束后被否定。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "mao",
+                    "role": "发动者"
+                }
+            ],
+            "sources": [
+                "britannica_mao",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "six_day_war_1967",
+            "title": "第三次中东战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1967,
+            "precision": "day",
+            "start_month": 6,
+            "start_day": 5,
+            "end_year": 1967,
+            "end_month": 6,
+            "end_day": 10,
+            "location_name": "中东",
+            "lat": 31.7683,
+            "lng": 35.2137,
+            "entity": "israel",
+            "importance": 5,
+            "summary": "以色列六日内击败阿拉伯联军，占领大片领土。",
+            "detail": "1967年6月以色列对埃及、叙利亚、约旦发动先发制人打击，占领西奈、戈兰高地、约旦河西岸与加沙，改变中东格局。",
+            "regions": [
+                "west_asia",
+                "north_africa"
+            ],
+            "sources": [
+                "britannica_six_day_war"
+            ]
+        },
+        {
+            "key": "prague_spring_1968",
+            "title": "布拉格之春",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1968,
+            "precision": "year",
+            "location_name": "布拉格",
+            "lat": 50.0755,
+            "lng": 14.4378,
+            "entity": "soviet_union",
+            "importance": 4,
+            "summary": "捷克斯洛伐克改革运动遭华约军队入侵镇压。",
+            "detail": "1968年杜布切克推行“带有人情味的社会主义”改革，华约军队8月入侵捷克斯洛伐克，改革终止。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "sources": [
+                "britannica_prague_spring"
+            ]
+        },
+        {
+            "key": "may_1968_1968",
+            "title": "法国五月风暴",
+            "type": "society_culture",
+            "period": "cold_war",
+            "start_year": 1968,
+            "precision": "month",
+            "start_month": 5,
+            "location_name": "巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "entity": "france_third_republic",
+            "importance": 3,
+            "summary": "学生与工人抗议引发全国性社会运动。",
+            "detail": "1968年5月巴黎学生抗议与工人罢工汇合，几乎瘫痪法国经济，推动社会文化观念转变。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "nigerian_civil_war_1967",
+            "title": "比夫拉战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1967,
+            "end_year": 1970,
+            "precision": "range",
+            "location_name": "尼日利亚",
+            "lat": 6.5244,
+            "lng": 3.3792,
+            "entity": "nigeria",
+            "importance": 4,
+            "summary": "尼日利亚内战与比夫拉分离运动，伴随严重饥荒。",
+            "detail": "1967年比夫拉地区宣布独立，尼日利亚政府军封锁并进攻，战争与饥荒造成数十万至百万人死亡，1970年比夫拉失败。",
+            "regions": [
+                "west_africa"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "apollo_11_1969",
+            "title": "阿波罗11号登月",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1969,
+            "precision": "day",
+            "start_month": 7,
+            "start_day": 20,
+            "location_name": "月球",
+            "lat": 0.6741,
+            "lng": 23.473,
+            "representative_location": true,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "人类首次登上月球，冷战太空竞赛高峰。",
+            "detail": "1969年7月20日阿波罗11号登月，阿姆斯特朗成为首位踏上月球的人，标志美国在太空竞赛中取得里程碑胜利。",
+            "regions": [
+                "global",
+                "north_america"
+            ],
+            "sources": [
+                "nasa_apollo11",
+                "nasa_space_race"
+            ]
+        },
+        {
+            "key": "arpanet_1969",
+            "title": "ARPANET首次联网",
+            "type": "science",
+            "period": "cold_war",
+            "start_year": 1969,
+            "precision": "year",
+            "location_name": "洛杉矶",
+            "lat": 34.0522,
+            "lng": -118.2437,
+            "entity": "usa",
+            "importance": 5,
+            "summary": "ARPANET实现首个分组交换网络连接，互联网前身。",
+            "detail": "1969年ARPANET在加州大学洛杉矶分校与斯坦福研究所之间建立首个连接，奠定互联网技术基础。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "itu_portal"
+            ]
+        },
+        {
+            "key": "woodstock_1969",
+            "title": "伍德斯托克音乐节",
+            "type": "society_culture",
+            "period": "cold_war",
+            "start_year": 1969,
+            "precision": "range",
+            "start_month": 8,
+            "end_year": 1969,
+            "end_month": 8,
+            "location_name": "贝瑟尔",
+            "lat": 41.7032,
+            "lng": -74.8804,
+            "entity": "usa",
+            "importance": 3,
+            "summary": "约40万人参加的音乐节，成为1960年代反文化象征。",
+            "detail": "1969年8月伍德斯托克音乐节在纽约州贝瑟尔举行，数十万人参加，成为反战与反文化运动的象征。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "smithsonian"
+            ]
+        },
+        {
+            "key": "bangladesh_1971",
+            "title": "孟加拉国独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1971,
+            "precision": "year",
+            "location_name": "达卡",
+            "lat": 23.8103,
+            "lng": 90.4125,
+            "entity": "pakistan",
+            "importance": 5,
+            "summary": "东巴基斯坦独立为孟加拉国，伴随大规模暴力与人道危机。",
+            "detail": "1971年东巴独立运动遭巴基斯坦军队镇压，印度介入后孟加拉国独立，战争造成大量伤亡与难民。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_bangladesh"
+            ]
+        },
+        {
+            "key": "nixon_china_1972",
+            "title": "尼克松访华",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1972,
+            "precision": "range",
+            "start_month": 2,
+            "end_year": 1972,
+            "end_month": 2,
+            "location_name": "北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "entity": "prc",
+            "importance": 5,
+            "summary": "美国总统访华，中美关系解冻并改变冷战格局。",
+            "detail": "1972年2月尼克松访华，发表《上海公报》，中美开始关系正常化，形成美苏中大三角战略格局。",
+            "regions": [
+                "east_asia",
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "nixon",
+                    "role": "美国总统"
+                },
+                {
+                    "person": "zhou_enlai",
+                    "role": "中国总理"
+                },
+                {
+                    "person": "mao",
+                    "role": "中国领导人"
+                }
+            ],
+            "sources": [
+                "archives_us",
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "oil_crisis_1973",
+            "title": "1973年石油危机",
+            "type": "economy",
+            "period": "cold_war",
+            "start_year": 1973,
+            "precision": "year",
+            "location_name": "中东",
+            "lat": 24.7136,
+            "lng": 46.6753,
+            "entity": "egypt",
+            "importance": 5,
+            "summary": "阿拉伯产油国禁运引发全球油价暴涨与经济滞胀。",
+            "detail": "1973年第四次中东战争期间，阿拉伯产油国对支持以色列的国家实施石油禁运，油价数倍上涨，引发全球滞胀。",
+            "regions": [
+                "west_asia",
+                "global"
+            ],
+            "sources": [
+                "britannica_oil_crisis_1973"
+            ]
+        },
+        {
+            "key": "carnation_revolution_1974",
+            "title": "葡萄牙康乃馨革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1974,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 25,
+            "location_name": "里斯本",
+            "lat": 38.7223,
+            "lng": -9.1393,
+            "importance": 3,
+            "summary": "葡萄牙军人在民众支持下推翻独裁，推动去殖民化。",
+            "detail": "1974年4月25日葡萄牙爆发几乎不流血的政变，结束萨拉查主义独裁，随后放弃非洲殖民地。",
+            "regions": [
+                "southern_europe"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "fall_of_saigon_1975",
+            "title": "西贡陷落",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1975,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 30,
+            "location_name": "西贡",
+            "lat": 10.8231,
+            "lng": 106.6297,
+            "entity": "south_vietnam",
+            "importance": 5,
+            "summary": "北越军队攻占西贡，越南战争结束。",
+            "detail": "1975年4月30日北越军队进入西贡，南越政权崩溃，越南随后统一，美国在印度支那的介入以失败告终。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "people": [
+                {
+                    "person": "ho_chi_minh",
+                    "role": "北越领袖（已逝）"
+                }
+            ],
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "cambodian_genocide_1975",
+            "title": "红色高棉大屠杀",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1975,
+            "end_year": 1979,
+            "precision": "range",
+            "location_name": "金边",
+            "lat": 11.5564,
+            "lng": 104.9282,
+            "importance": 5,
+            "summary": "红色高棉在柬埔寨实施极端政策，造成约两百万人死亡。",
+            "detail": "1975—1979年红色高棉推行大规模清洗、强制劳动与饥荒政策，导致约四分之一人口死亡，1979年越南入侵后政权崩溃。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "people": [
+                {
+                    "person": "pol_pot",
+                    "role": "领导人"
+                }
+            ],
+            "sources": [
+                "britannica_khmer_rouge",
+                "unhcr_portal"
+            ]
+        },
+        {
+            "key": "mao_death_1976",
+            "title": "毛泽东逝世",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1976,
+            "precision": "day",
+            "start_month": 9,
+            "start_day": 9,
+            "location_name": "北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "entity": "prc",
+            "importance": 5,
+            "summary": "毛泽东逝世，中国政治进入过渡期。",
+            "detail": "1976年9月9日毛泽东逝世，随后“四人帮”被逮捕，文化大革命结束，中国逐步转向改革开放。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "mao",
+                    "role": "逝世者"
+                },
+                {
+                    "person": "deng",
+                    "role": "后续领导人"
+                }
+            ],
+            "sources": [
+                "britannica_mao"
+            ]
+        },
+        {
+            "key": "camp_david_1978",
+            "title": "戴维营协议",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1978,
+            "precision": "year",
+            "location_name": "戴维营",
+            "lat": 39.6483,
+            "lng": -77.4661,
+            "entity": "israel",
+            "importance": 4,
+            "summary": "埃及与以色列达成和平框架，埃以关系正常化。",
+            "detail": "1978年在美国斡旋下，萨达特与贝京签署《戴维营协议》，1979年埃以和约签署，埃及成为首个承认以色列的阿拉伯国家。",
+            "regions": [
+                "west_asia",
+                "north_africa"
+            ],
+            "people": [
+                {
+                    "person": "sadat",
+                    "role": "埃及总统"
+                },
+                {
+                    "person": "begin",
+                    "role": "以色列总理"
+                }
+            ],
+            "sources": [
+                "britannica_camp_david"
+            ]
+        },
+        {
+            "key": "iranian_revolution_1979",
+            "title": "伊朗伊斯兰革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1979,
+            "precision": "year",
+            "location_name": "德黑兰",
+            "lat": 35.6892,
+            "lng": 51.389,
+            "entity": "iran_islamic",
+            "importance": 5,
+            "summary": "伊朗推翻巴列维王朝，建立伊斯兰共和国。",
+            "detail": "1979年伊朗大规模抗议推翻国王，霍梅尼回国建立伊斯兰共和国，随后发生美国使馆人质危机，中东格局剧变。",
+            "regions": [
+                "west_asia"
+            ],
+            "people": [
+                {
+                    "person": "khomeini",
+                    "role": "革命领袖"
+                }
+            ],
+            "sources": [
+                "britannica_iranian_rev"
+            ]
+        },
+        {
+            "key": "soviet_afghan_war_1979",
+            "title": "苏联入侵阿富汗",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1979,
+            "end_year": 1989,
+            "precision": "range",
+            "location_name": "喀布尔",
+            "lat": 34.5553,
+            "lng": 69.2075,
+            "entity": "soviet_union",
+            "importance": 5,
+            "summary": "苏联入侵阿富汗，陷入十年战争并加速自身衰落。",
+            "detail": "1979年12月苏联入侵阿富汗，扶植亲苏政权，遭遇圣战者游击抵抗，1989年撤军，战争削弱苏联国力。",
+            "regions": [
+                "central_asia",
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_cold_war"
+            ]
+        },
+        {
+            "key": "smallpox_eradication_1980",
+            "title": "天花被消灭",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1980,
+            "precision": "year",
+            "location_name": "日内瓦",
+            "lat": 46.2044,
+            "lng": 6.1432,
+            "importance": 5,
+            "summary": "世界卫生组织宣布天花根除，人类首次消灭传染病。",
+            "detail": "经过全球疫苗接种运动，1980年世界卫生大会宣布天花已被消灭，成为公共卫生史上的里程碑。",
+            "regions": [
+                "global"
+            ],
+            "sources": [
+                "who_smallpox"
+            ]
+        },
+        {
+            "key": "zimbabwe_independence_1980",
+            "title": "津巴布韦独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1980,
+            "precision": "day",
+            "start_month": 4,
+            "start_day": 18,
+            "location_name": "哈拉雷",
+            "lat": -17.8252,
+            "lng": 31.0335,
+            "importance": 4,
+            "summary": "津巴布韦结束白人少数统治，实现独立。",
+            "detail": "1980年津巴布韦在经历解放战争后独立，穆加贝出任总理，结束罗德西亚的白人少数政权。",
+            "regions": [
+                "southern_africa"
+            ],
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "treaty_of_rome_1957",
+            "title": "《罗马条约》",
+            "type": "international",
+            "period": "cold_war",
+            "start_year": 1957,
+            "precision": "day",
+            "start_month": 3,
+            "start_day": 25,
+            "location_name": "罗马",
+            "lat": 41.9028,
+            "lng": 12.4964,
+            "entity": "eec",
+            "importance": 4,
+            "summary": "欧洲经济共同体成立，欧洲一体化制度化。",
+            "detail": "1957年六国签署《罗马条约》，1958年成立欧洲经济共同体，推动关税同盟与共同市场。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "eu_history"
+            ]
+        },
+        {
+            "key": "green_revolution_1960",
+            "title": "绿色革命",
+            "type": "economy",
+            "period": "cold_war",
+            "start_year": 1960,
+            "end_year": 1980,
+            "precision": "range",
+            "location_name": "全球",
+            "lat": 0,
+            "lng": 0,
+            "representative_location": true,
+            "importance": 4,
+            "summary": "高产作物与农业技术推广，大幅提高粮食产量。",
+            "detail": "20世纪60年代起，高产小麦与水稻品种、化肥与灌溉技术推广，使多国粮食产量显著增加，缓解饥荒。",
+            "regions": [
+                "global",
+                "south_asia"
+            ],
+            "sources": [
+                "ourworldindata"
+            ]
+        },
+        {
+            "key": "polio_vaccine_1955",
+            "title": "脊髓灰质炎疫苗推广",
+            "type": "disaster_health",
+            "period": "cold_war",
+            "start_year": 1955,
+            "precision": "year",
+            "location_name": "美国",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "representative_location": true,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "索尔克疫苗获批，全球小儿麻痹症防控取得突破。",
+            "detail": "1955年美国批准索尔克灭活疫苗，随后萨宾口服疫苗推广，全球脊髓灰质炎病例大幅下降。",
+            "regions": [
+                "north_america",
+                "global"
+            ],
+            "sources": [
+                "britannica_polio",
+                "who_smallpox"
+            ]
+        },
+        {
+            "key": "vietnam_war_1955",
+            "title": "越南战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1955,
+            "end_year": 1975,
+            "precision": "range",
+            "location_name": "越南",
+            "lat": 21.0278,
+            "lng": 105.8342,
+            "entity": "north_vietnam",
+            "importance": 5,
+            "summary": "北越与南越及美国之间的长期战争，最终北越获胜。",
+            "detail": "1955—1975年越南战争是冷战代理战争，美国深度介入，最终1975年北越统一越南，造成巨大人员伤亡与社会创伤。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "people": [
+                {
+                    "person": "ho_chi_minh",
+                    "role": "北越领袖"
+                },
+                {
+                    "person": "kennedy",
+                    "role": "美国初期介入总统"
+                },
+                {
+                    "person": "johnson",
+                    "role": "美国升级越战总统"
+                },
+                {
+                    "person": "nixon",
+                    "role": "美国结束战争总统"
+                }
+            ],
+            "sources": [
+                "britannica_vietnam_war"
+            ]
+        },
+        {
+            "key": "chinese_civil_war_1946",
+            "title": "中国内战全面爆发",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1946,
+            "end_year": 1949,
+            "precision": "range",
+            "location_name": "中国",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "representative_location": true,
+            "entity": "republic_of_china",
+            "importance": 5,
+            "summary": "国共内战重启，1949年中华人民共和国成立、国民党退守台湾。",
+            "detail": "1946年国共内战全面爆发，解放军在三大战役后取得优势，1949年建立中华人民共和国，中华民国政府迁台。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "mao",
+                    "role": "中共领袖"
+                },
+                {
+                    "person": "chiang",
+                    "role": "国民党领袖"
+                }
+            ],
+            "sources": [
+                "britannica_mao",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "egyptian_revolution_1952",
+            "title": "埃及七月革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1952,
+            "start_month": 7,
+            "start_day": 23,
+            "precision": "day",
+            "location_name": "埃及开罗",
+            "lat": 30.0444,
+            "lng": 31.2357,
+            "entity": "egypt",
+            "importance": 4,
+            "summary": "自由军官组织发动政变推翻法鲁克王朝，埃及成为共和国。",
+            "detail": "1952年7月自由军官组织发动政变，国王法鲁克退位，纳吉布与纳赛尔先后掌权，1953年废除君主制建立共和国，推动土地改革与苏伊士运河国有化。",
+            "regions": [
+                "north_africa"
+            ],
+            "sources": [
+                "britannica_egypt",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "algerian_war_1954",
+            "title": "阿尔及利亚独立战争",
+            "type": "war",
+            "period": "cold_war",
+            "start_year": 1954,
+            "start_month": 11,
+            "start_day": 1,
+            "end_year": 1962,
+            "end_month": 3,
+            "end_day": 18,
+            "precision": "day",
+            "location_name": "阿尔及利亚阿尔及尔",
+            "lat": 36.7538,
+            "lng": 3.0588,
+            "importance": 5,
+            "summary": "阿尔及利亚民族解放阵线对法国发动独立战争，最终赢得独立。",
+            "detail": "1954年民族解放阵线发动武装斗争，法国投入大量军力并实施酷刑与镇压，战争在法国国内引发政治危机，1962年《埃维昂协议》签署，阿尔及利亚独立。",
+            "regions": [
+                "north_africa"
+            ],
+            "sources": [
+                "britannica_algerian_war",
+                "britannica_algeria"
+            ]
+        },
+        {
+            "key": "nigerian_independence_1960",
+            "title": "尼日利亚独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1960,
+            "start_month": 10,
+            "start_day": 1,
+            "precision": "day",
+            "location_name": "尼日利亚拉各斯",
+            "lat": 6.5244,
+            "lng": 3.3792,
+            "entity": "nigeria",
+            "importance": 3,
+            "summary": "尼日利亚结束英国殖民统治，成为独立国家。",
+            "detail": "1960年10月1日尼日利亚独立，初期实行联邦制与议会民主，族群与地区矛盾随后引发1966年政变与比夫拉战争。",
+            "regions": [
+                "west_africa"
+            ],
+            "sources": [
+                "archives_uk",
+                "un_history"
+            ]
+        },
+        {
+            "key": "congo_crisis_1960",
+            "title": "刚果危机",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1960,
+            "start_month": 6,
+            "start_day": 30,
+            "end_year": 1965,
+            "end_month": 11,
+            "precision": "range",
+            "location_name": "刚果利奥波德维尔",
+            "lat": -4.4419,
+            "lng": 15.2663,
+            "entity": "congo",
+            "importance": 4,
+            "summary": "刚果独立后爆发分离运动与国际干预，卢蒙巴遇害。",
+            "detail": "1960年刚果独立后加丹加省分裂，联合国派遣维和部队，总理卢蒙巴在权力斗争中被杀害，危机持续至1965年蒙博托政变夺权。",
+            "regions": [
+                "central_africa"
+            ],
+            "sources": [
+                "un_history",
+                "britannica_congo"
+            ]
+        },
+        {
+            "key": "chile_coup_1973",
+            "title": "智利1973年政变",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1973,
+            "start_month": 9,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "智利圣地亚哥",
+            "lat": -33.4489,
+            "lng": -70.6693,
+            "importance": 4,
+            "summary": "皮诺切特发动军事政变推翻阿连德政府，智利进入军政府时期。",
+            "detail": "1973年9月11日智利军方发动政变，总统阿连德在总统府抵抗中身亡，皮诺切特建立军政府，实施新自由主义经济改革与政治镇压，1990年恢复民主。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_chile"
+            ]
+        },
+        {
+            "key": "angolan_independence_1975",
+            "title": "安哥拉独立",
+            "type": "colonial_independence",
+            "period": "cold_war",
+            "start_year": 1975,
+            "start_month": 11,
+            "start_day": 11,
+            "precision": "day",
+            "location_name": "安哥拉罗安达",
+            "lat": -8.839,
+            "lng": 13.2894,
+            "importance": 4,
+            "summary": "安哥拉结束葡萄牙殖民统治，随即陷入长期内战。",
+            "detail": "1975年11月安哥拉人民解放运动宣布独立，但安盟与解阵等派别爆发内战，古巴与南非等国介入，冲突持续至2002年。",
+            "regions": [
+                "southern_africa"
+            ],
+            "sources": [
+                "un_history"
+            ]
+        },
+        {
+            "key": "nicaraguan_revolution_1979",
+            "title": "尼加拉瓜革命",
+            "type": "politics",
+            "period": "cold_war",
+            "start_year": 1979,
+            "start_month": 7,
+            "start_day": 19,
+            "precision": "day",
+            "location_name": "尼加拉瓜马那瓜",
+            "lat": 12.1149,
+            "lng": -86.2362,
+            "importance": 3,
+            "summary": "桑地诺民族解放阵线推翻索摩查政权，建立革命政府。",
+            "detail": "1979年桑地诺民族解放阵线攻入马那瓜，索摩查家族统治崩溃，新政府推行土地改革与扫盲运动，随后与美国支持的孔特拉武装陷入长期冲突。",
+            "regions": [
+                "central_america"
+            ],
+            "sources": [
+                "britannica_nicaragua"
+            ]
+        }
+    ],
+    "relations": [
+        {
+            "from": "person:truman",
+            "to": "event:truman_doctrine_1947",
+            "type": "participated_in",
+            "description": "杜鲁门提出遏制政策"
+        },
+        {
+            "from": "person:marshall",
+            "to": "event:marshall_plan_1948",
+            "type": "participated_in",
+            "description": "马歇尔提出欧洲复兴计划"
+        },
+        {
+            "from": "person:gandhi",
+            "to": "event:indian_independence_1947",
+            "type": "participated_in",
+            "description": "甘地领导印度独立运动"
+        },
+        {
+            "from": "person:mao",
+            "to": "event:prc_founding_1949",
+            "type": "participated_in",
+            "description": "毛泽东宣布中华人民共和国成立"
+        },
+        {
+            "from": "person:kim_il_sung",
+            "to": "event:korean_war_1950",
+            "type": "participated_in",
+            "description": "金日成领导朝鲜参战"
+        },
+        {
+            "from": "person:ho_chi_minh",
+            "to": "event:dien_bien_phu_1954",
+            "type": "participated_in",
+            "description": "胡志明领导越盟"
+        },
+        {
+            "from": "person:nasser",
+            "to": "event:suez_crisis_1956",
+            "type": "participated_in",
+            "description": "纳赛尔宣布运河国有化"
+        },
+        {
+            "from": "person:castro",
+            "to": "event:cuban_revolution_1959",
+            "type": "participated_in",
+            "description": "卡斯特罗领导古巴革命"
+        },
+        {
+            "from": "person:guevara",
+            "to": "event:cuban_revolution_1959",
+            "type": "participated_in",
+            "description": "格瓦拉参与古巴革命"
+        },
+        {
+            "from": "person:kennedy",
+            "to": "event:cuban_missile_1962",
+            "type": "participated_in",
+            "description": "肯尼迪处理古巴导弹危机"
+        },
+        {
+            "from": "person:khrushchev",
+            "to": "event:cuban_missile_1962",
+            "type": "participated_in",
+            "description": "赫鲁晓夫决定撤除导弹"
+        },
+        {
+            "from": "person:mlk",
+            "to": "event:march_on_washington_1963",
+            "type": "participated_in",
+            "description": "马丁·路德·金发表演讲"
+        },
+        {
+            "from": "person:johnson",
+            "to": "event:civil_rights_act_1964",
+            "type": "participated_in",
+            "description": "约翰逊签署民权法案"
+        },
+        {
+            "from": "person:mao",
+            "to": "event:cultural_revolution_1966",
+            "type": "participated_in",
+            "description": "毛泽东发动文化大革命"
+        },
+        {
+            "from": "person:nixon",
+            "to": "event:nixon_china_1972",
+            "type": "participated_in",
+            "description": "尼克松访华"
+        },
+        {
+            "from": "person:khomeini",
+            "to": "event:iranian_revolution_1979",
+            "type": "participated_in",
+            "description": "霍梅尼领导伊斯兰革命"
+        },
+        {
+            "from": "person:sadat",
+            "to": "event:camp_david_1978",
+            "type": "participated_in",
+            "description": "萨达特签署戴维营协议"
+        },
+        {
+            "from": "person:begin",
+            "to": "event:camp_david_1978",
+            "type": "participated_in",
+            "description": "贝京签署戴维营协议"
+        },
+        {
+            "from": "person:pol_pot",
+            "to": "event:cambodian_genocide_1975",
+            "type": "participated_in",
+            "description": "波尔布特领导红色高棉"
+        },
+        {
+            "from": "event:indian_independence_1947",
+            "to": "place:delhi",
+            "type": "occurred_at",
+            "description": "印度独立仪式在德里举行"
+        },
+        {
+            "from": "event:nato_1949",
+            "to": "place:washington",
+            "type": "occurred_at",
+            "description": "北约公约签署地"
+        },
+        {
+            "from": "event:sputnik_1957",
+            "to": "place:moscow",
+            "type": "associated_with",
+            "description": "苏联太空计划以莫斯科为决策中心"
+        },
+        {
+            "from": "event:apollo_11_1969",
+            "to": "place:cape_canaveral",
+            "type": "associated_with",
+            "description": "阿波罗11号从卡纳维拉尔角发射"
+        },
+        {
+            "from": "event:berlin_wall_1961",
+            "to": "place:berlin",
+            "type": "occurred_at",
+            "description": "柏林墙修建于柏林"
+        }
+    ]
+}

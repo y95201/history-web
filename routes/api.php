@@ -22,6 +22,11 @@ Route::controller(HistoryApiController::class)->prefix('history')->group(functio
     // ============ 可用年份 ============
     Route::get('/years', 'availableYears')->name('api.years');
 
+    // ============ 数据源与覆盖率 ============
+    Route::get('/sources', 'dataSources')->name('api.sources');
+    Route::get('/coverage', 'coverage')->name('api.coverage');
+    Route::get('/explore', 'explore')->name('api.explore');
+
     // ============ 历史事件 ============
     Route::get('/events', 'events')->name('api.events.index');
     Route::get('/events/{id}', 'eventDetail')->name('api.events.show');

@@ -1,0 +1,3436 @@
+{
+    "_meta": {
+        "batch": 1,
+        "range": "1800-1899"
+    },
+    "entities": [
+        {
+            "key": "uk_gb_ireland",
+            "name": "大不列颠及爱尔兰联合王国",
+            "name_en": "United Kingdom of Great Britain and Ireland",
+            "type": "王国",
+            "capital": "伦敦",
+            "region": "europe",
+            "start_year": 1801,
+            "end_year": 1922,
+            "description": "1801年英爱合并后形成的联合王国，19世纪全球最大的殖民帝国核心。",
+            "sources": [
+                "archives_uk",
+                "britannica_industrial_revolution"
+            ]
+        },
+        {
+            "key": "france_first_empire",
+            "name": "法兰西第一帝国",
+            "name_en": "First French Empire",
+            "type": "帝国",
+            "capital": "巴黎",
+            "region": "europe",
+            "start_year": 1804,
+            "end_year": 1815,
+            "description": "拿破仑称帝后建立的帝国，鼎盛时控制西欧与中欧大部分地区。",
+            "sources": [
+                "britannica_napoleon",
+                "britannica_napoleonic_wars"
+            ]
+        },
+        {
+            "key": "france_third_republic",
+            "name": "法兰西第三共和国",
+            "name_en": "French Third Republic",
+            "type": "共和国",
+            "capital": "巴黎",
+            "region": "europe",
+            "start_year": 1870,
+            "end_year": 1940,
+            "description": "普法战争后建立、延续至1940年的法国共和政体。",
+            "sources": [
+                "britannica_franco_german_war",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "russian_empire",
+            "name": "俄罗斯帝国",
+            "name_en": "Russian Empire",
+            "type": "帝国",
+            "capital": "圣彼得堡",
+            "region": "eastern_europe",
+            "start_year": 1721,
+            "end_year": 1917,
+            "description": "横跨欧亚的帝国，19世纪经历农奴制改革与工业化起步。",
+            "sources": [
+                "britannica_russia"
+            ]
+        },
+        {
+            "key": "austrian_empire",
+            "name": "奥地利帝国",
+            "name_en": "Austrian Empire",
+            "type": "帝国",
+            "capital": "维也纳",
+            "region": "europe",
+            "start_year": 1804,
+            "end_year": 1867,
+            "description": "哈布斯堡王朝1804年建立，1867年改组为奥匈帝国。",
+            "sources": [
+                "britannica_congress_vienna",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "austria_hungary",
+            "name": "奥匈帝国",
+            "name_en": "Austria-Hungary",
+            "type": "二元君主国",
+            "capital": "维也纳",
+            "region": "europe",
+            "start_year": 1867,
+            "end_year": 1918,
+            "description": "奥地利与匈牙利1867年 compromise 后形成的双元帝国。",
+            "sources": [
+                "britannica_ww1"
+            ]
+        },
+        {
+            "key": "prussia",
+            "name": "普鲁士王国",
+            "name_en": "Kingdom of Prussia",
+            "type": "王国",
+            "capital": "柏林",
+            "region": "europe",
+            "start_year": 1701,
+            "end_year": 1871,
+            "description": "德意志统一的主导力量，1871年主导建立德意志帝国。",
+            "sources": [
+                "britannica_bismarck",
+                "britannica_franco_german_war"
+            ]
+        },
+        {
+            "key": "german_empire",
+            "name": "德意志帝国",
+            "name_en": "German Empire",
+            "type": "帝国",
+            "capital": "柏林",
+            "region": "europe",
+            "start_year": 1871,
+            "end_year": 1918,
+            "description": "1871年普鲁士主导建立的统一德意志民族国家。",
+            "sources": [
+                "britannica_bismarck",
+                "britannica_franco_german_war"
+            ]
+        },
+        {
+            "key": "ottoman_empire",
+            "name": "奥斯曼帝国",
+            "name_en": "Ottoman Empire",
+            "type": "帝国",
+            "capital": "伊斯坦布尔",
+            "region": "west_asia",
+            "start_year": 1299,
+            "end_year": 1922,
+            "description": "横跨东南欧、西亚与北非的帝国，19世纪经历改革与领土收缩。",
+            "sources": [
+                "britannica_greek_independence",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "qing_china",
+            "name": "清朝",
+            "name_en": "Qing Dynasty",
+            "type": "帝国",
+            "capital": "北京",
+            "region": "east_asia",
+            "start_year": 1644,
+            "end_year": 1912,
+            "description": "中国最后一个王朝，19世纪遭遇鸦片战争、太平天国与列强冲击。",
+            "sources": [
+                "britannica_opium_wars",
+                "britannica_taiping_rebellion"
+            ]
+        },
+        {
+            "key": "tokugawa_japan",
+            "name": "德川幕府",
+            "name_en": "Tokugawa Shogunate",
+            "type": "幕府",
+            "capital": "江户",
+            "region": "east_asia",
+            "start_year": 1603,
+            "end_year": 1868,
+            "description": "日本江户时代的武家政权，1853年在美国舰队压力下开国。",
+            "sources": [
+                "britannica_meiji_restoration",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "empire_of_japan",
+            "name": "大日本帝国",
+            "name_en": "Empire of Japan",
+            "type": "帝国",
+            "capital": "东京",
+            "region": "east_asia",
+            "start_year": 1868,
+            "end_year": 1947,
+            "description": "明治维新后建立的近代日本国家，迅速工业化并对外扩张。",
+            "sources": [
+                "britannica_meiji_restoration"
+            ]
+        },
+        {
+            "key": "usa",
+            "name": "美国",
+            "name_en": "United States of America",
+            "type": "联邦共和国",
+            "capital": "华盛顿",
+            "region": "north_america",
+            "start_year": 1776,
+            "end_year": null,
+            "description": "1776年独立的联邦共和国，19世纪经历西进、内战与工业化。",
+            "sources": [
+                "archives_us",
+                "britannica_american_civil_war"
+            ]
+        },
+        {
+            "key": "spanish_empire",
+            "name": "西班牙帝国",
+            "name_en": "Spanish Empire",
+            "type": "帝国",
+            "capital": "马德里",
+            "region": "europe",
+            "start_year": 1492,
+            "end_year": 1898,
+            "description": "近代早期全球殖民帝国，19世纪拉美独立后大幅收缩，1898年失去最后主要殖民地。",
+            "sources": [
+                "britannica_spanish_american_war",
+                "britannica_latin_america"
+            ]
+        },
+        {
+            "key": "empire_of_brazil",
+            "name": "巴西帝国",
+            "name_en": "Empire of Brazil",
+            "type": "帝国",
+            "capital": "里约热内卢",
+            "region": "south_america",
+            "start_year": 1822,
+            "end_year": 1889,
+            "description": "1822年从葡萄牙独立后建立的君主制国家，1889年改为共和国。",
+            "sources": [
+                "britannica_brazil_independence"
+            ]
+        },
+        {
+            "key": "gran_colombia",
+            "name": "大哥伦比亚",
+            "name_en": "Gran Colombia",
+            "type": "共和国",
+            "capital": "波哥大",
+            "region": "south_america",
+            "start_year": 1819,
+            "end_year": 1831,
+            "description": "玻利瓦尔推动建立的南美北部联邦国家，1831年解体。",
+            "sources": [
+                "britannica_bolivar",
+                "britannica_latin_america"
+            ]
+        },
+        {
+            "key": "haiti",
+            "name": "海地",
+            "name_en": "Haiti",
+            "type": "共和国",
+            "capital": "太子港",
+            "region": "central_america",
+            "start_year": 1804,
+            "end_year": null,
+            "description": "1804年独立，世界上第一个由非洲裔奴隶革命建立的国家。",
+            "sources": [
+                "britannica_haitian_revolution"
+            ]
+        },
+        {
+            "key": "belgium",
+            "name": "比利时",
+            "name_en": "Belgium",
+            "type": "王国",
+            "capital": "布鲁塞尔",
+            "region": "europe",
+            "start_year": 1830,
+            "end_year": null,
+            "description": "1830年脱离荷兰独立，1831年确立君主立宪制。",
+            "sources": [
+                "britannica_belgian_independence"
+            ]
+        },
+        {
+            "key": "kingdom_of_italy",
+            "name": "意大利王国",
+            "name_en": "Kingdom of Italy",
+            "type": "王国",
+            "capital": "罗马",
+            "region": "southern_europe",
+            "start_year": 1861,
+            "end_year": 1946,
+            "description": "1861年意大利统一后建立的王国，1870年完成统一。",
+            "sources": [
+                "britannica_italian_unification"
+            ]
+        },
+        {
+            "key": "british_raj",
+            "name": "英属印度",
+            "name_en": "British Raj",
+            "type": "殖民地",
+            "capital": "加尔各答",
+            "region": "south_asia",
+            "start_year": 1858,
+            "end_year": 1947,
+            "description": "1858年英国政府直接统治印度后形成的殖民体系。",
+            "sources": [
+                "britannica_indian_mutiny",
+                "archives_uk"
+            ]
+        }
+    ],
+    "places": [
+        {
+            "key": "london",
+            "name": "伦敦",
+            "name_en": "London",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "modern_location": "英国伦敦",
+            "description": "英国政治、金融与帝国中心。"
+        },
+        {
+            "key": "paris",
+            "name": "巴黎",
+            "name_en": "Paris",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "modern_location": "法国巴黎",
+            "description": "法国政治与文化中心，19世纪多次革命的发生地。"
+        },
+        {
+            "key": "vienna",
+            "name": "维也纳",
+            "name_en": "Vienna",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 48.2082,
+            "lng": 16.3738,
+            "modern_location": "奥地利维也纳",
+            "description": "哈布斯堡王朝都城，1815年维也纳会议举办地。"
+        },
+        {
+            "key": "berlin",
+            "name": "柏林",
+            "name_en": "Berlin",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 52.52,
+            "lng": 13.405,
+            "modern_location": "德国柏林",
+            "description": "普鲁士与德意志帝国首都。"
+        },
+        {
+            "key": "rome",
+            "name": "罗马",
+            "name_en": "Rome",
+            "place_type": "capital",
+            "region": "southern_europe",
+            "lat": 41.9028,
+            "lng": 12.4964,
+            "modern_location": "意大利罗马",
+            "description": "意大利统一后的首都。"
+        },
+        {
+            "key": "washington",
+            "name": "华盛顿",
+            "name_en": "Washington, D.C.",
+            "place_type": "capital",
+            "region": "north_america",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "modern_location": "美国华盛顿哥伦比亚特区",
+            "description": "美国首都与联邦政治中心。"
+        },
+        {
+            "key": "new_york",
+            "name": "纽约",
+            "name_en": "New York City",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 40.7128,
+            "lng": -74.006,
+            "modern_location": "美国纽约",
+            "description": "美国最大城市与移民、金融中心。"
+        },
+        {
+            "key": "boston",
+            "name": "波士顿",
+            "name_en": "Boston",
+            "place_type": "city",
+            "region": "north_america",
+            "lat": 42.3601,
+            "lng": -71.0589,
+            "modern_location": "美国波士顿",
+            "description": "美国东北部重要城市，贝尔电话实验所在地。"
+        },
+        {
+            "key": "manchester",
+            "name": "曼彻斯特",
+            "name_en": "Manchester",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 53.4808,
+            "lng": -2.2426,
+            "modern_location": "英国曼彻斯特",
+            "description": "工业革命棉纺织业中心，1819年彼得卢惨案发生地。"
+        },
+        {
+            "key": "waterloo",
+            "name": "滑铁卢",
+            "name_en": "Waterloo",
+            "place_type": "battlefield",
+            "region": "europe",
+            "lat": 50.6806,
+            "lng": 4.412,
+            "modern_location": "比利时滑铁卢",
+            "description": "1815年拿破仑最终战败的战场。"
+        },
+        {
+            "key": "austerlitz",
+            "name": "奥斯特里茨",
+            "name_en": "Austerlitz",
+            "place_type": "battlefield",
+            "region": "europe",
+            "lat": 49.128,
+            "lng": 16.762,
+            "modern_location": "捷克布尔诺附近",
+            "description": "1805年拿破仑击败俄奥联军的战场。"
+        },
+        {
+            "key": "leipzig",
+            "name": "莱比锡",
+            "name_en": "Leipzig",
+            "place_type": "battlefield",
+            "region": "europe",
+            "lat": 51.3397,
+            "lng": 12.3731,
+            "modern_location": "德国莱比锡",
+            "description": "1813年反法同盟击败拿破仑的战场。"
+        },
+        {
+            "key": "trafalgar",
+            "name": "特拉法加角",
+            "name_en": "Cape Trafalgar",
+            "place_type": "battlefield",
+            "region": "mediterranean",
+            "lat": 36.1833,
+            "lng": -6.0333,
+            "modern_location": "西班牙南部大西洋海岸",
+            "description": "1805年英国舰队击败法西联合舰队的海战地点。"
+        },
+        {
+            "key": "moscow",
+            "name": "莫斯科",
+            "name_en": "Moscow",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 55.7558,
+            "lng": 37.6173,
+            "modern_location": "俄罗斯莫斯科",
+            "description": "俄罗斯旧都与交通枢纽。"
+        },
+        {
+            "key": "st_petersburg",
+            "name": "圣彼得堡",
+            "name_en": "Saint Petersburg",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 59.9343,
+            "lng": 30.3351,
+            "modern_location": "俄罗斯圣彼得堡",
+            "description": "俄罗斯帝国首都。"
+        },
+        {
+            "key": "sevastopol",
+            "name": "塞瓦斯托波尔",
+            "name_en": "Sevastopol",
+            "place_type": "city",
+            "region": "eastern_europe",
+            "lat": 44.6167,
+            "lng": 33.5254,
+            "modern_location": "克里米亚塞瓦斯托波尔",
+            "description": "黑海舰队基地，克里米亚战争主战场。"
+        },
+        {
+            "key": "athens",
+            "name": "雅典",
+            "name_en": "Athens",
+            "place_type": "capital",
+            "region": "southern_europe",
+            "lat": 37.9838,
+            "lng": 23.7275,
+            "modern_location": "希腊雅典",
+            "description": "希腊独立后的首都。"
+        },
+        {
+            "key": "istanbul",
+            "name": "伊斯坦布尔",
+            "name_en": "Istanbul",
+            "place_type": "capital",
+            "region": "west_asia",
+            "lat": 41.0082,
+            "lng": 28.9784,
+            "modern_location": "土耳其伊斯坦布尔",
+            "description": "奥斯曼帝国首都，连接欧亚的枢纽。"
+        },
+        {
+            "key": "cairo",
+            "name": "开罗",
+            "name_en": "Cairo",
+            "place_type": "city",
+            "region": "north_africa",
+            "lat": 30.0444,
+            "lng": 31.2357,
+            "modern_location": "埃及开罗",
+            "description": "埃及政治中心，19世纪奥斯曼属埃及的核心城市。"
+        },
+        {
+            "key": "suez",
+            "name": "苏伊士",
+            "name_en": "Suez",
+            "place_type": "city",
+            "region": "north_africa",
+            "lat": 29.9668,
+            "lng": 32.5498,
+            "modern_location": "埃及苏伊士",
+            "description": "苏伊士运河南端城市。"
+        },
+        {
+            "key": "nanjing",
+            "name": "南京",
+            "name_en": "Nanjing",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 32.0603,
+            "lng": 118.7969,
+            "modern_location": "中国南京",
+            "description": "《南京条约》签订地，太平天国都城。"
+        },
+        {
+            "key": "beijing",
+            "name": "北京",
+            "name_en": "Beijing",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "modern_location": "中国北京",
+            "description": "清朝都城。"
+        },
+        {
+            "key": "guangzhou",
+            "name": "广州",
+            "name_en": "Guangzhou",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 23.1291,
+            "lng": 113.2644,
+            "modern_location": "中国广州",
+            "description": "清代对外贸易口岸，鸦片战争前的主要通商城市。"
+        },
+        {
+            "key": "hong_kong",
+            "name": "香港",
+            "name_en": "Hong Kong",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 22.3193,
+            "lng": 114.1694,
+            "modern_location": "中国香港",
+            "description": "1842年《南京条约》割让给英国。"
+        },
+        {
+            "key": "tokyo",
+            "name": "东京",
+            "name_en": "Tokyo",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 35.6762,
+            "lng": 139.6503,
+            "modern_location": "日本东京",
+            "description": "江户改名东京，明治维新后的首都。"
+        },
+        {
+            "key": "kyoto",
+            "name": "京都",
+            "name_en": "Kyoto",
+            "place_type": "city",
+            "region": "east_asia",
+            "lat": 35.0116,
+            "lng": 135.7681,
+            "modern_location": "日本京都",
+            "description": "日本旧都，明治维新前天皇所在地。"
+        },
+        {
+            "key": "seoul",
+            "name": "汉城",
+            "name_en": "Seoul",
+            "place_type": "capital",
+            "region": "east_asia",
+            "lat": 37.5665,
+            "lng": 126.978,
+            "modern_location": "韩国首尔",
+            "description": "朝鲜王朝都城。"
+        },
+        {
+            "key": "delhi",
+            "name": "德里",
+            "name_en": "Delhi",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 28.6139,
+            "lng": 77.209,
+            "modern_location": "印度德里",
+            "description": "1857年印度民族起义的重要中心。"
+        },
+        {
+            "key": "kolkata",
+            "name": "加尔各答",
+            "name_en": "Kolkata",
+            "place_type": "city",
+            "region": "south_asia",
+            "lat": 22.5726,
+            "lng": 88.3639,
+            "modern_location": "印度加尔各答",
+            "description": "英属印度首都（至1911年）。"
+        },
+        {
+            "key": "manila",
+            "name": "马尼拉",
+            "name_en": "Manila",
+            "place_type": "capital",
+            "region": "southeast_asia",
+            "lat": 14.5995,
+            "lng": 120.9842,
+            "modern_location": "菲律宾马尼拉",
+            "description": "西班牙在亚洲的殖民统治中心。"
+        },
+        {
+            "key": "havana",
+            "name": "哈瓦那",
+            "name_en": "Havana",
+            "place_type": "capital",
+            "region": "central_america",
+            "lat": 23.1136,
+            "lng": -82.3666,
+            "modern_location": "古巴哈瓦那",
+            "description": "西班牙在加勒比的重要据点，1898年美西战争焦点。"
+        },
+        {
+            "key": "mexico_city",
+            "name": "墨西哥城",
+            "name_en": "Mexico City",
+            "place_type": "capital",
+            "region": "central_america",
+            "lat": 19.4326,
+            "lng": -99.1332,
+            "modern_location": "墨西哥墨西哥城",
+            "description": "墨西哥独立后的政治中心。"
+        },
+        {
+            "key": "bogota",
+            "name": "波哥大",
+            "name_en": "Bogotá",
+            "place_type": "capital",
+            "region": "south_america",
+            "lat": 4.711,
+            "lng": -74.0721,
+            "modern_location": "哥伦比亚波哥大",
+            "description": "大哥伦比亚与哥伦比亚首都。"
+        },
+        {
+            "key": "caracas",
+            "name": "加拉加斯",
+            "name_en": "Caracas",
+            "place_type": "city",
+            "region": "south_america",
+            "lat": 10.4806,
+            "lng": -66.9036,
+            "modern_location": "委内瑞拉加拉加斯",
+            "description": "玻利瓦尔出生地与南美独立运动中心之一。"
+        },
+        {
+            "key": "lima",
+            "name": "利马",
+            "name_en": "Lima",
+            "place_type": "capital",
+            "region": "south_america",
+            "lat": -12.0464,
+            "lng": -77.0428,
+            "modern_location": "秘鲁利马",
+            "description": "西班牙在南美的殖民中心，1821年圣马丁宣布秘鲁独立。"
+        },
+        {
+            "key": "buenos_aires",
+            "name": "布宜诺斯艾利斯",
+            "name_en": "Buenos Aires",
+            "place_type": "capital",
+            "region": "south_america",
+            "lat": -34.6037,
+            "lng": -58.3816,
+            "modern_location": "阿根廷布宜诺斯艾利斯",
+            "description": "阿根廷独立运动中心。"
+        },
+        {
+            "key": "rio",
+            "name": "里约热内卢",
+            "name_en": "Rio de Janeiro",
+            "place_type": "capital",
+            "region": "south_america",
+            "lat": -22.9068,
+            "lng": -43.1729,
+            "modern_location": "巴西里约热内卢",
+            "description": "巴西帝国首都。"
+        },
+        {
+            "key": "port_au_prince",
+            "name": "太子港",
+            "name_en": "Port-au-Prince",
+            "place_type": "capital",
+            "region": "central_america",
+            "lat": 18.5944,
+            "lng": -72.3074,
+            "modern_location": "海地太子港",
+            "description": "海地首都。"
+        },
+        {
+            "key": "pretoria",
+            "name": "比勒陀利亚",
+            "name_en": "Pretoria",
+            "place_type": "city",
+            "region": "southern_africa",
+            "lat": -25.7479,
+            "lng": 28.2293,
+            "modern_location": "南非比勒陀利亚",
+            "description": "布尔共和国与南非的政治中心之一。"
+        },
+        {
+            "key": "dublin",
+            "name": "都柏林",
+            "name_en": "Dublin",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 53.3498,
+            "lng": -6.2603,
+            "modern_location": "爱尔兰都柏林",
+            "description": "爱尔兰政治中心。"
+        },
+        {
+            "key": "brussels",
+            "name": "布鲁塞尔",
+            "name_en": "Brussels",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 50.8503,
+            "lng": 4.3517,
+            "modern_location": "比利时布鲁塞尔",
+            "description": "比利时首都。"
+        },
+        {
+            "key": "madrid",
+            "name": "马德里",
+            "name_en": "Madrid",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 40.4168,
+            "lng": -3.7038,
+            "modern_location": "西班牙马德里",
+            "description": "西班牙首都。"
+        },
+        {
+            "key": "lisbon",
+            "name": "里斯本",
+            "name_en": "Lisbon",
+            "place_type": "capital",
+            "region": "europe",
+            "lat": 38.7223,
+            "lng": -9.1393,
+            "modern_location": "葡萄牙里斯本",
+            "description": "葡萄牙首都。"
+        },
+        {
+            "key": "warsaw",
+            "name": "华沙",
+            "name_en": "Warsaw",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 52.2297,
+            "lng": 21.0122,
+            "modern_location": "波兰华沙",
+            "description": "波兰政治中心。"
+        },
+        {
+            "key": "budapest",
+            "name": "布达佩斯",
+            "name_en": "Budapest",
+            "place_type": "capital",
+            "region": "eastern_europe",
+            "lat": 47.4979,
+            "lng": 19.0402,
+            "modern_location": "匈牙利布达佩斯",
+            "description": "匈牙利政治中心，1848年革命重要舞台。"
+        },
+        {
+            "key": "sedan",
+            "name": "色当",
+            "name_en": "Sedan",
+            "place_type": "battlefield",
+            "region": "europe",
+            "lat": 49.7019,
+            "lng": 4.9406,
+            "modern_location": "法国色当",
+            "description": "1870年普法战争关键战场。"
+        },
+        {
+            "key": "promontory_summit",
+            "name": "普罗蒙特里",
+            "name_en": "Promontory Summit",
+            "place_type": "other",
+            "region": "north_america",
+            "lat": 41.6205,
+            "lng": -112.5474,
+            "modern_location": "美国犹他州",
+            "description": "1869年美国横贯大陆铁路合龙地点。"
+        },
+        {
+            "key": "wurzburg",
+            "name": "维尔茨堡",
+            "name_en": "Würzburg",
+            "place_type": "city",
+            "region": "europe",
+            "lat": 49.7913,
+            "lng": 9.9534,
+            "modern_location": "德国维尔茨堡",
+            "description": "伦琴发现X射线的地点。"
+        },
+        {
+            "key": "addis_ababa",
+            "name": "亚的斯亚贝巴",
+            "name_en": "Addis Ababa",
+            "place_type": "capital",
+            "region": "east_africa",
+            "lat": 9.032,
+            "lng": 38.7469,
+            "modern_location": "埃塞俄比亚亚的斯亚贝巴",
+            "description": "埃塞俄比亚首都。"
+        },
+        {
+            "key": "zululand",
+            "name": "祖鲁兰",
+            "name_en": "Zululand",
+            "place_type": "battlefield",
+            "region": "southern_africa",
+            "lat": -28.5,
+            "lng": 31.5,
+            "modern_location": "南非夸祖鲁-纳塔尔省",
+            "description": "祖鲁王国核心地区，1879年英祖战争主战场。"
+        }
+    ],
+    "people": [
+        {
+            "key": "napoleon",
+            "name": "拿破仑·波拿巴",
+            "name_en": "Napoleon Bonaparte",
+            "gender": "male",
+            "birth_year": 1769,
+            "death_year": 1821,
+            "birth_place": "阿雅克肖",
+            "birth_lat": 41.9192,
+            "birth_lng": 8.7386,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "france_first_empire",
+            "summary": "法兰西第一帝国皇帝，重塑欧洲政治格局。",
+            "importance": 5,
+            "sources": [
+                "britannica_napoleon",
+                "britannica_napoleonic_wars"
+            ]
+        },
+        {
+            "key": "wellington",
+            "name": "威灵顿公爵",
+            "name_en": "Duke of Wellington",
+            "gender": "male",
+            "birth_year": 1769,
+            "death_year": 1852,
+            "birth_place": "都柏林",
+            "birth_lat": 53.3498,
+            "birth_lng": -6.2603,
+            "occupation": "军事家、政治家",
+            "category": "军事人物",
+            "entity": "uk_gb_ireland",
+            "summary": "滑铁卢战役中击败拿破仑的英军统帅。",
+            "importance": 4,
+            "sources": [
+                "britannica_waterloo"
+            ]
+        },
+        {
+            "key": "metternich",
+            "name": "克莱门斯·冯·梅特涅",
+            "name_en": "Klemens von Metternich",
+            "gender": "male",
+            "birth_year": 1773,
+            "death_year": 1859,
+            "birth_place": "科布伦茨",
+            "birth_lat": 50.3569,
+            "birth_lng": 7.589,
+            "occupation": "外交家、政治家",
+            "category": "政治家",
+            "entity": "austrian_empire",
+            "summary": "维也纳会议核心人物，主导1815年后欧洲保守秩序。",
+            "importance": 4,
+            "sources": [
+                "britannica_congress_vienna"
+            ]
+        },
+        {
+            "key": "bolivar",
+            "name": "西蒙·玻利瓦尔",
+            "name_en": "Simón Bolívar",
+            "gender": "male",
+            "birth_year": 1783,
+            "death_year": 1830,
+            "birth_place": "加拉加斯",
+            "birth_lat": 10.4806,
+            "birth_lng": -66.9036,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "entity": "gran_colombia",
+            "summary": "南美独立运动领袖，推动多个国家独立。",
+            "importance": 5,
+            "sources": [
+                "britannica_bolivar",
+                "britannica_latin_america"
+            ]
+        },
+        {
+            "key": "san_martin",
+            "name": "何塞·德·圣马丁",
+            "name_en": "José de San Martín",
+            "gender": "male",
+            "birth_year": 1778,
+            "death_year": 1850,
+            "birth_place": "亚佩尤",
+            "birth_lat": -29.14,
+            "birth_lng": -56.53,
+            "occupation": "军事家",
+            "category": "军事人物",
+            "summary": "南美南部独立运动领袖，解放阿根廷、智利与秘鲁。",
+            "importance": 4,
+            "sources": [
+                "britannica_latin_america"
+            ]
+        },
+        {
+            "key": "louverture",
+            "name": "杜桑·卢维杜尔",
+            "name_en": "Toussaint Louverture",
+            "gender": "male",
+            "birth_year": 1743,
+            "death_year": 1803,
+            "birth_place": "圣多明各",
+            "birth_lat": 19.75,
+            "birth_lng": -72.2,
+            "occupation": "革命领袖",
+            "category": "军事人物",
+            "entity": "haiti",
+            "summary": "海地革命核心领袖，领导奴隶起义。",
+            "importance": 4,
+            "sources": [
+                "britannica_haitian_revolution"
+            ]
+        },
+        {
+            "key": "hidalgo",
+            "name": "米格尔·伊达尔戈",
+            "name_en": "Miguel Hidalgo",
+            "gender": "male",
+            "birth_year": 1753,
+            "death_year": 1811,
+            "birth_place": "瓜纳华托",
+            "birth_lat": 21.019,
+            "birth_lng": -101.2574,
+            "occupation": "神父、革命领袖",
+            "category": "社会运动人物",
+            "summary": "墨西哥独立战争早期领袖。",
+            "importance": 3,
+            "sources": [
+                "britannica_latin_america"
+            ]
+        },
+        {
+            "key": "victoria",
+            "name": "维多利亚女王",
+            "name_en": "Queen Victoria",
+            "gender": "female",
+            "birth_year": 1819,
+            "death_year": 1901,
+            "birth_place": "伦敦",
+            "birth_lat": 51.5074,
+            "birth_lng": -0.1278,
+            "occupation": "君主",
+            "category": "政治家",
+            "entity": "uk_gb_ireland",
+            "summary": "1837—1901年在位，英国维多利亚时代象征。",
+            "importance": 5,
+            "sources": [
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "lincoln",
+            "name": "亚伯拉罕·林肯",
+            "name_en": "Abraham Lincoln",
+            "gender": "male",
+            "birth_year": 1809,
+            "death_year": 1865,
+            "birth_place": "哈丁县",
+            "birth_lat": 37.7,
+            "birth_lng": -85.8,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "usa",
+            "summary": "美国第16任总统，领导联邦赢得内战并颁布《解放宣言》。",
+            "importance": 5,
+            "sources": [
+                "britannica_lincoln",
+                "britannica_emancipation_proclamation"
+            ]
+        },
+        {
+            "key": "grant",
+            "name": "尤利西斯·格兰特",
+            "name_en": "Ulysses S. Grant",
+            "gender": "male",
+            "birth_year": 1822,
+            "death_year": 1885,
+            "birth_place": "波因特普莱森特",
+            "birth_lat": 38.85,
+            "birth_lng": -84.1,
+            "occupation": "军事家、政治家",
+            "category": "军事人物",
+            "entity": "usa",
+            "summary": "美国内战联邦军总司令，后任总统。",
+            "importance": 4,
+            "sources": [
+                "britannica_american_civil_war"
+            ]
+        },
+        {
+            "key": "lee",
+            "name": "罗伯特·李",
+            "name_en": "Robert E. Lee",
+            "gender": "male",
+            "birth_year": 1807,
+            "death_year": 1870,
+            "birth_place": "斯特拉特福",
+            "birth_lat": 38.15,
+            "birth_lng": -76.8,
+            "occupation": "军事家",
+            "category": "军事人物",
+            "summary": "美国内战期间南方邦联军统帅。",
+            "importance": 3,
+            "sources": [
+                "britannica_american_civil_war"
+            ]
+        },
+        {
+            "key": "bismarck",
+            "name": "奥托·冯·俾斯麦",
+            "name_en": "Otto von Bismarck",
+            "gender": "male",
+            "birth_year": 1815,
+            "death_year": 1898,
+            "birth_place": "申豪森",
+            "birth_lat": 52.5,
+            "birth_lng": 11.8,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "german_empire",
+            "summary": "普鲁士首相，主导德意志统一并任德意志帝国首任宰相。",
+            "importance": 5,
+            "sources": [
+                "britannica_bismarck",
+                "britannica_franco_german_war"
+            ]
+        },
+        {
+            "key": "garibaldi",
+            "name": "朱塞佩·加里波第",
+            "name_en": "Giuseppe Garibaldi",
+            "gender": "male",
+            "birth_year": 1807,
+            "death_year": 1882,
+            "birth_place": "尼斯",
+            "birth_lat": 43.7102,
+            "birth_lng": 7.262,
+            "occupation": "军事家",
+            "category": "军事人物",
+            "entity": "kingdom_of_italy",
+            "summary": "意大利统一运动军事领袖。",
+            "importance": 4,
+            "sources": [
+                "britannica_italian_unification"
+            ]
+        },
+        {
+            "key": "marx",
+            "name": "卡尔·马克思",
+            "name_en": "Karl Marx",
+            "gender": "male",
+            "birth_year": 1818,
+            "death_year": 1883,
+            "birth_place": "特里尔",
+            "birth_lat": 49.75,
+            "birth_lng": 6.6371,
+            "occupation": "思想家、经济学家",
+            "category": "思想家",
+            "summary": "《共产党宣言》《资本论》作者，现代社会主义思想奠基人。",
+            "importance": 5,
+            "sources": [
+                "britannica_marx",
+                "plato_marx"
+            ]
+        },
+        {
+            "key": "engels",
+            "name": "弗里德里希·恩格斯",
+            "name_en": "Friedrich Engels",
+            "gender": "male",
+            "birth_year": 1820,
+            "death_year": 1895,
+            "birth_place": "巴门",
+            "birth_lat": 51.27,
+            "birth_lng": 7.18,
+            "occupation": "思想家、企业家",
+            "category": "思想家",
+            "summary": "与马克思共同撰写《共产党宣言》。",
+            "importance": 4,
+            "sources": [
+                "britannica_marx",
+                "plato_marx"
+            ]
+        },
+        {
+            "key": "darwin",
+            "name": "查尔斯·达尔文",
+            "name_en": "Charles Darwin",
+            "gender": "male",
+            "birth_year": 1809,
+            "death_year": 1882,
+            "birth_place": "什鲁斯伯里",
+            "birth_lat": 52.7073,
+            "birth_lng": -2.7553,
+            "occupation": "生物学家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "进化论奠基人，《物种起源》作者。",
+            "importance": 5,
+            "sources": [
+                "britannica_darwin",
+                "plato_darwin"
+            ]
+        },
+        {
+            "key": "faraday",
+            "name": "迈克尔·法拉第",
+            "name_en": "Michael Faraday",
+            "gender": "male",
+            "birth_year": 1791,
+            "death_year": 1867,
+            "birth_place": "伦敦",
+            "birth_lat": 51.5074,
+            "birth_lng": -0.1278,
+            "occupation": "物理学家、化学家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "电磁感应发现者，为电力工业奠定基础。",
+            "importance": 4,
+            "sources": [
+                "britannica_industrial_revolution"
+            ]
+        },
+        {
+            "key": "bessemer",
+            "name": "亨利·贝塞麦",
+            "name_en": "Henry Bessemer",
+            "gender": "male",
+            "birth_year": 1813,
+            "death_year": 1898,
+            "birth_place": "查尔顿",
+            "birth_lat": 51.48,
+            "birth_lng": -0.1,
+            "occupation": "工程师、发明家",
+            "category": "科学家",
+            "entity": "uk_gb_ireland",
+            "summary": "贝塞麦炼钢法发明者，推动钢铁时代到来。",
+            "importance": 4,
+            "sources": [
+                "britannica_industrial_revolution"
+            ]
+        },
+        {
+            "key": "nobel",
+            "name": "阿尔弗雷德·诺贝尔",
+            "name_en": "Alfred Nobel",
+            "gender": "male",
+            "birth_year": 1833,
+            "death_year": 1896,
+            "birth_place": "斯德哥尔摩",
+            "birth_lat": 59.3293,
+            "birth_lng": 18.0686,
+            "occupation": "化学家、发明家",
+            "category": "科学家",
+            "summary": "炸药发明者，诺贝尔奖设立人。",
+            "importance": 4,
+            "sources": [
+                "britannica_dynamite",
+                "nobel_peace"
+            ]
+        },
+        {
+            "key": "edison",
+            "name": "托马斯·爱迪生",
+            "name_en": "Thomas Edison",
+            "gender": "male",
+            "birth_year": 1847,
+            "death_year": 1931,
+            "birth_place": "米兰",
+            "birth_lat": 41.3,
+            "birth_lng": -82.6,
+            "occupation": "发明家、企业家",
+            "category": "科学家",
+            "entity": "usa",
+            "summary": "实用白炽灯与电力系统的重要推动者。",
+            "importance": 4,
+            "sources": [
+                "britannica_light_bulb"
+            ]
+        },
+        {
+            "key": "bell",
+            "name": "亚历山大·格拉汉姆·贝尔",
+            "name_en": "Alexander Graham Bell",
+            "gender": "male",
+            "birth_year": 1847,
+            "death_year": 1922,
+            "birth_place": "爱丁堡",
+            "birth_lat": 55.9533,
+            "birth_lng": -3.1883,
+            "occupation": "发明家、科学家",
+            "category": "科学家",
+            "entity": "usa",
+            "summary": "电话专利获得者。",
+            "importance": 4,
+            "sources": [
+                "britannica_telephone"
+            ]
+        },
+        {
+            "key": "meiji_emperor",
+            "name": "明治天皇",
+            "name_en": "Emperor Meiji",
+            "gender": "male",
+            "birth_year": 1852,
+            "death_year": 1912,
+            "birth_place": "京都",
+            "birth_lat": 35.0116,
+            "birth_lng": 135.7681,
+            "occupation": "君主",
+            "category": "政治家",
+            "entity": "empire_of_japan",
+            "summary": "明治维新时期的日本天皇。",
+            "importance": 4,
+            "sources": [
+                "britannica_meiji_restoration"
+            ]
+        },
+        {
+            "key": "ito_hiroburi",
+            "name": "伊藤博文",
+            "name_en": "Itō Hirobumi",
+            "gender": "male",
+            "birth_year": 1841,
+            "death_year": 1909,
+            "birth_place": "熊毛郡",
+            "birth_lat": 33.95,
+            "birth_lng": 132,
+            "occupation": "政治家",
+            "category": "政治家",
+            "entity": "empire_of_japan",
+            "summary": "日本首任内阁总理大臣，明治宪法主要起草者。",
+            "importance": 4,
+            "sources": [
+                "britannica_meiji_restoration"
+            ]
+        },
+        {
+            "key": "lin_zexu",
+            "name": "林则徐",
+            "name_en": "Lin Zexu",
+            "gender": "male",
+            "birth_year": 1785,
+            "death_year": 1850,
+            "birth_place": "侯官",
+            "birth_lat": 26.08,
+            "birth_lng": 119.3,
+            "occupation": "官员",
+            "category": "政治家",
+            "entity": "qing_china",
+            "summary": "虎门销烟主持者，鸦片战争前清廷禁烟代表人物。",
+            "importance": 4,
+            "sources": [
+                "britannica_opium_wars"
+            ]
+        },
+        {
+            "key": "hong_xiuquan",
+            "name": "洪秀全",
+            "name_en": "Hong Xiuquan",
+            "gender": "male",
+            "birth_year": 1814,
+            "death_year": 1864,
+            "birth_place": "花县",
+            "birth_lat": 23.4,
+            "birth_lng": 113.2,
+            "occupation": "起义领袖",
+            "category": "社会运动人物",
+            "entity": "qing_china",
+            "summary": "太平天国运动领袖。",
+            "importance": 4,
+            "sources": [
+                "britannica_taiping_rebellion"
+            ]
+        },
+        {
+            "key": "cixi",
+            "name": "慈禧太后",
+            "name_en": "Empress Dowager Cixi",
+            "gender": "female",
+            "birth_year": 1835,
+            "death_year": 1908,
+            "birth_place": "北京",
+            "birth_lat": 39.9042,
+            "birth_lng": 116.4074,
+            "occupation": "皇太后、实际统治者",
+            "category": "政治家",
+            "entity": "qing_china",
+            "summary": "晚清实际最高统治者之一。",
+            "importance": 4,
+            "sources": [
+                "britannica_boxer_rebellion"
+            ]
+        },
+        {
+            "key": "rhodes",
+            "name": "塞西尔·罗德斯",
+            "name_en": "Cecil Rhodes",
+            "gender": "male",
+            "birth_year": 1853,
+            "death_year": 1902,
+            "birth_place": "毕晓普斯托福德",
+            "birth_lat": 51.87,
+            "birth_lng": 0.16,
+            "occupation": "企业家、殖民政治家",
+            "category": "企业家与经济人物",
+            "entity": "uk_gb_ireland",
+            "summary": "英属南非殖民扩张的关键推动者，罗德西亚以其命名。",
+            "importance": 4,
+            "sources": [
+                "britannica_berlin_west_africa",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "rizal",
+            "name": "何塞·黎刹",
+            "name_en": "José Rizal",
+            "gender": "male",
+            "birth_year": 1861,
+            "death_year": 1896,
+            "birth_place": "卡兰巴",
+            "birth_lat": 14.19,
+            "birth_lng": 121.16,
+            "occupation": "作家、民族主义者",
+            "category": "思想家",
+            "entity": "spanish_empire",
+            "summary": "菲律宾民族主义运动思想领袖。",
+            "importance": 4,
+            "sources": [
+                "archives_us"
+            ]
+        },
+        {
+            "key": "aguinaldo",
+            "name": "埃米利奥·阿奎纳多",
+            "name_en": "Emilio Aguinaldo",
+            "gender": "male",
+            "birth_year": 1869,
+            "death_year": 1964,
+            "birth_place": "卡维特",
+            "birth_lat": 14.48,
+            "birth_lng": 120.9,
+            "occupation": "军事家、政治家",
+            "category": "政治家",
+            "summary": "菲律宾革命与第一共和国的领导人。",
+            "importance": 4,
+            "sources": [
+                "britannica_spanish_american_war"
+            ]
+        },
+        {
+            "key": "curie_marie",
+            "name": "玛丽·居里",
+            "name_en": "Marie Curie",
+            "gender": "female",
+            "birth_year": 1867,
+            "death_year": 1934,
+            "birth_place": "华沙",
+            "birth_lat": 52.2297,
+            "birth_lng": 21.0122,
+            "occupation": "物理学家、化学家",
+            "category": "科学家",
+            "entity": "france_third_republic",
+            "summary": "放射性研究先驱，两获诺贝尔奖。",
+            "importance": 5,
+            "sources": [
+                "britannica_curie",
+                "nobel_curie"
+            ]
+        }
+    ],
+    "events": [
+        {
+            "key": "napoleonic_wars_1803",
+            "title": "拿破仑战争",
+            "title_en": "Napoleonic Wars",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1803,
+            "end_year": 1815,
+            "precision": "year",
+            "location_name": "欧洲",
+            "lat": 50,
+            "lng": 10,
+            "representative_location": true,
+            "entity": "france_first_empire",
+            "importance": 5,
+            "summary": "拿破仑法国与多次反法同盟之间的系列战争，重塑欧洲政治版图。",
+            "detail": "1803—1815年间，拿破仑统治下的法国与英国、俄国、普鲁士、奥地利等组成的反法同盟多次交战，战火遍及欧洲，最终以1815年滑铁卢战败告终。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "napoleon",
+                    "role": "法军统帅"
+                },
+                {
+                    "person": "wellington",
+                    "role": "反法联军统帅"
+                }
+            ],
+            "sources": [
+                "britannica_napoleonic_wars",
+                "britannica_napoleon"
+            ]
+        },
+        {
+            "key": "haitian_independence_1804",
+            "title": "海地独立",
+            "title_en": "Haitian Independence",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1804,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 1,
+            "location_name": "太子港",
+            "lat": 18.5944,
+            "lng": -72.3074,
+            "place": "port_au_prince",
+            "entity": "haiti",
+            "importance": 5,
+            "summary": "海地革命成功，建立世界上第一个由非洲裔奴隶革命诞生的独立国家。",
+            "detail": "1791年爆发的奴隶起义在杜桑·卢维杜尔等人领导下持续十余年，1804年1月1日海地正式宣布独立。",
+            "regions": [
+                "central_america"
+            ],
+            "people": [
+                {
+                    "person": "louverture",
+                    "role": "革命领袖"
+                }
+            ],
+            "sources": [
+                "britannica_haitian_revolution"
+            ]
+        },
+        {
+            "key": "napoleonic_code_1804",
+            "title": "《拿破仑法典》颁布",
+            "title_en": "Napoleonic Code",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1804,
+            "precision": "year",
+            "location_name": "巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "place": "paris",
+            "entity": "france_first_empire",
+            "importance": 4,
+            "summary": "法国民法典颁布，成为大陆法系的重要范本。",
+            "detail": "1804年颁布的《法国民法典》确立法律面前人人平等、私有财产神圣等原则，对欧洲与拉丁美洲法律体系影响深远。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_napoleon"
+            ]
+        },
+        {
+            "key": "trafalgar_1805",
+            "title": "特拉法加海战",
+            "title_en": "Battle of Trafalgar",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1805,
+            "precision": "day",
+            "start_month": 10,
+            "start_day": 21,
+            "location_name": "特拉法加角",
+            "lat": 36.1833,
+            "lng": -6.0333,
+            "place": "trafalgar",
+            "importance": 5,
+            "summary": "英国舰队击败法西联合舰队，确立英国海上优势。",
+            "detail": "纳尔逊指挥的英国舰队在特拉法加角附近重创法西联合舰队，纳尔逊阵亡，但英国由此获得长期制海权。",
+            "regions": [
+                "mediterranean"
+            ],
+            "people": [
+                {
+                    "person": "napoleon",
+                    "role": "法国一方统帅"
+                }
+            ],
+            "sources": [
+                "britannica_trafalgar"
+            ]
+        },
+        {
+            "key": "austerlitz_1805",
+            "title": "奥斯特里茨战役",
+            "title_en": "Battle of Austerlitz",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1805,
+            "precision": "day",
+            "start_month": 12,
+            "start_day": 2,
+            "location_name": "奥斯特里茨",
+            "lat": 49.128,
+            "lng": 16.762,
+            "place": "austerlitz",
+            "entity": "france_first_empire",
+            "importance": 5,
+            "summary": "拿破仑击败俄奥联军，被誉为其军事生涯的巅峰胜利。",
+            "detail": "1805年12月2日，拿破仑在奥斯特里茨以少胜多，迫使奥地利退出第三次反法同盟。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "napoleon",
+                    "role": "法军统帅"
+                }
+            ],
+            "sources": [
+                "britannica_austerlitz"
+            ]
+        },
+        {
+            "key": "abolition_slave_trade_1807",
+            "title": "英国废除奴隶贸易",
+            "title_en": "Abolition of the Slave Trade Act 1807",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1807,
+            "precision": "year",
+            "location_name": "伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "place": "london",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "英国议会通过法案，禁止英国船只参与跨大西洋奴隶贸易。",
+            "detail": "在威廉·威伯福斯等人长期推动下，英国于1807年通过《废除奴隶贸易法案》，但奴隶制本身直到1833年才在英帝国范围内废除。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_abolitionism",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "latin_american_independence_1810",
+            "title": "拉丁美洲独立战争",
+            "title_en": "Latin American Wars of Independence",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1810,
+            "end_year": 1825,
+            "precision": "range",
+            "location_name": "拉丁美洲",
+            "lat": 10.4806,
+            "lng": -66.9036,
+            "representative_location": true,
+            "entity": "gran_colombia",
+            "importance": 5,
+            "summary": "西属美洲殖民地相继独立，形成多个新国家。",
+            "detail": "1810年起，墨西哥、委内瑞拉、阿根廷、智利、秘鲁等地相继爆发独立运动，玻利瓦尔与圣马丁是南北两路主要领袖。",
+            "regions": [
+                "south_america",
+                "central_america"
+            ],
+            "people": [
+                {
+                    "person": "bolivar",
+                    "role": "南美北部领袖"
+                },
+                {
+                    "person": "san_martin",
+                    "role": "南美南部领袖"
+                },
+                {
+                    "person": "hidalgo",
+                    "role": "墨西哥独立先驱"
+                }
+            ],
+            "sources": [
+                "britannica_latin_america",
+                "britannica_bolivar"
+            ]
+        },
+        {
+            "key": "napoleon_invasion_russia_1812",
+            "title": "拿破仑远征俄国",
+            "title_en": "French invasion of Russia",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1812,
+            "precision": "year",
+            "location_name": "莫斯科",
+            "lat": 55.7558,
+            "lng": 37.6173,
+            "place": "moscow",
+            "entity": "france_first_empire",
+            "importance": 5,
+            "summary": "拿破仑大军入侵俄国，因严寒与补给崩溃而惨败。",
+            "detail": "1812年拿破仑率大军侵入俄国，虽一度占领莫斯科，但在俄军焦土战术与严冬中损失惨重，成为帝国由盛转衰的转折点。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "people": [
+                {
+                    "person": "napoleon",
+                    "role": "法军统帅"
+                }
+            ],
+            "sources": [
+                "britannica_napoleonic_wars"
+            ]
+        },
+        {
+            "key": "battle_leipzig_1813",
+            "title": "莱比锡战役",
+            "title_en": "Battle of Leipzig",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1813,
+            "precision": "day",
+            "start_month": 10,
+            "start_day": 16,
+            "end_year": 1813,
+            "location_name": "莱比锡",
+            "lat": 51.3397,
+            "lng": 12.3731,
+            "place": "leipzig",
+            "importance": 4,
+            "summary": "反法同盟在莱比锡击败拿破仑，史称“民族大会战”。",
+            "detail": "1813年10月，俄、普、奥、瑞典等国联军在莱比锡击败法军，拿破仑被迫退回法国本土。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "napoleon",
+                    "role": "法军统帅"
+                }
+            ],
+            "sources": [
+                "britannica_leipzig"
+            ]
+        },
+        {
+            "key": "congress_vienna_1815",
+            "title": "维也纳会议",
+            "title_en": "Congress of Vienna",
+            "type": "international",
+            "period": "long_19c",
+            "start_year": 1814,
+            "end_year": 1815,
+            "precision": "range",
+            "location_name": "维也纳",
+            "lat": 48.2082,
+            "lng": 16.3738,
+            "place": "vienna",
+            "entity": "austrian_empire",
+            "importance": 5,
+            "summary": "拿破仑战争后欧洲列强重划版图，建立均势秩序。",
+            "detail": "1814—1815年，欧洲列强在维也纳召开会议，重建战后秩序，形成以均势与保守主义为特征的“维也纳体系”。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "metternich",
+                    "role": "会议主席"
+                }
+            ],
+            "sources": [
+                "britannica_congress_vienna"
+            ]
+        },
+        {
+            "key": "waterloo_1815",
+            "title": "滑铁卢战役",
+            "title_en": "Battle of Waterloo",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1815,
+            "precision": "day",
+            "start_month": 6,
+            "start_day": 18,
+            "location_name": "滑铁卢",
+            "lat": 50.6806,
+            "lng": 4.412,
+            "place": "waterloo",
+            "importance": 5,
+            "summary": "拿破仑最终战败，第一帝国终结。",
+            "detail": "1815年6月18日，威灵顿指挥的英荷联军与布吕歇尔指挥的普鲁士军队在滑铁卢击败拿破仑，结束其百日政权。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "napoleon",
+                    "role": "法军统帅"
+                },
+                {
+                    "person": "wellington",
+                    "role": "反法联军统帅"
+                }
+            ],
+            "sources": [
+                "britannica_waterloo"
+            ]
+        },
+        {
+            "key": "peterloo_1819",
+            "title": "彼得卢惨案",
+            "title_en": "Peterloo Massacre",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1819,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 16,
+            "location_name": "曼彻斯特",
+            "lat": 53.4808,
+            "lng": -2.2426,
+            "place": "manchester",
+            "entity": "uk_gb_ireland",
+            "importance": 3,
+            "summary": "英国军队镇压要求议会改革的集会，造成平民伤亡。",
+            "detail": "1819年8月16日，曼彻斯特圣彼得广场的群众集会遭骑兵冲击，死伤数百人，成为英国议会改革运动的重要催化剂。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_peterloo"
+            ]
+        },
+        {
+            "key": "greek_independence_1821",
+            "title": "希腊独立战争",
+            "title_en": "Greek War of Independence",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1821,
+            "end_year": 1832,
+            "precision": "range",
+            "location_name": "雅典",
+            "lat": 37.9838,
+            "lng": 23.7275,
+            "place": "athens",
+            "entity": "ottoman_empire",
+            "importance": 4,
+            "summary": "希腊人反抗奥斯曼统治，最终建立独立王国。",
+            "detail": "1821年希腊爆发起义，在欧洲列强干预下，1832年希腊正式独立，成为奥斯曼帝国解体的重要标志。",
+            "regions": [
+                "southern_europe"
+            ],
+            "sources": [
+                "britannica_greek_independence"
+            ]
+        },
+        {
+            "key": "brazil_independence_1822",
+            "title": "巴西独立",
+            "title_en": "Brazilian Independence",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1822,
+            "precision": "day",
+            "start_month": 9,
+            "start_day": 7,
+            "location_name": "里约热内卢",
+            "lat": -22.9068,
+            "lng": -43.1729,
+            "place": "rio",
+            "entity": "empire_of_brazil",
+            "importance": 4,
+            "summary": "巴西脱离葡萄牙独立，建立巴西帝国。",
+            "detail": "1822年9月7日，佩德罗一世宣布巴西独立，随后建立君主立宪的巴西帝国。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_brazil_independence"
+            ]
+        },
+        {
+            "key": "monroe_doctrine_1823",
+            "title": "门罗主义提出",
+            "title_en": "Monroe Doctrine",
+            "type": "international",
+            "period": "long_19c",
+            "start_year": 1823,
+            "precision": "year",
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "place": "washington",
+            "entity": "usa",
+            "importance": 4,
+            "summary": "美国宣布反对欧洲列强在美洲建立新殖民地或干涉。",
+            "detail": "1823年门罗总统发表国情咨文，提出“美洲是美洲人的美洲”，成为美国拉美政策长期基石。",
+            "regions": [
+                "north_america",
+                "south_america"
+            ],
+            "sources": [
+                "britannica_monroe_doctrine"
+            ]
+        },
+        {
+            "key": "stockton_darlington_railway_1825",
+            "title": "斯托克顿—达灵顿铁路开通",
+            "title_en": "Stockton and Darlington Railway",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1825,
+            "precision": "year",
+            "location_name": "英格兰东北部",
+            "lat": 54.57,
+            "lng": -1.32,
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "世界上第一条使用蒸汽机车的公共铁路开通。",
+            "detail": "1825年斯托克顿—达灵顿铁路投入运营，标志铁路时代开始，极大改变运输与工业布局。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_industrial_revolution"
+            ]
+        },
+        {
+            "key": "july_revolution_1830",
+            "title": "法国七月革命",
+            "title_en": "July Revolution",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1830,
+            "precision": "day",
+            "start_month": 7,
+            "start_day": 27,
+            "end_year": 1830,
+            "location_name": "巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "place": "paris",
+            "importance": 4,
+            "summary": "巴黎民众起义推翻波旁复辟王朝，建立七月王朝。",
+            "detail": "1830年7月，巴黎爆发三日街垒战，查理十世退位，路易-菲利普建立君主立宪的七月王朝。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_july_revolution"
+            ]
+        },
+        {
+            "key": "belgian_independence_1830",
+            "title": "比利时独立",
+            "title_en": "Belgian Revolution",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1830,
+            "precision": "year",
+            "location_name": "布鲁塞尔",
+            "lat": 50.8503,
+            "lng": 4.3517,
+            "place": "brussels",
+            "entity": "belgium",
+            "importance": 3,
+            "summary": "比利时脱离荷兰联合王国独立。",
+            "detail": "1830年布鲁塞尔起义引发独立运动，1831年比利时王国成立并确立君主立宪制。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_belgian_independence"
+            ]
+        },
+        {
+            "key": "abolition_slavery_british_1833",
+            "title": "英国废除奴隶制",
+            "title_en": "Slavery Abolition Act 1833",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1833,
+            "precision": "year",
+            "location_name": "伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "place": "london",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "英国在大部分殖民地废除奴隶制。",
+            "detail": "1833年英国议会通过《废除奴隶制法案》，自1834年起在大部分英属殖民地废除奴隶制，并向奴隶主支付补偿。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_abolitionism",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "opium_war_first_1839",
+            "title": "第一次鸦片战争",
+            "title_en": "First Opium War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1839,
+            "end_year": 1842,
+            "precision": "range",
+            "location_name": "广州",
+            "lat": 23.1291,
+            "lng": 113.2644,
+            "place": "guangzhou",
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "英国为维护鸦片贸易对清朝发动战争，清朝战败。",
+            "detail": "1839年林则徐虎门销烟后，英国于1840年发动战争，清军战败，被迫签订《南京条约》。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "lin_zexu",
+                    "role": "清朝禁烟钦差"
+                }
+            ],
+            "sources": [
+                "britannica_opium_wars"
+            ]
+        },
+        {
+            "key": "treaty_nanking_1842",
+            "title": "《南京条约》签订",
+            "title_en": "Treaty of Nanking",
+            "type": "international",
+            "period": "long_19c",
+            "start_year": 1842,
+            "precision": "day",
+            "start_month": 8,
+            "start_day": 29,
+            "location_name": "南京",
+            "lat": 32.0603,
+            "lng": 118.7969,
+            "place": "nanjing",
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "中国近代第一个不平等条约，割让香港岛并开放通商口岸。",
+            "detail": "1842年8月29日，清政府与英国签订《南京条约》，割让香港岛、赔款并开放五口通商，标志中国近代史开端。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_treaty_nanking"
+            ]
+        },
+        {
+            "key": "irish_famine_1845",
+            "title": "爱尔兰大饥荒",
+            "title_en": "Great Irish Famine",
+            "type": "disaster_health",
+            "period": "long_19c",
+            "start_year": 1845,
+            "end_year": 1852,
+            "precision": "range",
+            "location_name": "都柏林",
+            "lat": 53.3498,
+            "lng": -6.2603,
+            "place": "dublin",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "马铃薯晚疫病引发大饥荒，造成大规模死亡与移民。",
+            "detail": "1845年起马铃薯晚疫病席卷爱尔兰，饥荒与疾病导致约百万人死亡、百万人移民，深刻改变爱尔兰社会。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_irish_famine"
+            ]
+        },
+        {
+            "key": "mexican_american_war_1846",
+            "title": "美墨战争",
+            "title_en": "Mexican-American War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1846,
+            "end_year": 1848,
+            "precision": "range",
+            "location_name": "墨西哥城",
+            "lat": 19.4326,
+            "lng": -99.1332,
+            "place": "mexico_city",
+            "entity": "usa",
+            "importance": 4,
+            "summary": "美国击败墨西哥，夺取大片领土。",
+            "detail": "1846—1848年美墨战争以美国胜利告终，墨西哥被迫割让加利福尼亚等地，美国版图大幅西扩。",
+            "regions": [
+                "north_america",
+                "central_america"
+            ],
+            "sources": [
+                "britannica_mexican_american_war"
+            ]
+        },
+        {
+            "key": "communist_manifesto_1848",
+            "title": "《共产党宣言》发表",
+            "title_en": "The Communist Manifesto",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1848,
+            "precision": "month",
+            "start_month": 2,
+            "location_name": "伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "place": "london",
+            "importance": 5,
+            "summary": "马克思与恩格斯发表《共产党宣言》，系统阐述科学社会主义。",
+            "detail": "1848年2月，《共产党宣言》在伦敦首次以德文出版，提出阶级斗争与无产阶级革命理论，对后世影响深远。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "marx",
+                    "role": "作者"
+                },
+                {
+                    "person": "engels",
+                    "role": "作者"
+                }
+            ],
+            "sources": [
+                "britannica_marx",
+                "plato_marx"
+            ]
+        },
+        {
+            "key": "revolutions_1848",
+            "title": "1848年欧洲革命",
+            "title_en": "Revolutions of 1848",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1848,
+            "precision": "year",
+            "location_name": "欧洲",
+            "lat": 48.2082,
+            "lng": 16.3738,
+            "representative_location": true,
+            "entity": "austrian_empire",
+            "importance": 5,
+            "summary": "革命浪潮席卷法国、德意志、意大利、奥地利等地。",
+            "detail": "1848年，法国、德意志诸邦、意大利、奥地利与匈牙利等地相继爆发革命，虽多被镇压，但推动了民族主义与自由主义发展。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_revolutions_1848"
+            ]
+        },
+        {
+            "key": "taiping_rebellion_1850",
+            "title": "太平天国运动",
+            "title_en": "Taiping Rebellion",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1850,
+            "end_year": 1864,
+            "precision": "range",
+            "location_name": "南京",
+            "lat": 32.0603,
+            "lng": 118.7969,
+            "place": "nanjing",
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "清朝规模最大的内战，造成巨大人口损失。",
+            "detail": "1851年洪秀全起义，1853年定都南京，太平天国与清军及地方武装交战十余年，1864年失败。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "hong_xiuquan",
+                    "role": "太平天国领袖"
+                }
+            ],
+            "sources": [
+                "britannica_taiping_rebellion"
+            ]
+        },
+        {
+            "key": "perry_expedition_1853",
+            "title": "佩里舰队叩关日本",
+            "title_en": "Perry Expedition",
+            "type": "international",
+            "period": "long_19c",
+            "start_year": 1853,
+            "precision": "year",
+            "location_name": "江户湾",
+            "lat": 35.28,
+            "lng": 139.75,
+            "entity": "tokugawa_japan",
+            "importance": 4,
+            "summary": "美国舰队迫使日本开国，结束锁国政策。",
+            "detail": "1853年佩里率美国舰队抵达江户湾，1854年《日美亲善条约》签订，日本结束长期锁国，幕府权威动摇。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "archives_us",
+                "britannica_meiji_restoration"
+            ]
+        },
+        {
+            "key": "crimean_war_1853",
+            "title": "克里米亚战争",
+            "title_en": "Crimean War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1853,
+            "end_year": 1856,
+            "precision": "range",
+            "location_name": "塞瓦斯托波尔",
+            "lat": 44.6167,
+            "lng": 33.5254,
+            "place": "sevastopol",
+            "entity": "russian_empire",
+            "importance": 4,
+            "summary": "俄国与英法奥斯曼联军交战，暴露俄国军事与后勤落后。",
+            "detail": "1853—1856年克里米亚战争以俄国战败告终，《巴黎和约》限制俄国在黑海的海军力量，推动俄国改革。",
+            "regions": [
+                "eastern_europe",
+                "west_asia"
+            ],
+            "sources": [
+                "britannica_crimean_war"
+            ]
+        },
+        {
+            "key": "bessemer_process_1856",
+            "title": "贝塞麦炼钢法发明",
+            "title_en": "Bessemer Process",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1856,
+            "precision": "year",
+            "location_name": "谢菲尔德",
+            "lat": 53.3811,
+            "lng": -1.4701,
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "大规模炼钢技术突破，推动铁路、建筑与工业发展。",
+            "detail": "1856年贝塞麦公布转炉炼钢法，使钢材成本大幅下降，钢铁逐渐取代熟铁成为工业基础设施主要材料。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "bessemer",
+                    "role": "发明者"
+                }
+            ],
+            "sources": [
+                "britannica_industrial_revolution"
+            ]
+        },
+        {
+            "key": "indian_rebellion_1857",
+            "title": "印度民族起义",
+            "title_en": "Indian Rebellion of 1857",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1857,
+            "end_year": 1858,
+            "precision": "range",
+            "location_name": "德里",
+            "lat": 28.6139,
+            "lng": 77.209,
+            "place": "delhi",
+            "entity": "british_raj",
+            "importance": 5,
+            "summary": "印度士兵与民众大规模反抗英国东印度公司统治。",
+            "detail": "1857年起义从密拉特爆发并蔓延至北印度，虽被镇压，但促使英国政府直接接管印度，建立英属印度。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_indian_mutiny"
+            ]
+        },
+        {
+            "key": "origin_of_species_1859",
+            "title": "《物种起源》出版",
+            "title_en": "On the Origin of Species",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1859,
+            "precision": "day",
+            "start_month": 11,
+            "start_day": 24,
+            "location_name": "伦敦",
+            "lat": 51.5074,
+            "lng": -0.1278,
+            "place": "london",
+            "entity": "uk_gb_ireland",
+            "importance": 5,
+            "summary": "达尔文系统提出自然选择学说，改变生命科学图景。",
+            "detail": "1859年11月24日《物种起源》出版，提出物种通过自然选择演化，引发科学、宗教与思想界的长期争论。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "darwin",
+                    "role": "作者"
+                }
+            ],
+            "sources": [
+                "britannica_darwin",
+                "plato_darwin"
+            ]
+        },
+        {
+            "key": "serf_emancipation_russia_1861",
+            "title": "俄国农奴制改革",
+            "title_en": "Emancipation of the Serfs",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1861,
+            "precision": "year",
+            "location_name": "圣彼得堡",
+            "lat": 59.9343,
+            "lng": 30.3351,
+            "place": "st_petersburg",
+            "entity": "russian_empire",
+            "importance": 4,
+            "summary": "亚历山大二世颁布法令，解放约两千万农奴。",
+            "detail": "1861年俄国颁布农奴解放法令，赋予农奴人身自由与土地分配，但改革保留村社束缚，社会矛盾仍存。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "sources": [
+                "britannica_russia"
+            ]
+        },
+        {
+            "key": "american_civil_war_1861",
+            "title": "美国内战",
+            "title_en": "American Civil War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1861,
+            "end_year": 1865,
+            "precision": "range",
+            "location_name": "美国",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "representative_location": true,
+            "place": "washington",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "南北战争围绕奴隶制与国家统一展开，最终联邦获胜。",
+            "detail": "1861—1865年，美国北方联邦与南方邦联交战，战争废除奴隶制并强化联邦权力，伤亡惨重。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "lincoln",
+                    "role": "联邦总统"
+                },
+                {
+                    "person": "grant",
+                    "role": "联邦军统帅"
+                },
+                {
+                    "person": "lee",
+                    "role": "邦联军统帅"
+                }
+            ],
+            "sources": [
+                "britannica_american_civil_war"
+            ]
+        },
+        {
+            "key": "emancipation_proclamation_1863",
+            "title": "《解放宣言》",
+            "title_en": "Emancipation Proclamation",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1863,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 1,
+            "location_name": "华盛顿",
+            "lat": 38.9072,
+            "lng": -77.0369,
+            "place": "washington",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "林肯宣布叛乱州奴隶获得自由，战争目标转向废奴。",
+            "detail": "1863年1月1日生效的《解放宣言》宣布南方叛乱州奴隶自由，为第十三修正案铺路，并改变内战国际意义。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "lincoln",
+                    "role": "颁布者"
+                }
+            ],
+            "sources": [
+                "britannica_emancipation_proclamation",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "meiji_restoration_1868",
+            "title": "明治维新",
+            "title_en": "Meiji Restoration",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1868,
+            "precision": "year",
+            "location_name": "东京",
+            "lat": 35.6762,
+            "lng": 139.6503,
+            "place": "tokyo",
+            "entity": "empire_of_japan",
+            "importance": 5,
+            "summary": "日本推翻幕府，开启全面近代化改革。",
+            "detail": "1868年明治政府成立，推行废藩置县、殖产兴业、文明开化与军事改革，使日本迅速成为亚洲工业强国。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "meiji_emperor",
+                    "role": "天皇"
+                },
+                {
+                    "person": "ito_hiroburi",
+                    "role": "改革政治家"
+                }
+            ],
+            "sources": [
+                "britannica_meiji_restoration"
+            ]
+        },
+        {
+            "key": "suez_canal_1869",
+            "title": "苏伊士运河通航",
+            "title_en": "Suez Canal Opening",
+            "type": "economy",
+            "period": "long_19c",
+            "start_year": 1869,
+            "precision": "day",
+            "start_month": 11,
+            "start_day": 17,
+            "location_name": "苏伊士",
+            "lat": 29.9668,
+            "lng": 32.5498,
+            "place": "suez",
+            "entity": "ottoman_empire",
+            "importance": 5,
+            "summary": "连接地中海与红海的运河通航，极大缩短欧亚航程。",
+            "detail": "1869年苏伊士运河正式通航，使欧洲至亚洲的海上航程大幅缩短，成为帝国主义与全球贸易的关键通道。",
+            "regions": [
+                "north_africa",
+                "mediterranean"
+            ],
+            "sources": [
+                "britannica_suez_canal"
+            ]
+        },
+        {
+            "key": "transcontinental_railroad_1869",
+            "title": "美国横贯大陆铁路建成",
+            "title_en": "First Transcontinental Railroad",
+            "type": "economy",
+            "period": "long_19c",
+            "start_year": 1869,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 10,
+            "location_name": "普罗蒙特里",
+            "lat": 41.6205,
+            "lng": -112.5474,
+            "place": "promontory_summit",
+            "entity": "usa",
+            "importance": 4,
+            "summary": "铁路连接美国东西海岸，加速西部开发与市场整合。",
+            "detail": "1869年5月10日，中央太平洋铁路与联合太平洋铁路在普罗蒙特里合龙，形成横贯北美大陆的铁路干线。",
+            "regions": [
+                "north_america"
+            ],
+            "sources": [
+                "britannica_transcontinental_railroad"
+            ]
+        },
+        {
+            "key": "franco_prussian_war_1870",
+            "title": "普法战争",
+            "title_en": "Franco-Prussian War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1870,
+            "end_year": 1871,
+            "precision": "range",
+            "location_name": "色当",
+            "lat": 49.7019,
+            "lng": 4.9406,
+            "place": "sedan",
+            "entity": "prussia",
+            "importance": 5,
+            "summary": "普鲁士击败法国，促成德意志统一与法国共和化。",
+            "detail": "1870—1871年普法战争以普鲁士大胜告终，法国失去阿尔萨斯—洛林，德意志帝国在凡尔赛宫宣告成立。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "bismarck",
+                    "role": "普鲁士首相"
+                }
+            ],
+            "sources": [
+                "britannica_franco_german_war"
+            ]
+        },
+        {
+            "key": "german_unification_1871",
+            "title": "德意志统一",
+            "title_en": "Unification of Germany",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1871,
+            "precision": "day",
+            "start_month": 1,
+            "start_day": 18,
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "place": "berlin",
+            "entity": "german_empire",
+            "importance": 5,
+            "summary": "德意志帝国成立，欧洲权力格局发生重大变化。",
+            "detail": "1871年1月18日，德意志帝国在凡尔赛宫镜厅宣告成立，威廉一世为皇帝，俾斯麦任宰相。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "bismarck",
+                    "role": "帝国宰相"
+                }
+            ],
+            "sources": [
+                "britannica_bismarck",
+                "britannica_franco_german_war"
+            ]
+        },
+        {
+            "key": "paris_commune_1871",
+            "title": "巴黎公社",
+            "title_en": "Paris Commune",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1871,
+            "precision": "range",
+            "start_month": 3,
+            "end_year": 1871,
+            "end_month": 5,
+            "location_name": "巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "place": "paris",
+            "entity": "france_third_republic",
+            "importance": 4,
+            "summary": "巴黎工人建立短暂革命政权，后被镇压。",
+            "detail": "1871年3—5月，巴黎公社在普法战争后成立，推行激进社会改革，最终在“流血周”中被政府军镇压。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_paris_commune"
+            ]
+        },
+        {
+            "key": "telephone_1876",
+            "title": "电话发明",
+            "title_en": "Invention of the Telephone",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1876,
+            "precision": "year",
+            "location_name": "波士顿",
+            "lat": 42.3601,
+            "lng": -71.0589,
+            "place": "boston",
+            "entity": "usa",
+            "importance": 4,
+            "summary": "贝尔获得电话专利，开启即时语音通信时代。",
+            "detail": "1876年贝尔获得电话发明专利，随后电话迅速商业化，改变通信与社会生活。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "bell",
+                    "role": "发明者"
+                }
+            ],
+            "sources": [
+                "britannica_telephone"
+            ]
+        },
+        {
+            "key": "berlin_conference_1884",
+            "title": "柏林会议",
+            "title_en": "Berlin Conference",
+            "type": "international",
+            "period": "long_19c",
+            "start_year": 1884,
+            "end_year": 1885,
+            "precision": "range",
+            "location_name": "柏林",
+            "lat": 52.52,
+            "lng": 13.405,
+            "place": "berlin",
+            "entity": "german_empire",
+            "importance": 5,
+            "summary": "欧洲列强制定瓜分非洲的规则，加速殖民扩张。",
+            "detail": "1884—1885年柏林会议确立“有效占领”原则，欧洲列强随后加速瓜分非洲，埋下长期边界与民族冲突隐患。",
+            "regions": [
+                "europe",
+                "west_africa",
+                "central_africa"
+            ],
+            "people": [
+                {
+                    "person": "rhodes",
+                    "role": "英国殖民扩张推动者"
+                }
+            ],
+            "sources": [
+                "britannica_berlin_west_africa"
+            ]
+        },
+        {
+            "key": "meiji_constitution_1889",
+            "title": "《大日本帝国宪法》颁布",
+            "title_en": "Meiji Constitution",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1889,
+            "precision": "year",
+            "location_name": "东京",
+            "lat": 35.6762,
+            "lng": 139.6503,
+            "place": "tokyo",
+            "entity": "empire_of_japan",
+            "importance": 4,
+            "summary": "日本确立立宪君主制，设立帝国议会。",
+            "detail": "1889年颁布的《大日本帝国宪法》确立天皇主权与立宪体制，1890年首次举行帝国议会选举。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "ito_hiroburi",
+                    "role": "主要起草者"
+                }
+            ],
+            "sources": [
+                "britannica_meiji_restoration"
+            ]
+        },
+        {
+            "key": "eiffel_tower_1889",
+            "title": "埃菲尔铁塔建成",
+            "title_en": "Eiffel Tower Completed",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1889,
+            "precision": "year",
+            "location_name": "巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "place": "paris",
+            "entity": "france_third_republic",
+            "importance": 3,
+            "summary": "为巴黎世博会建成的铁塔，成为现代工程象征。",
+            "detail": "1889年埃菲尔铁塔为巴黎世界博览会落成，展示钢铁结构工程能力，最初备受争议，后成为巴黎地标。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_eiffel_tower"
+            ]
+        },
+        {
+            "key": "xray_1895",
+            "title": "X射线发现",
+            "title_en": "Discovery of X-rays",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1895,
+            "precision": "year",
+            "location_name": "维尔茨堡",
+            "lat": 49.7913,
+            "lng": 9.9534,
+            "place": "wurzburg",
+            "entity": "german_empire",
+            "importance": 4,
+            "summary": "伦琴发现X射线，开创医学影像诊断。",
+            "detail": "1895年伦琴发现并系统研究X射线，1901年获首届诺贝尔物理学奖，X射线迅速应用于医学诊断。",
+            "regions": [
+                "europe"
+            ],
+            "sources": [
+                "britannica_xray"
+            ]
+        },
+        {
+            "key": "sino_japanese_war_1894",
+            "title": "甲午战争",
+            "title_en": "First Sino-Japanese War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1894,
+            "end_year": 1895,
+            "precision": "range",
+            "location_name": "黄海与威海卫",
+            "lat": 37.5128,
+            "lng": 122.12,
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "日本击败清朝，东亚秩序发生根本变化。",
+            "detail": "1894—1895年甲午战争以清朝战败告终，《马关条约》割让台湾并赔款，日本崛起为地区强国。",
+            "regions": [
+                "east_asia"
+            ],
+            "sources": [
+                "britannica_first_sino_japanese_war"
+            ]
+        },
+        {
+            "key": "philippine_revolution_1896",
+            "title": "菲律宾革命",
+            "title_en": "Philippine Revolution",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1896,
+            "end_year": 1898,
+            "precision": "range",
+            "location_name": "马尼拉",
+            "lat": 14.5995,
+            "lng": 120.9842,
+            "place": "manila",
+            "entity": "spanish_empire",
+            "importance": 4,
+            "summary": "菲律宾人反抗西班牙殖民统治，建立革命政权。",
+            "detail": "1896年菲律宾革命爆发，1898年宣布独立，但随后因美西战争与美国占领而未获承认。",
+            "regions": [
+                "southeast_asia"
+            ],
+            "people": [
+                {
+                    "person": "rizal",
+                    "role": "民族主义思想领袖"
+                },
+                {
+                    "person": "aguinaldo",
+                    "role": "革命领袖"
+                }
+            ],
+            "sources": [
+                "britannica_spanish_american_war",
+                "archives_us"
+            ]
+        },
+        {
+            "key": "spanish_american_war_1898",
+            "title": "美西战争",
+            "title_en": "Spanish-American War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1898,
+            "precision": "year",
+            "location_name": "哈瓦那",
+            "lat": 23.1136,
+            "lng": -82.3666,
+            "place": "havana",
+            "entity": "usa",
+            "importance": 5,
+            "summary": "美国击败西班牙，夺取海外领地并成为帝国主义强国。",
+            "detail": "1898年美西战争后，西班牙失去古巴、波多黎各、关岛与菲律宾，美国成为跨洋帝国。",
+            "regions": [
+                "central_america",
+                "southeast_asia",
+                "north_america"
+            ],
+            "sources": [
+                "britannica_spanish_american_war"
+            ]
+        },
+        {
+            "key": "boer_war_1899",
+            "title": "布尔战争",
+            "title_en": "Boer War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1899,
+            "end_year": 1902,
+            "precision": "range",
+            "location_name": "比勒陀利亚",
+            "lat": -25.7479,
+            "lng": 28.2293,
+            "place": "pretoria",
+            "entity": "uk_gb_ireland",
+            "importance": 4,
+            "summary": "英国与布尔共和国交战，最终兼并布尔领土。",
+            "detail": "1899—1902年布尔战争以英国胜利告终，但游击战与集中营政策引发国际批评，推动英帝国政策反思。",
+            "regions": [
+                "southern_africa"
+            ],
+            "sources": [
+                "britannica_boer_war"
+            ]
+        },
+        {
+            "key": "boxer_rebellion_1899",
+            "title": "义和团运动",
+            "title_en": "Boxer Rebellion",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1899,
+            "end_year": 1901,
+            "precision": "range",
+            "location_name": "北京",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "place": "beijing",
+            "entity": "qing_china",
+            "importance": 5,
+            "summary": "反对外国势力的群众运动，遭八国联军镇压。",
+            "detail": "义和团运动在华北兴起，1900年围攻北京使馆区，八国联军入侵，1901年《辛丑条约》使中国半殖民地化加深。",
+            "regions": [
+                "east_asia"
+            ],
+            "people": [
+                {
+                    "person": "cixi",
+                    "role": "清廷实际决策者"
+                }
+            ],
+            "sources": [
+                "britannica_boxer_rebellion"
+            ]
+        },
+        {
+            "key": "curie_radium_1898",
+            "title": "镭与钋的发现",
+            "title_en": "Discovery of Radium and Polonium",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1898,
+            "precision": "year",
+            "location_name": "巴黎",
+            "lat": 48.8566,
+            "lng": 2.3522,
+            "place": "paris",
+            "entity": "france_third_republic",
+            "importance": 5,
+            "summary": "居里夫妇发现新放射性元素，开创放射性研究。",
+            "detail": "1898年居里夫妇发现钋与镭，推动原子物理学与放射医学发展，1903年获诺贝尔物理学奖。",
+            "regions": [
+                "europe"
+            ],
+            "people": [
+                {
+                    "person": "curie_marie",
+                    "role": "发现者"
+                }
+            ],
+            "sources": [
+                "britannica_curie",
+                "nobel_curie"
+            ]
+        },
+        {
+            "key": "italian_unification_1861",
+            "title": "意大利统一",
+            "title_en": "Italian Unification",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1861,
+            "end_year": 1870,
+            "precision": "range",
+            "location_name": "罗马",
+            "lat": 41.9028,
+            "lng": 12.4964,
+            "place": "rome",
+            "entity": "kingdom_of_italy",
+            "importance": 4,
+            "summary": "撒丁王国主导完成意大利半岛统一。",
+            "detail": "在加富尔、加里波第等人推动下，1861年意大利王国成立，1870年收复罗马，完成统一。",
+            "regions": [
+                "southern_europe"
+            ],
+            "people": [
+                {
+                    "person": "garibaldi",
+                    "role": "统一运动军事领袖"
+                }
+            ],
+            "sources": [
+                "britannica_italian_unification"
+            ]
+        },
+        {
+            "key": "dynamite_1867",
+            "title": "炸药发明",
+            "title_en": "Invention of Dynamite",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1867,
+            "precision": "year",
+            "location_name": "斯德哥尔摩",
+            "lat": 59.3293,
+            "lng": 18.0686,
+            "importance": 3,
+            "summary": "诺贝尔发明安全炸药，广泛用于采矿与工程。",
+            "detail": "1867年诺贝尔将硝化甘油与吸附剂结合制成炸药，大幅提升工程爆破安全性，也带来军事用途争议。",
+            "regions": [
+                "northern_europe"
+            ],
+            "people": [
+                {
+                    "person": "nobel",
+                    "role": "发明者"
+                }
+            ],
+            "sources": [
+                "britannica_dynamite"
+            ]
+        },
+        {
+            "key": "electric_light_1879",
+            "title": "实用白炽灯问世",
+            "title_en": "Practical Incandescent Light Bulb",
+            "type": "science",
+            "period": "long_19c",
+            "start_year": 1879,
+            "precision": "year",
+            "location_name": "门洛帕克",
+            "lat": 40.565,
+            "lng": -74.335,
+            "entity": "usa",
+            "importance": 4,
+            "summary": "爱迪生团队改进白炽灯并推动电力照明商业化。",
+            "detail": "1879年爱迪生团队研制出可长时间使用的碳丝白炽灯，随后建立电力供应系统，推动城市电气化。",
+            "regions": [
+                "north_america"
+            ],
+            "people": [
+                {
+                    "person": "edison",
+                    "role": "发明者"
+                }
+            ],
+            "sources": [
+                "britannica_light_bulb"
+            ]
+        },
+        {
+            "key": "russian_famine_1891",
+            "title": "俄国大饥荒",
+            "title_en": "Russian Famine of 1891–1892",
+            "type": "disaster_health",
+            "period": "long_19c",
+            "start_year": 1891,
+            "end_year": 1892,
+            "precision": "range",
+            "location_name": "伏尔加河流域",
+            "lat": 51.53,
+            "lng": 46.03,
+            "entity": "russian_empire",
+            "importance": 3,
+            "summary": "严重歉收引发大范围饥荒，暴露俄国农村危机。",
+            "detail": "1891—1892年伏尔加河流域歉收导致大饥荒，数十万人死亡，推动俄国社会对沙皇体制的批评。",
+            "regions": [
+                "eastern_europe"
+            ],
+            "sources": [
+                "britannica_russian_famine_1891"
+            ]
+        },
+        {
+            "key": "zulu_war_1879",
+            "title": "英祖战争",
+            "title_en": "Anglo-Zulu War",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1879,
+            "precision": "year",
+            "location_name": "祖鲁兰",
+            "lat": -28.5,
+            "lng": 31.5,
+            "place": "zululand",
+            "entity": "uk_gb_ireland",
+            "importance": 3,
+            "summary": "英国入侵祖鲁王国，祖鲁战争以王国覆灭告终。",
+            "detail": "1879年英军入侵祖鲁兰，虽在伊散德尔瓦纳遭遇惨败，但最终击败祖鲁王国，将其并入纳塔尔殖民地。",
+            "regions": [
+                "southern_africa"
+            ],
+            "sources": [
+                "britannica_zulu_war"
+            ]
+        },
+        {
+            "key": "adwa_1896",
+            "title": "阿杜瓦战役",
+            "title_en": "Battle of Adwa",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1896,
+            "precision": "day",
+            "start_month": 3,
+            "start_day": 1,
+            "location_name": "阿杜瓦",
+            "lat": 14.17,
+            "lng": 38.9,
+            "importance": 4,
+            "summary": "埃塞俄比亚击败意大利入侵军，维护独立。",
+            "detail": "1896年埃塞俄比亚军队在阿杜瓦战役中大败意大利军，迫使意大利承认埃塞俄比亚独立，成为反殖民运动象征。",
+            "regions": [
+                "east_africa"
+            ],
+            "sources": [
+                "britannica_adwa"
+            ]
+        },
+        {
+            "key": "abolition_brazil_1888",
+            "title": "巴西废除奴隶制",
+            "title_en": "Golden Law",
+            "type": "society_culture",
+            "period": "long_19c",
+            "start_year": 1888,
+            "precision": "day",
+            "start_month": 5,
+            "start_day": 13,
+            "location_name": "里约热内卢",
+            "lat": -22.9068,
+            "lng": -43.1729,
+            "place": "rio",
+            "entity": "empire_of_brazil",
+            "importance": 4,
+            "summary": "巴西通过《黄金法》废除奴隶制，成为美洲最后一个废奴国家。",
+            "detail": "1888年5月13日巴西签署《黄金法》废除奴隶制，约70万奴隶获自由，次年巴西帝国被共和革命推翻。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_brazil_independence",
+                "britannica_abolitionism"
+            ]
+        },
+        {
+            "key": "liberia_founding_1822",
+            "title": "利比里亚建立",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1822,
+            "precision": "year",
+            "location_name": "西非利比里亚蒙罗维亚",
+            "lat": 6.2907,
+            "lng": -10.7605,
+            "importance": 3,
+            "summary": "美国殖民协会在西非建立移民定居点，后发展为利比里亚。",
+            "detail": "1822年美国殖民协会运送获释黑人在西非海岸建立定居点，1847年宣布独立成立利比里亚共和国，成为非洲较早的共和国，但与原住民关系长期紧张。",
+            "regions": [
+                "west_africa"
+            ],
+            "sources": [
+                "archives_us",
+                "un_history"
+            ]
+        },
+        {
+            "key": "french_algeria_1830",
+            "title": "法国征服阿尔及利亚",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1830,
+            "start_month": 6,
+            "start_day": 14,
+            "precision": "day",
+            "location_name": "阿尔及利亚阿尔及尔",
+            "lat": 36.7538,
+            "lng": 3.0588,
+            "importance": 4,
+            "summary": "法国军队攻占阿尔及尔，开启对阿尔及利亚的长期殖民统治。",
+            "detail": "1830年法国以领事事件为由出兵阿尔及利亚，攻占阿尔及尔并逐步扩大控制，殖民统治持续至1962年独立，深刻影响阿尔及利亚社会与移民结构。",
+            "regions": [
+                "north_africa"
+            ],
+            "sources": [
+                "britannica_algeria",
+                "britannica_algerian_war"
+            ]
+        },
+        {
+            "key": "treaty_waitangi_1840",
+            "title": "《怀唐伊条约》签署",
+            "type": "colonial_independence",
+            "period": "long_19c",
+            "start_year": 1840,
+            "start_month": 2,
+            "start_day": 6,
+            "precision": "day",
+            "location_name": "新西兰怀唐伊",
+            "lat": -35.265,
+            "lng": 174.08,
+            "importance": 4,
+            "summary": "英国王室与毛利酋长签署条约，确立新西兰殖民秩序。",
+            "detail": "1840年英国代表与多位毛利酋长签署《怀唐伊条约》，英文本与毛利文本在主权表述上存在差异，成为新西兰殖民史与毛利权利争议的核心文件。",
+            "regions": [
+                "oceania"
+            ],
+            "sources": [
+                "britannica_waitangi",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "paraguayan_war_1864",
+            "title": "巴拉圭战争",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1864,
+            "end_year": 1870,
+            "precision": "range",
+            "location_name": "南美洲巴拉圭",
+            "lat": -25.2637,
+            "lng": -57.5759,
+            "importance": 4,
+            "summary": "巴拉圭与三国同盟交战，国家人口与经济遭受毁灭性打击。",
+            "detail": "1864—1870年巴拉圭与巴西、阿根廷、乌拉圭三国同盟作战，战争造成巴拉圭大量人口死亡与领土丧失，是南美洲历史上最惨烈的战争之一。",
+            "regions": [
+                "south_america"
+            ],
+            "sources": [
+                "britannica_paraguayan_war"
+            ]
+        },
+        {
+            "key": "mahdist_war_1881",
+            "title": "马赫迪战争",
+            "type": "war",
+            "period": "long_19c",
+            "start_year": 1881,
+            "end_year": 1899,
+            "precision": "range",
+            "location_name": "苏丹喀土穆",
+            "lat": 15.5007,
+            "lng": 32.5599,
+            "importance": 4,
+            "summary": "苏丹马赫迪起义反抗英埃统治，攻陷喀土穆并建立政权。",
+            "detail": "1881年穆罕默德·艾哈迈德领导马赫迪起义，1885年攻陷喀土穆杀死戈登，建立马赫迪国家，1898—1899年被英埃联军击败，苏丹重新纳入英埃共管。",
+            "regions": [
+                "east_africa"
+            ],
+            "sources": [
+                "britannica_sudan",
+                "archives_uk"
+            ]
+        },
+        {
+            "key": "indian_national_congress_1885",
+            "title": "印度国民大会党成立",
+            "type": "politics",
+            "period": "long_19c",
+            "start_year": 1885,
+            "start_month": 12,
+            "start_day": 28,
+            "precision": "day",
+            "location_name": "印度孟买",
+            "lat": 19.076,
+            "lng": 72.8777,
+            "importance": 4,
+            "summary": "印度民族主义精英成立国大党，成为印度独立运动核心组织。",
+            "detail": "1885年印度国民大会党在孟买成立，初期主张宪政改革与代议制，后发展为群众性独立运动的主导力量，甘地与尼赫鲁均出自该党。",
+            "regions": [
+                "south_asia"
+            ],
+            "sources": [
+                "britannica_indian_national_congress"
+            ]
+        }
+    ],
+    "relations": [
+        {
+            "from": "person:napoleon",
+            "to": "event:napoleonic_wars_1803",
+            "type": "participated_in",
+            "description": "拿破仑是拿破仑战争法方最高统帅"
+        },
+        {
+            "from": "person:napoleon",
+            "to": "event:waterloo_1815",
+            "type": "participated_in",
+            "description": "拿破仑在滑铁卢战役中指挥法军"
+        },
+        {
+            "from": "person:wellington",
+            "to": "event:waterloo_1815",
+            "type": "participated_in",
+            "description": "威灵顿指挥反法联军"
+        },
+        {
+            "from": "person:metternich",
+            "to": "event:congress_vienna_1815",
+            "type": "participated_in",
+            "description": "梅特涅主持维也纳会议"
+        },
+        {
+            "from": "person:bolivar",
+            "to": "event:latin_american_independence_1810",
+            "type": "participated_in",
+            "description": "玻利瓦尔领导南美北部独立"
+        },
+        {
+            "from": "person:san_martin",
+            "to": "event:latin_american_independence_1810",
+            "type": "participated_in",
+            "description": "圣马丁领导南美南部独立"
+        },
+        {
+            "from": "person:louverture",
+            "to": "event:haitian_independence_1804",
+            "type": "participated_in",
+            "description": "卢维杜尔领导海地革命"
+        },
+        {
+            "from": "person:lincoln",
+            "to": "event:american_civil_war_1861",
+            "type": "participated_in",
+            "description": "林肯领导联邦政府"
+        },
+        {
+            "from": "person:lincoln",
+            "to": "event:emancipation_proclamation_1863",
+            "type": "participated_in",
+            "description": "林肯颁布《解放宣言》"
+        },
+        {
+            "from": "person:grant",
+            "to": "event:american_civil_war_1861",
+            "type": "participated_in",
+            "description": "格兰特任联邦军总司令"
+        },
+        {
+            "from": "person:lee",
+            "to": "event:american_civil_war_1861",
+            "type": "participated_in",
+            "description": "李任邦联军统帅"
+        },
+        {
+            "from": "person:bismarck",
+            "to": "event:franco_prussian_war_1870",
+            "type": "participated_in",
+            "description": "俾斯麦主导普鲁士战争政策"
+        },
+        {
+            "from": "person:bismarck",
+            "to": "event:german_unification_1871",
+            "type": "participated_in",
+            "description": "俾斯麦主导德意志统一"
+        },
+        {
+            "from": "person:garibaldi",
+            "to": "event:italian_unification_1861",
+            "type": "participated_in",
+            "description": "加里波第率军推动意大利统一"
+        },
+        {
+            "from": "person:marx",
+            "to": "event:communist_manifesto_1848",
+            "type": "participated_in",
+            "description": "马克思是《共产党宣言》作者"
+        },
+        {
+            "from": "person:engels",
+            "to": "event:communist_manifesto_1848",
+            "type": "participated_in",
+            "description": "恩格斯是《共产党宣言》作者"
+        },
+        {
+            "from": "person:darwin",
+            "to": "event:origin_of_species_1859",
+            "type": "participated_in",
+            "description": "达尔文是《物种起源》作者"
+        },
+        {
+            "from": "person:meiji_emperor",
+            "to": "event:meiji_restoration_1868",
+            "type": "participated_in",
+            "description": "明治天皇为维新核心"
+        },
+        {
+            "from": "person:ito_hiroburi",
+            "to": "event:meiji_restoration_1868",
+            "type": "participated_in",
+            "description": "伊藤博文参与明治改革"
+        },
+        {
+            "from": "person:ito_hiroburi",
+            "to": "event:meiji_constitution_1889",
+            "type": "participated_in",
+            "description": "伊藤博文主持宪法起草"
+        },
+        {
+            "from": "person:lin_zexu",
+            "to": "event:opium_war_first_1839",
+            "type": "participated_in",
+            "description": "林则徐主持虎门销烟"
+        },
+        {
+            "from": "person:hong_xiuquan",
+            "to": "event:taiping_rebellion_1850",
+            "type": "participated_in",
+            "description": "洪秀全领导太平天国"
+        },
+        {
+            "from": "person:cixi",
+            "to": "event:boxer_rebellion_1899",
+            "type": "participated_in",
+            "description": "慈禧是清廷最高决策者"
+        },
+        {
+            "from": "person:curie_marie",
+            "to": "event:curie_radium_1898",
+            "type": "participated_in",
+            "description": "居里夫人参与发现镭与钋"
+        },
+        {
+            "from": "person:bell",
+            "to": "event:telephone_1876",
+            "type": "participated_in",
+            "description": "贝尔发明电话"
+        },
+        {
+            "from": "person:bessemer",
+            "to": "event:bessemer_process_1856",
+            "type": "participated_in",
+            "description": "贝塞麦发明转炉炼钢法"
+        },
+        {
+            "from": "person:edison",
+            "to": "event:electric_light_1879",
+            "type": "participated_in",
+            "description": "爱迪生团队改进白炽灯"
+        },
+        {
+            "from": "person:nobel",
+            "to": "event:dynamite_1867",
+            "type": "participated_in",
+            "description": "诺贝尔发明炸药"
+        },
+        {
+            "from": "person:rizal",
+            "to": "event:philippine_revolution_1896",
+            "type": "participated_in",
+            "description": "黎刹是菲律宾民族主义思想领袖"
+        },
+        {
+            "from": "person:aguinaldo",
+            "to": "event:philippine_revolution_1896",
+            "type": "participated_in",
+            "description": "阿奎纳多领导革命武装"
+        },
+        {
+            "from": "person:victoria",
+            "to": "place:london",
+            "type": "active_in",
+            "description": "维多利亚女王长期居住与执政于伦敦"
+        },
+        {
+            "from": "person:marx",
+            "to": "place:london",
+            "type": "active_in",
+            "description": "马克思长期流亡并写作于伦敦"
+        },
+        {
+            "from": "person:darwin",
+            "to": "place:london",
+            "type": "active_in",
+            "description": "达尔文在伦敦发表《物种起源》"
+        },
+        {
+            "from": "person:bolivar",
+            "to": "place:bogota",
+            "type": "active_in",
+            "description": "玻利瓦尔以波哥大为中心建立大哥伦比亚"
+        },
+        {
+            "from": "person:san_martin",
+            "to": "place:lima",
+            "type": "active_in",
+            "description": "圣马丁在利马宣布秘鲁独立"
+        },
+        {
+            "from": "person:rhodes",
+            "to": "place:pretoria",
+            "type": "active_in",
+            "description": "罗德斯在南非推动殖民扩张"
+        },
+        {
+            "from": "event:waterloo_1815",
+            "to": "place:waterloo",
+            "type": "occurred_at",
+            "description": "滑铁卢战役发生地"
+        },
+        {
+            "from": "event:opium_war_first_1839",
+            "to": "place:guangzhou",
+            "type": "occurred_at",
+            "description": "鸦片战争主要战场之一"
+        },
+        {
+            "from": "event:treaty_nanking_1842",
+            "to": "place:nanjing",
+            "type": "occurred_at",
+            "description": "《南京条约》签署地"
+        },
+        {
+            "from": "event:american_civil_war_1861",
+            "to": "place:washington",
+            "type": "occurred_at",
+            "description": "美国内战联邦政治中心"
+        },
+        {
+            "from": "event:suez_canal_1869",
+            "to": "place:suez",
+            "type": "occurred_at",
+            "description": "苏伊士运河通航地"
+        },
+        {
+            "from": "event:berlin_conference_1884",
+            "to": "place:berlin",
+            "type": "occurred_at",
+            "description": "柏林会议举办地"
+        },
+        {
+            "from": "event:boxer_rebellion_1899",
+            "to": "place:beijing",
+            "type": "occurred_at",
+            "description": "义和团围攻使馆区发生于北京"
+        },
+        {
+            "from": "event:meiji_restoration_1868",
+            "to": "place:tokyo",
+            "type": "occurred_at",
+            "description": "明治维新以东京为政治中心"
+        },
+        {
+            "from": "event:adwa_1896",
+            "to": "place:addis_ababa",
+            "type": "associated_with",
+            "description": "阿杜瓦战役后埃塞俄比亚以亚的斯亚贝巴为首都"
+        }
+    ]
+}

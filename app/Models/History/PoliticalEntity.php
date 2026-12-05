@@ -17,9 +17,14 @@ class PoliticalEntity extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'external_id',
         'name',
         'name_en',
         'type',
+        'capital',
+        'predecessor_id',
+        'successor_id',
+        'confidence_level',
         'civilization_id',
         'region_id',
         'start_year',

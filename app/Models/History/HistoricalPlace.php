@@ -16,6 +16,7 @@ class HistoricalPlace extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'external_id', 'confidence_level',
         'name', 'name_en', 'original_name', 'alternative_names', 'place_type',
         'region_id', 'political_entity_id', 'civilization_id',
         'latitude', 'longitude', 'elevation',

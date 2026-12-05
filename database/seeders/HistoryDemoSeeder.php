@@ -19,6 +19,14 @@ class HistoryDemoSeeder extends Seeder
      */
     public function run(): void
     {
+        // 安全保护：本 Seeder 会清空历史表。若已导入近现代数据集（external_id 非空），
+        // 直接终止，避免误执行导致 1800—2026 数据被删除。
+        if (HistoricalEvent::query()->whereNotNull('external_id')->exists()) {
+            $message = '检测到已导入的近现代历史数据（external_id 非空），HistoryDemoSeeder 会清空历史表，已终止执行。';
+            $this->command?->warn($message);
+            return;
+        }
+
         DB::statement('SET FOREIGN_KEY_CHECKS = 0');
 
         // 清空历史数据

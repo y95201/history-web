@@ -16,6 +16,7 @@ class HistoricalPerson extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'external_id', 'confidence_level',
         'name', 'other_names', 'name_en', 'original_name', 'alternative_names', 'gender',
         'civilization_id', 'political_entity_id',
         'birth_year', 'death_year',

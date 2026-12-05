@@ -1,0 +1,1771 @@
+{
+    "_meta": {
+        "scope": "1800-01-01 至 2026-12-05 全球近现代历史",
+        "version": "1.0",
+        "note": "external_id 为稳定去重键；重复导入不会产生重复记录。"
+    },
+    "periods": [
+        {
+            "key": "long_19c",
+            "name": "19世纪：工业与帝国",
+            "name_en": "The Long Nineteenth Century",
+            "start_year": 1800,
+            "end_year": 1899,
+            "description": "工业革命扩散、殖民帝国扩张、民族国家形成与全球贸易体系扩展的时期。",
+            "sort_order": 10
+        },
+        {
+            "key": "world_wars",
+            "name": "世界大战时代",
+            "name_en": "The Age of World Wars",
+            "start_year": 1900,
+            "end_year": 1945,
+            "description": "两次世界大战、革命、经济危机与全球秩序重组的时期。",
+            "sort_order": 11
+        },
+        {
+            "key": "cold_war",
+            "name": "冷战时代",
+            "name_en": "The Cold War Era",
+            "start_year": 1946,
+            "end_year": 1991,
+            "description": "美苏两极对抗、去殖民化、科技竞赛与第三世界兴起的时期。",
+            "sort_order": 12
+        },
+        {
+            "key": "contemporary",
+            "name": "当代全球化",
+            "name_en": "Contemporary Globalization",
+            "start_year": 1992,
+            "end_year": 2026,
+            "description": "全球化、数字革命、国际秩序多极化与全球性挑战并存的时期。",
+            "sort_order": 13
+        }
+    ],
+    "regions": [
+        {
+            "key": "east_asia",
+            "name": "东亚",
+            "name_en": "East Asia",
+            "lat": 35,
+            "lng": 105
+        },
+        {
+            "key": "southeast_asia",
+            "name": "东南亚",
+            "name_en": "Southeast Asia",
+            "lat": 10,
+            "lng": 105
+        },
+        {
+            "key": "south_asia",
+            "name": "印度次大陆",
+            "name_en": "South Asia",
+            "lat": 20,
+            "lng": 78
+        },
+        {
+            "key": "central_asia",
+            "name": "中亚",
+            "name_en": "Central Asia",
+            "lat": 42,
+            "lng": 65
+        },
+        {
+            "key": "west_asia",
+            "name": "西亚",
+            "name_en": "West Asia",
+            "lat": 33,
+            "lng": 45
+        },
+        {
+            "key": "north_africa",
+            "name": "北非",
+            "name_en": "North Africa",
+            "lat": 28,
+            "lng": 15
+        },
+        {
+            "key": "west_africa",
+            "name": "西非",
+            "name_en": "West Africa",
+            "lat": 10,
+            "lng": 0
+        },
+        {
+            "key": "east_africa",
+            "name": "东非",
+            "name_en": "East Africa",
+            "lat": 5,
+            "lng": 38
+        },
+        {
+            "key": "central_africa",
+            "name": "中部非洲",
+            "name_en": "Central Africa",
+            "lat": 0,
+            "lng": 20
+        },
+        {
+            "key": "southern_africa",
+            "name": "南部非洲",
+            "name_en": "Southern Africa",
+            "lat": -25,
+            "lng": 25
+        },
+        {
+            "key": "europe",
+            "name": "欧洲",
+            "name_en": "Europe",
+            "lat": 50,
+            "lng": 10
+        },
+        {
+            "key": "northern_europe",
+            "name": "北欧",
+            "name_en": "Northern Europe",
+            "lat": 62,
+            "lng": 15
+        },
+        {
+            "key": "southern_europe",
+            "name": "南欧",
+            "name_en": "Southern Europe",
+            "lat": 40,
+            "lng": 15
+        },
+        {
+            "key": "eastern_europe",
+            "name": "东欧",
+            "name_en": "Eastern Europe",
+            "lat": 52,
+            "lng": 30
+        },
+        {
+            "key": "balkans",
+            "name": "巴尔干",
+            "name_en": "The Balkans",
+            "lat": 43,
+            "lng": 21
+        },
+        {
+            "key": "mediterranean",
+            "name": "地中海地区",
+            "name_en": "Mediterranean",
+            "lat": 38,
+            "lng": 18
+        },
+        {
+            "key": "north_america",
+            "name": "北美",
+            "name_en": "North America",
+            "lat": 45,
+            "lng": -100
+        },
+        {
+            "key": "central_america",
+            "name": "中美洲",
+            "name_en": "Central America and the Caribbean",
+            "lat": 15,
+            "lng": -85
+        },
+        {
+            "key": "south_america",
+            "name": "南美洲",
+            "name_en": "South America",
+            "lat": -15,
+            "lng": -60
+        },
+        {
+            "key": "oceania",
+            "name": "大洋洲",
+            "name_en": "Oceania",
+            "lat": -30,
+            "lng": 150
+        },
+        {
+            "key": "pacific_islands",
+            "name": "太平洋岛屿",
+            "name_en": "Pacific Islands",
+            "lat": -10,
+            "lng": 170
+        },
+        {
+            "key": "global",
+            "name": "全球性",
+            "name_en": "Global",
+            "lat": 0,
+            "lng": 0
+        }
+    ],
+    "sources": [
+        {
+            "key": "britannica_industrial_revolution",
+            "title": "Encyclopaedia Britannica: Industrial Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Industrial-Revolution",
+            "access_notes": "核对工业化进程与时间线"
+        },
+        {
+            "key": "britannica_napoleonic_wars",
+            "title": "Encyclopaedia Britannica: Napoleonic Wars",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Napoleonic-Wars",
+            "access_notes": "核对拿破仑战争主要战役与年份"
+        },
+        {
+            "key": "britannica_congress_vienna",
+            "title": "Encyclopaedia Britannica: Congress of Vienna",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Congress-of-Vienna",
+            "access_notes": "核对维也纳会议安排与欧洲秩序"
+        },
+        {
+            "key": "britannica_opium_wars",
+            "title": "Encyclopaedia Britannica: Opium Wars",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Opium-Wars",
+            "access_notes": "核对鸦片战争与《南京条约》"
+        },
+        {
+            "key": "britannica_american_civil_war",
+            "title": "Encyclopaedia Britannica: American Civil War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/American-Civil-War",
+            "access_notes": "核对美国内战进程与解放奴隶"
+        },
+        {
+            "key": "britannica_meiji_restoration",
+            "title": "Encyclopaedia Britannica: Meiji Restoration",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Meiji-Restoration",
+            "access_notes": "核对明治维新与日本近代化"
+        },
+        {
+            "key": "britannica_ww1",
+            "title": "Encyclopaedia Britannica: World War I",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/World-War-I",
+            "access_notes": "核对一战时间线与主要战场"
+        },
+        {
+            "key": "britannica_ww2",
+            "title": "Encyclopaedia Britannica: World War II",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/World-War-II",
+            "access_notes": "核对二战时间线与全球战场"
+        },
+        {
+            "key": "britannica_russian_rev_1917",
+            "title": "Encyclopaedia Britannica: Russian Revolution of 1917",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Russian-Revolution-of-1917",
+            "access_notes": "核对俄国革命进程"
+        },
+        {
+            "key": "britannica_great_depression",
+            "title": "Encyclopaedia Britannica: Great Depression",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Great-Depression",
+            "access_notes": "核对大萧条起因与影响"
+        },
+        {
+            "key": "britannica_cold_war",
+            "title": "Encyclopaedia Britannica: Cold War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Cold-War",
+            "access_notes": "核对冷战阶段与重大危机"
+        },
+        {
+            "key": "britannica_korean_war",
+            "title": "Encyclopaedia Britannica: Korean War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Korean-War",
+            "access_notes": "核对朝鲜战争时间线与停战"
+        },
+        {
+            "key": "britannica_vietnam_war",
+            "title": "Encyclopaedia Britannica: Vietnam War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Vietnam-War",
+            "access_notes": "核对越南战争进程"
+        },
+        {
+            "key": "britannica_cuban_missile",
+            "title": "Encyclopaedia Britannica: Cuban Missile Crisis",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Cuban-Missile-Crisis",
+            "access_notes": "核对古巴导弹危机经过"
+        },
+        {
+            "key": "britannica_iranian_rev",
+            "title": "Encyclopaedia Britannica: Iranian Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Iranian-Revolution",
+            "access_notes": "核对伊朗革命经过"
+        },
+        {
+            "key": "britannica_gulf_war",
+            "title": "Encyclopaedia Britannica: Persian Gulf War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Persian-Gulf-War",
+            "access_notes": "核对海湾战争经过"
+        },
+        {
+            "key": "britannica_rwandan_genocide",
+            "title": "Encyclopaedia Britannica: Rwandan genocide",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Rwandan-genocide",
+            "access_notes": "核对卢旺达大屠杀基本史实"
+        },
+        {
+            "key": "britannica_9_11",
+            "title": "Encyclopaedia Britannica: September 11 attacks",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/September-11-attacks",
+            "access_notes": "核对九一一袭击经过"
+        },
+        {
+            "key": "britannica_arab_spring",
+            "title": "Encyclopaedia Britannica: Arab Spring",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Arab-Spring",
+            "access_notes": "核对阿拉伯之春各国进程"
+        },
+        {
+            "key": "britannica_covid",
+            "title": "Encyclopaedia Britannica: COVID-19 pandemic",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/COVID-19-pandemic",
+            "access_notes": "核对新冠疫情时间线"
+        },
+        {
+            "key": "britannica_partition_india",
+            "title": "Encyclopaedia Britannica: Partition of India",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Partition-of-India",
+            "access_notes": "核对印巴分治与独立"
+        },
+        {
+            "key": "britannica_berlin_wall",
+            "title": "Encyclopaedia Britannica: Berlin Wall",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Berlin-Wall",
+            "access_notes": "核对柏林墙修建与倒塌"
+        },
+        {
+            "key": "britannica_soviet_union",
+            "title": "Encyclopaedia Britannica: Soviet Union",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Soviet-Union",
+            "access_notes": "核对苏联建立与解体"
+        },
+        {
+            "key": "britannica_brexit",
+            "title": "Encyclopaedia Britannica: Brexit",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Brexit",
+            "access_notes": "核对英国脱欧公投与进程"
+        },
+        {
+            "key": "britannica_ukraine_war",
+            "title": "Encyclopaedia Britannica: 2022 Russian invasion of Ukraine",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/2022-Russian-invasion-of-Ukraine",
+            "access_notes": "核对俄乌战争时间线"
+        },
+        {
+            "key": "un_history",
+            "title": "United Nations: History of the United Nations",
+            "publisher": "United Nations",
+            "source_type": "international_organization",
+            "url": "https://www.un.org/en/about-us/history-of-the-un",
+            "access_notes": "核对联合国成立与演变"
+        },
+        {
+            "key": "un_charter",
+            "title": "United Nations Charter",
+            "publisher": "United Nations",
+            "source_type": "primary_document",
+            "url": "https://www.un.org/en/about-us/un-charter",
+            "access_notes": "核对联合国宪章与签署信息"
+        },
+        {
+            "key": "un_udhr",
+            "title": "Universal Declaration of Human Rights",
+            "publisher": "United Nations",
+            "source_type": "primary_document",
+            "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+            "access_notes": "核对世界人权宣言文本与年份"
+        },
+        {
+            "key": "un_holocaust",
+            "title": "United Nations: The Holocaust",
+            "publisher": "United Nations",
+            "source_type": "international_organization",
+            "url": "https://www.un.org/en/genocideprevention/holocaust.shtml",
+            "access_notes": "核对大屠杀相关史实"
+        },
+        {
+            "key": "ushmm_holocaust",
+            "title": "United States Holocaust Memorial Museum: Holocaust Encyclopedia",
+            "publisher": "USHMM",
+            "source_type": "museum",
+            "url": "https://encyclopedia.ushmm.org/",
+            "access_notes": "核对大屠杀与相关事件"
+        },
+        {
+            "key": "iwm_ww1",
+            "title": "Imperial War Museums: First World War",
+            "publisher": "Imperial War Museums",
+            "source_type": "museum",
+            "url": "https://www.iwm.org.uk/history/first-world-war",
+            "access_notes": "核对一战史实与时间线"
+        },
+        {
+            "key": "iwm_ww2",
+            "title": "Imperial War Museums: Second World War",
+            "publisher": "Imperial War Museums",
+            "source_type": "museum",
+            "url": "https://www.iwm.org.uk/history/second-world-war",
+            "access_notes": "核对二战史实与时间线"
+        },
+        {
+            "key": "nato_portal",
+            "title": "NATO: North Atlantic Treaty Organization",
+            "publisher": "NATO",
+            "source_type": "international_organization",
+            "url": "https://www.nato.int/",
+            "access_notes": "核对北约成立与成员信息"
+        },
+        {
+            "key": "nasa_apollo11",
+            "title": "NASA: Apollo 11 Mission",
+            "publisher": "NASA",
+            "source_type": "government",
+            "url": "https://www.nasa.gov/mission/apollo-11/",
+            "access_notes": "核对阿波罗11号任务"
+        },
+        {
+            "key": "nasa_space_race",
+            "title": "NASA: The Space Race",
+            "publisher": "NASA",
+            "source_type": "government",
+            "url": "https://www.nasa.gov/history/space-race/",
+            "access_notes": "核对太空竞赛与斯普特尼克"
+        },
+        {
+            "key": "nobel_curie",
+            "title": "Nobel Prize: Marie Curie Facts",
+            "publisher": "Nobel Prize",
+            "source_type": "academic",
+            "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/",
+            "access_notes": "核对居里夫人获奖信息"
+        },
+        {
+            "key": "nobel_peace",
+            "title": "Nobel Prize: Peace Prize",
+            "publisher": "Nobel Prize",
+            "source_type": "academic",
+            "url": "https://www.nobelprize.org/prizes/peace/",
+            "access_notes": "核对诺贝尔和平奖获奖者"
+        },
+        {
+            "key": "who_covid",
+            "title": "WHO: Coronavirus disease (COVID-19) pandemic",
+            "publisher": "World Health Organization",
+            "source_type": "international_organization",
+            "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019",
+            "access_notes": "核对新冠疫情公共卫生信息"
+        },
+        {
+            "key": "who_smallpox",
+            "title": "WHO: Smallpox",
+            "publisher": "World Health Organization",
+            "source_type": "international_organization",
+            "url": "https://www.who.int/health-topics/smallpox",
+            "access_notes": "核对天花消灭进程"
+        },
+        {
+            "key": "who_hiv",
+            "title": "WHO: HIV/AIDS fact sheet",
+            "publisher": "World Health Organization",
+            "source_type": "international_organization",
+            "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+            "access_notes": "核对艾滋病流行信息"
+        },
+        {
+            "key": "worldbank_history",
+            "title": "World Bank: History",
+            "publisher": "World Bank",
+            "source_type": "international_organization",
+            "url": "https://www.worldbank.org/en/about/history",
+            "access_notes": "核对布雷顿森林体系与世界银行"
+        },
+        {
+            "key": "imf_history",
+            "title": "IMF: History",
+            "publisher": "International Monetary Fund",
+            "source_type": "international_organization",
+            "url": "https://www.imf.org/en/About/history",
+            "access_notes": "核对国际货币基金组织成立"
+        },
+        {
+            "key": "wto_portal",
+            "title": "World Trade Organization",
+            "publisher": "WTO",
+            "source_type": "international_organization",
+            "url": "https://www.wto.org/",
+            "access_notes": "核对关贸总协定与世贸组织"
+        },
+        {
+            "key": "unfccc_paris",
+            "title": "UNFCCC: The Paris Agreement",
+            "publisher": "UNFCCC",
+            "source_type": "international_organization",
+            "url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
+            "access_notes": "核对《巴黎协定》文本与时间"
+        },
+        {
+            "key": "ipcc_portal",
+            "title": "Intergovernmental Panel on Climate Change",
+            "publisher": "IPCC",
+            "source_type": "academic",
+            "url": "https://www.ipcc.ch/",
+            "access_notes": "核对气候变化科学评估"
+        },
+        {
+            "key": "iaea_chernobyl",
+            "title": "IAEA: Chernobyl",
+            "publisher": "International Atomic Energy Agency",
+            "source_type": "international_organization",
+            "url": "https://www.iaea.org/newscenter/focus/chernobyl",
+            "access_notes": "核对切尔诺贝利事故"
+        },
+        {
+            "key": "icrc_geneva",
+            "title": "ICRC: Geneva Conventions of 1949",
+            "publisher": "International Committee of the Red Cross",
+            "source_type": "international_organization",
+            "url": "https://www.icrc.org/en/document/geneva-conventions-1949-additional-protocols",
+            "access_notes": "核对日内瓦公约"
+        },
+        {
+            "key": "eu_history",
+            "title": "European Union: History of the EU",
+            "publisher": "European Union",
+            "source_type": "international_organization",
+            "url": "https://european-union.europa.eu/principles-countries-history/history-eu_en",
+            "access_notes": "核对欧洲一体化进程"
+        },
+        {
+            "key": "archives_us",
+            "title": "United States National Archives",
+            "publisher": "U.S. National Archives",
+            "source_type": "archive",
+            "url": "https://www.archives.gov/",
+            "access_notes": "检索美国历史档案与条约文件"
+        },
+        {
+            "key": "archives_uk",
+            "title": "The National Archives (UK)",
+            "publisher": "The National Archives",
+            "source_type": "archive",
+            "url": "https://www.nationalarchives.gov.uk/",
+            "access_notes": "检索英国历史档案"
+        },
+        {
+            "key": "loc",
+            "title": "Library of Congress",
+            "publisher": "Library of Congress",
+            "source_type": "archive",
+            "url": "https://www.loc.gov/",
+            "access_notes": "检索原始文献与地图"
+        },
+        {
+            "key": "smithsonian",
+            "title": "Smithsonian Institution",
+            "publisher": "Smithsonian Institution",
+            "source_type": "museum",
+            "url": "https://www.si.edu/",
+            "access_notes": "检索相关馆藏与展览"
+        },
+        {
+            "key": "plato_marx",
+            "title": "Stanford Encyclopedia of Philosophy: Karl Marx",
+            "publisher": "Stanford University",
+            "source_type": "academic",
+            "url": "https://plato.stanford.edu/entries/marx/",
+            "access_notes": "核对马克思主义思想史"
+        },
+        {
+            "key": "plato_darwin",
+            "title": "Stanford Encyclopedia of Philosophy: Darwinism",
+            "publisher": "Stanford University",
+            "source_type": "academic",
+            "url": "https://plato.stanford.edu/entries/darwinism/",
+            "access_notes": "核对达尔文进化论"
+        },
+        {
+            "key": "ourworldindata",
+            "title": "Our World in Data",
+            "publisher": "Global Change Data Lab, University of Oxford",
+            "source_type": "database",
+            "url": "https://ourworldindata.org/",
+            "access_notes": "核对人口、健康与经济长期数据"
+        },
+        {
+            "key": "itu_portal",
+            "title": "International Telecommunication Union",
+            "publisher": "ITU",
+            "source_type": "international_organization",
+            "url": "https://www.itu.int/",
+            "access_notes": "核对通信与互联网发展指标"
+        },
+        {
+            "key": "unesco_portal",
+            "title": "UNESCO",
+            "publisher": "UNESCO",
+            "source_type": "international_organization",
+            "url": "https://www.unesco.org/",
+            "access_notes": "核对教育、科学与文化领域资料"
+        },
+        {
+            "key": "unhcr_portal",
+            "title": "UNHCR: The UN Refugee Agency",
+            "publisher": "UNHCR",
+            "source_type": "international_organization",
+            "url": "https://www.unhcr.org/",
+            "access_notes": "核对难民与人口流动数据"
+        },
+        {
+            "key": "ocha_opt",
+            "title": "UN OCHA: Occupied Palestinian Territory",
+            "publisher": "UN OCHA",
+            "source_type": "international_organization",
+            "url": "https://www.ochaopt.org/",
+            "access_notes": "核对巴以冲突人道信息"
+        },
+        {
+            "key": "britannica_napoleon",
+            "title": "Encyclopaedia Britannica: Napoleon I",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Napoleon-I",
+            "access_notes": "核对拿破仑生平"
+        },
+        {
+            "key": "britannica_bolivar",
+            "title": "Encyclopaedia Britannica: Simón Bolívar",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Simon-Bolivar",
+            "access_notes": "核对玻利瓦尔生平"
+        },
+        {
+            "key": "britannica_lincoln",
+            "title": "Encyclopaedia Britannica: Abraham Lincoln",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Abraham-Lincoln",
+            "access_notes": "核对林肯生平"
+        },
+        {
+            "key": "britannica_bismarck",
+            "title": "Encyclopaedia Britannica: Otto von Bismarck",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Otto-von-Bismarck",
+            "access_notes": "核对俾斯麦生平"
+        },
+        {
+            "key": "britannica_marx",
+            "title": "Encyclopaedia Britannica: Karl Marx",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Karl-Marx",
+            "access_notes": "核对马克思生平"
+        },
+        {
+            "key": "britannica_darwin",
+            "title": "Encyclopaedia Britannica: Charles Darwin",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Charles-Darwin",
+            "access_notes": "核对达尔文生平"
+        },
+        {
+            "key": "britannica_curie",
+            "title": "Encyclopaedia Britannica: Marie Curie",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Marie-Curie",
+            "access_notes": "核对居里夫人生平"
+        },
+        {
+            "key": "britannica_lenin",
+            "title": "Encyclopaedia Britannica: Vladimir Lenin",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Vladimir-Lenin",
+            "access_notes": "核对列宁生平"
+        },
+        {
+            "key": "britannica_hitler",
+            "title": "Encyclopaedia Britannica: Adolf Hitler",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Adolf-Hitler",
+            "access_notes": "核对希特勒生平"
+        },
+        {
+            "key": "britannica_churchill",
+            "title": "Encyclopaedia Britannica: Winston Churchill",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Winston-Churchill",
+            "access_notes": "核对丘吉尔生平"
+        },
+        {
+            "key": "britannica_gandhi",
+            "title": "Encyclopaedia Britannica: Mahatma Gandhi",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Mahatma-Gandhi",
+            "access_notes": "核对甘地生平"
+        },
+        {
+            "key": "britannica_mao",
+            "title": "Encyclopaedia Britannica: Mao Zedong",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Mao-Zedong",
+            "access_notes": "核对毛泽东生平"
+        },
+        {
+            "key": "britannica_ataturk",
+            "title": "Encyclopaedia Britannica: Kemal Atatürk",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Kemal-Ataturk",
+            "access_notes": "核对凯末尔生平"
+        },
+        {
+            "key": "britannica_mandela",
+            "title": "Encyclopaedia Britannica: Nelson Mandela",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Nelson-Mandela",
+            "access_notes": "核对曼德拉生平"
+        },
+        {
+            "key": "britannica_apartheid",
+            "title": "Encyclopaedia Britannica: Apartheid",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/apartheid",
+            "access_notes": "核对南非种族隔离制度"
+        },
+        {
+            "key": "britannica_gorbachev",
+            "title": "Encyclopaedia Britannica: Mikhail Gorbachev",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Mikhail-Gorbachev",
+            "access_notes": "核对戈尔巴乔夫生平"
+        },
+        {
+            "key": "britannica_thatcher",
+            "title": "Encyclopaedia Britannica: Margaret Thatcher",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Margaret-Thatcher",
+            "access_notes": "核对撒切尔夫人生平"
+        },
+        {
+            "key": "britannica_mlk",
+            "title": "Encyclopaedia Britannica: Martin Luther King, Jr.",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Martin-Luther-King-Jr",
+            "access_notes": "核对马丁·路德·金生平"
+        },
+        {
+            "key": "britannica_einstein",
+            "title": "Encyclopaedia Britannica: Albert Einstein",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Albert-Einstein",
+            "access_notes": "核对爱因斯坦生平"
+        },
+        {
+            "key": "britannica_fleming",
+            "title": "Encyclopaedia Britannica: Alexander Fleming",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Alexander-Fleming",
+            "access_notes": "核对弗莱明与青霉素"
+        },
+        {
+            "key": "britannica_wright",
+            "title": "Encyclopaedia Britannica: Wright brothers",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Wright-brothers",
+            "access_notes": "核对莱特兄弟首飞"
+        },
+        {
+            "key": "britannica_haitian_revolution",
+            "title": "Encyclopaedia Britannica: Haitian Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Haitian-Revolution",
+            "access_notes": "核对海地独立革命"
+        },
+        {
+            "key": "britannica_abolitionism",
+            "title": "Encyclopaedia Britannica: Abolitionism",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/abolitionism",
+            "access_notes": "核对废奴运动"
+        },
+        {
+            "key": "britannica_crimean_war",
+            "title": "Encyclopaedia Britannica: Crimean War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Crimean-War",
+            "access_notes": "核对克里米亚战争"
+        },
+        {
+            "key": "britannica_taiping_rebellion",
+            "title": "Encyclopaedia Britannica: Taiping Rebellion",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Taiping-Rebellion",
+            "access_notes": "核对太平天国运动"
+        },
+        {
+            "key": "britannica_indian_mutiny",
+            "title": "Encyclopaedia Britannica: Indian Mutiny",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Indian-Mutiny",
+            "access_notes": "核对印度民族起义"
+        },
+        {
+            "key": "britannica_first_sino_japanese_war",
+            "title": "Encyclopaedia Britannica: First Sino-Japanese War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/First-Sino-Japanese-War-1894-1895",
+            "access_notes": "核对甲午战争"
+        },
+        {
+            "key": "britannica_spanish_american_war",
+            "title": "Encyclopaedia Britannica: Spanish-American War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Spanish-American-War",
+            "access_notes": "核对美西战争"
+        },
+        {
+            "key": "britannica_berlin_west_africa",
+            "title": "Encyclopaedia Britannica: Berlin West Africa Conference",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Berlin-West-Africa-Conference",
+            "access_notes": "核对柏林会议与瓜分非洲"
+        },
+        {
+            "key": "britannica_suez_canal",
+            "title": "Encyclopaedia Britannica: Suez Canal",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Suez-Canal",
+            "access_notes": "核对苏伊士运河开通"
+        },
+        {
+            "key": "britannica_revolutions_1848",
+            "title": "Encyclopaedia Britannica: Revolutions of 1848",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Revolutions-of-1848",
+            "access_notes": "核对1848年欧洲革命"
+        },
+        {
+            "key": "britannica_july_revolution",
+            "title": "Encyclopaedia Britannica: July Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/July-Revolution-French-history-1830",
+            "access_notes": "核对法国七月革命"
+        },
+        {
+            "key": "britannica_greek_independence",
+            "title": "Encyclopaedia Britannica: Greek War of Independence",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Greek-War-of-Independence",
+            "access_notes": "核对希腊独立战争"
+        },
+        {
+            "key": "britannica_trafalgar",
+            "title": "Encyclopaedia Britannica: Battle of Trafalgar",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Battle-of-Trafalgar",
+            "access_notes": "核对特拉法加海战"
+        },
+        {
+            "key": "britannica_austerlitz",
+            "title": "Encyclopaedia Britannica: Battle of Austerlitz",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Battle-of-Austerlitz",
+            "access_notes": "核对奥斯特里茨战役"
+        },
+        {
+            "key": "britannica_leipzig",
+            "title": "Encyclopaedia Britannica: Battle of Leipzig",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Battle-of-Leipzig",
+            "access_notes": "核对莱比锡战役"
+        },
+        {
+            "key": "britannica_waterloo",
+            "title": "Encyclopaedia Britannica: Battle of Waterloo",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Battle-of-Waterloo",
+            "access_notes": "核对滑铁卢战役"
+        },
+        {
+            "key": "britannica_peterloo",
+            "title": "Encyclopaedia Britannica: Peterloo Massacre",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Peterloo-Massacre",
+            "access_notes": "核对彼得卢惨案"
+        },
+        {
+            "key": "britannica_irish_famine",
+            "title": "Encyclopaedia Britannica: Irish Potato Famine",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Irish-Potato-Famine",
+            "access_notes": "核对爱尔兰大饥荒"
+        },
+        {
+            "key": "britannica_mexican_american_war",
+            "title": "Encyclopaedia Britannica: Mexican-American War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Mexican-American-War",
+            "access_notes": "核对美墨战争"
+        },
+        {
+            "key": "britannica_treaty_nanking",
+            "title": "Encyclopaedia Britannica: Treaty of Nanking",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Treaty-of-Nanking",
+            "access_notes": "核对《南京条约》"
+        },
+        {
+            "key": "britannica_emancipation_proclamation",
+            "title": "Encyclopaedia Britannica: Emancipation Proclamation",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Emancipation-Proclamation",
+            "access_notes": "核对《解放宣言》"
+        },
+        {
+            "key": "britannica_franco_german_war",
+            "title": "Encyclopaedia Britannica: Franco-German War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Franco-German-War",
+            "access_notes": "核对普法战争"
+        },
+        {
+            "key": "britannica_paris_commune",
+            "title": "Encyclopaedia Britannica: Paris Commune",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Paris-Commune",
+            "access_notes": "核对巴黎公社"
+        },
+        {
+            "key": "britannica_boer_war",
+            "title": "Encyclopaedia Britannica: Boer War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Boer-War",
+            "access_notes": "核对布尔战争"
+        },
+        {
+            "key": "britannica_boxer_rebellion",
+            "title": "Encyclopaedia Britannica: Boxer Rebellion",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Boxer-Rebellion",
+            "access_notes": "核对义和团运动"
+        },
+        {
+            "key": "britannica_zulu_war",
+            "title": "Encyclopaedia Britannica: Zulu War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Zulu-War",
+            "access_notes": "核对祖鲁战争"
+        },
+        {
+            "key": "britannica_adwa",
+            "title": "Encyclopaedia Britannica: Battle of Adwa",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Battle-of-Adwa",
+            "access_notes": "核对阿杜瓦战役"
+        },
+        {
+            "key": "britannica_italian_unification",
+            "title": "Encyclopaedia Britannica: Italy — Unification",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Italy",
+            "access_notes": "核对意大利统一进程"
+        },
+        {
+            "key": "britannica_dynamite",
+            "title": "Encyclopaedia Britannica: Alfred Nobel — Dynamite",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Alfred-Nobel",
+            "access_notes": "核对诺贝尔与炸药"
+        },
+        {
+            "key": "britannica_light_bulb",
+            "title": "Encyclopaedia Britannica: Thomas Edison — Incandescent Lamp",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Thomas-Edison",
+            "access_notes": "核对爱迪生与白炽灯"
+        },
+        {
+            "key": "britannica_telephone",
+            "title": "Encyclopaedia Britannica: Alexander Graham Bell — Telephone",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Alexander-Graham-Bell",
+            "access_notes": "核对贝尔与电话"
+        },
+        {
+            "key": "britannica_xray",
+            "title": "Encyclopaedia Britannica: X-ray",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/X-ray",
+            "access_notes": "核对X射线发现"
+        },
+        {
+            "key": "britannica_eiffel_tower",
+            "title": "Encyclopaedia Britannica: Eiffel Tower",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Eiffel-Tower",
+            "access_notes": "核对埃菲尔铁塔建成"
+        },
+        {
+            "key": "britannica_transcontinental_railroad",
+            "title": "Encyclopaedia Britannica: Transcontinental Railroad",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/transcontinental-railroad",
+            "access_notes": "核对美国横贯大陆铁路"
+        },
+        {
+            "key": "britannica_monroe_doctrine",
+            "title": "Encyclopaedia Britannica: Monroe Doctrine",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Monroe-Doctrine",
+            "access_notes": "核对门罗主义"
+        },
+        {
+            "key": "britannica_belgian_independence",
+            "title": "Encyclopaedia Britannica: Belgian Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Belgian-Revolution",
+            "access_notes": "核对比利时独立"
+        },
+        {
+            "key": "britannica_brazil_independence",
+            "title": "Encyclopaedia Britannica: Brazil — Independence",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Brazil",
+            "access_notes": "核对巴西独立"
+        },
+        {
+            "key": "britannica_latin_america",
+            "title": "Encyclopaedia Britannica: Latin America — Independence Movements",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Latin-America",
+            "access_notes": "核对拉美独立运动"
+        },
+        {
+            "key": "britannica_russian_famine_1891",
+            "title": "Encyclopaedia Britannica: Russian famine of 1891–92",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Russian-famine-of-1891-1892",
+            "access_notes": "核对1891—1892年俄国饥荒"
+        },
+        {
+            "key": "britannica_russia",
+            "title": "Encyclopaedia Britannica: Russia — Empire and Reform",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Russia",
+            "access_notes": "核对俄罗斯帝国与1861年农奴制改革"
+        },
+        {
+            "key": "britannica_titanic",
+            "title": "Encyclopaedia Britannica: Titanic",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Titanic",
+            "access_notes": "核对泰坦尼克号沉没"
+        },
+        {
+            "key": "britannica_penicillin",
+            "title": "Encyclopaedia Britannica: Penicillin",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/penicillin",
+            "access_notes": "核对青霉素发现与应用"
+        },
+        {
+            "key": "britannica_league_of_nations",
+            "title": "Encyclopaedia Britannica: League of Nations",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/League-of-Nations",
+            "access_notes": "核对国际联盟成立与职能"
+        },
+        {
+            "key": "britannica_treaty_versailles",
+            "title": "Encyclopaedia Britannica: Treaty of Versailles",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Treaty-of-Versailles-1919",
+            "access_notes": "核对《凡尔赛条约》"
+        },
+        {
+            "key": "britannica_armenian_genocide",
+            "title": "Encyclopaedia Britannica: Armenian genocide",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Armenian-genocide",
+            "access_notes": "核对亚美尼亚大屠杀相关史实与争议"
+        },
+        {
+            "key": "britannica_gallipoli",
+            "title": "Encyclopaedia Britannica: Gallipoli Campaign",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Gallipoli-Campaign",
+            "access_notes": "核对加里波利战役"
+        },
+        {
+            "key": "britannica_spanish_flu",
+            "title": "Encyclopaedia Britannica: Influenza pandemic of 1918–19",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/influenza-pandemic-of-1918-1919",
+            "access_notes": "核对1918年流感大流行"
+        },
+        {
+            "key": "britannica_may_fourth",
+            "title": "Encyclopaedia Britannica: May Fourth Movement",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/May-Fourth-Movement",
+            "access_notes": "核对五四运动"
+        },
+        {
+            "key": "britannica_salt_march",
+            "title": "Encyclopaedia Britannica: Salt March",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Salt-March",
+            "access_notes": "核对食盐进军"
+        },
+        {
+            "key": "britannica_munich_agreement",
+            "title": "Encyclopaedia Britannica: Munich Agreement",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Munich-Agreement",
+            "access_notes": "核对《慕尼黑协定》"
+        },
+        {
+            "key": "britannica_kristallnacht",
+            "title": "Encyclopaedia Britannica: Kristallnacht",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Kristallnacht",
+            "access_notes": "核对水晶之夜"
+        },
+        {
+            "key": "britannica_pearl_harbor",
+            "title": "Encyclopaedia Britannica: Pearl Harbor attack",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Pearl-Harbor-attack",
+            "access_notes": "核对珍珠港事件"
+        },
+        {
+            "key": "britannica_hiroshima",
+            "title": "Encyclopaedia Britannica: Atomic bombings of Hiroshima and Nagasaki",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/atomic-bombings-of-Hiroshima-and-Nagasaki",
+            "access_notes": "核对广岛与长崎原子弹轰炸"
+        },
+        {
+            "key": "britannica_d_day",
+            "title": "Encyclopaedia Britannica: Normandy Invasion",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Normandy-Invasion",
+            "access_notes": "核对诺曼底登陆"
+        },
+        {
+            "key": "britannica_bretton_woods",
+            "title": "Encyclopaedia Britannica: Bretton Woods Conference",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Bretton-Woods-Conference",
+            "access_notes": "核对布雷顿森林会议"
+        },
+        {
+            "key": "britannica_yalta",
+            "title": "Encyclopaedia Britannica: Yalta Conference",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Yalta-Conference",
+            "access_notes": "核对雅尔塔会议"
+        },
+        {
+            "key": "britannica_mexican_revolution",
+            "title": "Encyclopaedia Britannica: Mexican Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Mexican-Revolution",
+            "access_notes": "核对墨西哥革命"
+        },
+        {
+            "key": "britannica_chinese_revolution_1911",
+            "title": "Encyclopaedia Britannica: Chinese Revolution of 1911",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Chinese-Revolution-1911-1912",
+            "access_notes": "核对辛亥革命"
+        },
+        {
+            "key": "britannica_balkan_wars",
+            "title": "Encyclopaedia Britannica: Balkan Wars",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Balkan-Wars",
+            "access_notes": "核对巴尔干战争"
+        },
+        {
+            "key": "britannica_panama_canal",
+            "title": "Encyclopaedia Britannica: Panama Canal",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Panama-Canal",
+            "access_notes": "核对巴拿马运河通航"
+        },
+        {
+            "key": "britannica_easter_rising",
+            "title": "Encyclopaedia Britannica: Easter Rising",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Easter-Rising",
+            "access_notes": "核对复活节起义"
+        },
+        {
+            "key": "britannica_tutankhamun",
+            "title": "Encyclopaedia Britannica: Tutankhamun",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/biography/Tutankhamun",
+            "access_notes": "核对图坦卡蒙墓发现"
+        },
+        {
+            "key": "britannica_new_deal",
+            "title": "Encyclopaedia Britannica: New Deal",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/New-Deal",
+            "access_notes": "核对罗斯福新政"
+        },
+        {
+            "key": "britannica_long_march",
+            "title": "Encyclopaedia Britannica: Long March",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Long-March",
+            "access_notes": "核对长征"
+        },
+        {
+            "key": "britannica_italo_ethiopian_war",
+            "title": "Encyclopaedia Britannica: Italo-Ethiopian War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Italo-Ethiopian-War-1935-1936",
+            "access_notes": "核对意大利侵略埃塞俄比亚"
+        },
+        {
+            "key": "britannica_spanish_civil_war",
+            "title": "Encyclopaedia Britannica: Spanish Civil War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Spanish-Civil-War",
+            "access_notes": "核对西班牙内战"
+        },
+        {
+            "key": "britannica_second_sino_japanese_war",
+            "title": "Encyclopaedia Britannica: Second Sino-Japanese War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Second-Sino-Japanese-War",
+            "access_notes": "核对抗日战争"
+        },
+        {
+            "key": "britannica_dunkirk",
+            "title": "Encyclopaedia Britannica: Dunkirk evacuation",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Dunkirk-evacuation",
+            "access_notes": "核对敦刻尔克撤退"
+        },
+        {
+            "key": "britannica_stalingrad",
+            "title": "Encyclopaedia Britannica: Battle of Stalingrad",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Battle-of-Stalingrad",
+            "access_notes": "核对斯大林格勒战役"
+        },
+        {
+            "key": "britannica_holocaust",
+            "title": "Encyclopaedia Britannica: Holocaust",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Holocaust",
+            "access_notes": "核对纳粹大屠杀"
+        },
+        {
+            "key": "britannica_model_t",
+            "title": "Encyclopaedia Britannica: Model T",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Model-T",
+            "access_notes": "核对福特T型车与流水线"
+        },
+        {
+            "key": "britannica_russian_revolution_1905",
+            "title": "Encyclopaedia Britannica: Russian Revolution of 1905",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Russian-Revolution-of-1905",
+            "access_notes": "核对1905年俄国革命"
+        },
+        {
+            "key": "britannica_russo_japanese_war",
+            "title": "Encyclopaedia Britannica: Russo-Japanese War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Russo-Japanese-War",
+            "access_notes": "核对日俄战争"
+        },
+        {
+            "key": "britannica_womens_suffrage",
+            "title": "Encyclopaedia Britannica: Women's suffrage",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/womens-suffrage",
+            "access_notes": "核对妇女选举权运动"
+        },
+        {
+            "key": "britannica_marshall_plan",
+            "title": "Encyclopaedia Britannica: Marshall Plan",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Marshall-Plan",
+            "access_notes": "核对马歇尔计划"
+        },
+        {
+            "key": "britannica_truman_doctrine",
+            "title": "Encyclopaedia Britannica: Truman Doctrine",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Truman-Doctrine",
+            "access_notes": "核对杜鲁门主义"
+        },
+        {
+            "key": "britannica_berlin_blockade",
+            "title": "Encyclopaedia Britannica: Berlin blockade",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Berlin-blockade",
+            "access_notes": "核对柏林封锁与空运"
+        },
+        {
+            "key": "britannica_transistor",
+            "title": "Encyclopaedia Britannica: Transistor",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/technology/transistor",
+            "access_notes": "核对晶体管发明"
+        },
+        {
+            "key": "britannica_dna",
+            "title": "Encyclopaedia Britannica: DNA",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/DNA",
+            "access_notes": "核对DNA双螺旋结构"
+        },
+        {
+            "key": "britannica_everest",
+            "title": "Encyclopaedia Britannica: Mount Everest",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Mount-Everest",
+            "access_notes": "核对珠峰首登"
+        },
+        {
+            "key": "britannica_bandung",
+            "title": "Encyclopaedia Britannica: Bandung Conference",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Bandung-Conference",
+            "access_notes": "核对万隆会议"
+        },
+        {
+            "key": "britannica_warsaw_pact",
+            "title": "Encyclopaedia Britannica: Warsaw Pact",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Warsaw-Pact",
+            "access_notes": "核对华约成立"
+        },
+        {
+            "key": "britannica_suez_crisis",
+            "title": "Encyclopaedia Britannica: Suez Crisis",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Suez-Crisis",
+            "access_notes": "核对苏伊士运河危机"
+        },
+        {
+            "key": "britannica_hungarian_revolution",
+            "title": "Encyclopaedia Britannica: Hungarian Revolution of 1956",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Hungarian-Revolution-1956",
+            "access_notes": "核对匈牙利事件"
+        },
+        {
+            "key": "britannica_cuban_revolution",
+            "title": "Encyclopaedia Britannica: Cuban Revolution",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Cuban-Revolution",
+            "access_notes": "核对古巴革命"
+        },
+        {
+            "key": "britannica_six_day_war",
+            "title": "Encyclopaedia Britannica: Six-Day War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Six-Day-War",
+            "access_notes": "核对第三次中东战争"
+        },
+        {
+            "key": "britannica_prague_spring",
+            "title": "Encyclopaedia Britannica: Prague Spring",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Prague-Spring",
+            "access_notes": "核对布拉格之春"
+        },
+        {
+            "key": "britannica_oau",
+            "title": "Encyclopaedia Britannica: Organization of African Unity",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Organization-of-African-Unity",
+            "access_notes": "核对非洲统一组织"
+        },
+        {
+            "key": "britannica_bangladesh",
+            "title": "Encyclopaedia Britannica: Bangladesh — Independence",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Bangladesh",
+            "access_notes": "核对孟加拉国独立"
+        },
+        {
+            "key": "britannica_oil_crisis_1973",
+            "title": "Encyclopaedia Britannica: Oil crisis of 1973",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/oil-crisis-of-1973",
+            "access_notes": "核对1973年石油危机"
+        },
+        {
+            "key": "britannica_khmer_rouge",
+            "title": "Encyclopaedia Britannica: Khmer Rouge",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Khmer-Rouge",
+            "access_notes": "核对红色高棉与柬埔寨大屠杀"
+        },
+        {
+            "key": "britannica_polio",
+            "title": "Encyclopaedia Britannica: Polio",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/science/polio",
+            "access_notes": "核对脊髓灰质炎疫苗"
+        },
+        {
+            "key": "britannica_civil_rights",
+            "title": "Encyclopaedia Britannica: American civil rights movement",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/American-civil-rights-movement",
+            "access_notes": "核对美国民权运动"
+        },
+        {
+            "key": "britannica_camp_david",
+            "title": "Encyclopaedia Britannica: Camp David Accords",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Camp-David-Accords",
+            "access_notes": "核对戴维营协议"
+        },
+        {
+            "key": "britannica_algerian_war",
+            "title": "Encyclopaedia Britannica: Algerian War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Algerian-War",
+            "access_notes": "核对阿尔及利亚独立战争"
+        },
+        {
+            "key": "britannica_israel",
+            "title": "Encyclopaedia Britannica: Israel",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Israel",
+            "access_notes": "核对以色列建国"
+        },
+        {
+            "key": "britannica_maastricht",
+            "title": "Encyclopaedia Britannica: Maastricht Treaty",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Maastricht-Treaty",
+            "access_notes": "核对《马斯特里赫特条约》"
+        },
+        {
+            "key": "britannica_watergate",
+            "title": "Encyclopaedia Britannica: Watergate scandal",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Watergate-Scandal",
+            "access_notes": "核对水门事件"
+        },
+        {
+            "key": "britannica_algeria",
+            "title": "Encyclopaedia Britannica: Algeria",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Algeria",
+            "access_notes": "核对阿尔及利亚殖民与独立历史"
+        },
+        {
+            "key": "britannica_waitangi",
+            "title": "Encyclopaedia Britannica: Treaty of Waitangi",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Treaty-of-Waitangi",
+            "access_notes": "核对怀唐伊条约"
+        },
+        {
+            "key": "britannica_paraguayan_war",
+            "title": "Encyclopaedia Britannica: Paraguayan War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Paraguayan-War",
+            "access_notes": "核对巴拉圭战争"
+        },
+        {
+            "key": "britannica_sudan",
+            "title": "Encyclopaedia Britannica: Sudan",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Sudan",
+            "access_notes": "核对苏丹近现代史"
+        },
+        {
+            "key": "britannica_indian_national_congress",
+            "title": "Encyclopaedia Britannica: Indian National Congress",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/topic/Indian-National-Congress",
+            "access_notes": "核对印度国民大会党成立"
+        },
+        {
+            "key": "britannica_amritsar",
+            "title": "Encyclopaedia Britannica: Jallianwala Bagh Massacre",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Jallianwala-Bagh-Massacre",
+            "access_notes": "核对阿姆利则惨案"
+        },
+        {
+            "key": "britannica_chaco_war",
+            "title": "Encyclopaedia Britannica: Chaco War",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Chaco-War",
+            "access_notes": "核对查科战争"
+        },
+        {
+            "key": "britannica_brazil",
+            "title": "Encyclopaedia Britannica: Brazil",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Brazil",
+            "access_notes": "核对巴西近现代史"
+        },
+        {
+            "key": "britannica_egypt",
+            "title": "Encyclopaedia Britannica: Egypt",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Egypt",
+            "access_notes": "核对埃及近现代史"
+        },
+        {
+            "key": "britannica_congo",
+            "title": "Encyclopaedia Britannica: Democratic Republic of the Congo",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Democratic-Republic-of-the-Congo",
+            "access_notes": "核对刚果危机"
+        },
+        {
+            "key": "britannica_nicaragua",
+            "title": "Encyclopaedia Britannica: Nicaragua",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Nicaragua",
+            "access_notes": "核对尼加拉瓜革命"
+        },
+        {
+            "key": "britannica_chile",
+            "title": "Encyclopaedia Britannica: Chile",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Chile",
+            "access_notes": "核对智利近现代史"
+        },
+        {
+            "key": "britannica_sydney_olympics",
+            "title": "Encyclopaedia Britannica: Sydney 2000 Olympic Games",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Sydney-2000-Olympic-Games",
+            "access_notes": "核对悉尼奥运会"
+        },
+        {
+            "key": "britannica_new_zealand",
+            "title": "Encyclopaedia Britannica: New Zealand",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/New-Zealand",
+            "access_notes": "核对新西兰无核政策"
+        },
+        {
+            "key": "britannica_mexico_city_earthquake",
+            "title": "Encyclopaedia Britannica: Mexico City Earthquake of 1985",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/event/Mexico-City-earthquake-of-1985",
+            "access_notes": "核对墨西哥城地震"
+        },
+        {
+            "key": "britannica_colombia",
+            "title": "Encyclopaedia Britannica: Colombia",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Colombia",
+            "access_notes": "核对哥伦比亚和平进程"
+        },
+        {
+            "key": "britannica_myanmar",
+            "title": "Encyclopaedia Britannica: Myanmar",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Myanmar",
+            "access_notes": "核对缅甸8888民主运动"
+        },
+        {
+            "key": "britannica_indonesia",
+            "title": "Encyclopaedia Britannica: Indonesia",
+            "publisher": "Encyclopaedia Britannica",
+            "source_type": "encyclopedia",
+            "url": "https://www.britannica.com/place/Indonesia",
+            "access_notes": "核对印尼改革运动"
+        }
+    ]
+}
