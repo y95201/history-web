@@ -34,6 +34,10 @@ class WikidataImporter
         'entities' => 'political_entity',
         'works' => 'work',
         'events' => 'event',
+        'revolutions' => 'event',
+        'coups' => 'event',
+        'treaties' => 'event',
+        'disasters' => 'event',
     ];
 
     public function __construct(private readonly WikidataConnector $connector)
@@ -115,7 +119,11 @@ class WikidataImporter
             'places' => $this->normalizePlace($source, $binding, $qid),
             'polities', 'entities' => $this->normalizePolity($source, $binding, $qid),
             'works' => $this->normalizeWork($source, $binding, $qid),
-            'events' => $this->normalizeEvent($source, $binding, $qid),
+            'events' => $this->normalizeEvent($source, $binding, $qid, 'war'),
+            'revolutions' => $this->normalizeEvent($source, $binding, $qid, 'politics'),
+            'coups' => $this->normalizeEvent($source, $binding, $qid, 'politics'),
+            'treaties' => $this->normalizeEvent($source, $binding, $qid, 'international'),
+            'disasters' => $this->normalizeEvent($source, $binding, $qid, 'disaster_health'),
             default => ['status' => 'skipped', 'entity_id' => null],
         };
     }
@@ -327,7 +335,7 @@ class WikidataImporter
         return ['status' => 'created', 'entity_id' => $work->id];
     }
 
-    private function normalizeEvent(DataSource $source, array $binding, string $qid): array
+    private function normalizeEvent(DataSource $source, array $binding, string $qid, string $eventType = 'war'): array
     {
         $mapped = $this->mapped($source, 'event', $qid);
         if ($mapped) {
@@ -368,7 +376,7 @@ class WikidataImporter
             'external_id' => 'wikidata:' . $qid,
             'title' => $title,
             'title_en' => $titleEn,
-            'event_type' => 'war',
+            'event_type' => $eventType,
             'start_year' => $startYear,
             'end_year' => $this->year($binding['end']['value'] ?? null),
             'year_precision' => 'year',

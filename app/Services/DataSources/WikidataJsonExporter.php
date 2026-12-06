@@ -13,7 +13,7 @@ namespace App\Services\DataSources;
  */
 class WikidataJsonExporter
 {
-    public const YEAR_DATASETS = ['people', 'polities', 'works', 'events'];
+    public const YEAR_DATASETS = ['people', 'polities', 'works', 'events', 'revolutions', 'coups', 'treaties', 'disasters'];
 
     public function __construct(private readonly WikidataConnector $connector)
     {

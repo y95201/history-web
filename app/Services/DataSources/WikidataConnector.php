@@ -166,6 +166,10 @@ SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?start ?end ?coord ?locati
 }
 {$tail}
 SPARQL,
+            'revolutions' => $this->eventPreset('Q10931', $year, $tail),
+            'coups' => $this->eventPreset('Q2998921', $year, $tail),
+            'treaties' => $this->eventPreset('Q131569', $year, $tail),
+            'disasters' => $this->eventPreset('Q3839081', $year, $tail),
             'places' => <<<SPARQL
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
@@ -182,6 +186,32 @@ SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?country ?countryLabel ?co
 SPARQL,
             default => throw new \InvalidArgumentException('未知 Wikidata 预设：' . $preset),
         };
+    }
+
+    /**
+     * 通用“事件类”查询：革命、政变、条约、灾害等共用同一套字段。
+     * 时间取开始时间(P580)或时间点(P585)，两者都缺的条目不会返回。
+     */
+    private function eventPreset(string $class, int $year, string $tail): string
+    {
+        return <<<SPARQL
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?start ?end ?coord ?location ?locationLabel ?locationCoord WHERE {
+  ?item wdt:P31/wdt:P279* wd:{$class}.
+  { ?item wdt:P580 ?start. } UNION { ?item wdt:P585 ?start. }
+  FILTER(YEAR(?start) = {$year})
+  OPTIONAL { ?item wdt:P582 ?end. }
+  OPTIONAL { ?item wdt:P625 ?coord. }
+  OPTIONAL { ?item wdt:P276 ?location. OPTIONAL { ?location rdfs:label ?locationLabel. FILTER(LANG(?locationLabel) = "zh") } OPTIONAL { ?location wdt:P625 ?locationCoord. } }
+  OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
+  OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
+  OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
+}
+{$tail}
+SPARQL;
     }
 
     /**
