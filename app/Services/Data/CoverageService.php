@@ -162,7 +162,7 @@ class CoverageService
                 'events' => $totalEvents,
                 'people' => DB::table('historical_people')->whereNull('deleted_at')->where('status', 1)->count(),
                 'political_entities' => DB::table('political_entities')->whereNull('deleted_at')->where('status', 1)->count(),
-                'places' => DB::table('historical_places')->whereNull('deleted_at')->count(),
+                'places' => DB::table('historical_places')->whereNull('deleted_at')->where('status', 1)->count(),
                 'regions' => DB::table('regions')->whereNull('deleted_at')->where('status', 1)->count(),
                 'works' => DB::table('historical_works')->whereNull('deleted_at')->where('status', 1)->count(),
                 'routes' => DB::table('historical_routes')->whereNull('deleted_at')->where('status', 1)->count(),
@@ -185,17 +185,17 @@ class CoverageService
                 'events_coords_ratio' => $totalEvents ? round($eventsWithCoords / $totalEvents, 4) : 0,
                 'events_with_sources' => $eventsWithSources,
                 'events_sources_ratio' => $totalEvents ? round($eventsWithSources / $totalEvents, 4) : 0,
-                'people_with_birth_year' => DB::table('historical_people')->whereNull('deleted_at')->whereNotNull('birth_year')->count(),
-                'people_with_birth_coords' => DB::table('historical_people')->whereNull('deleted_at')->whereNotNull('birth_latitude')->count(),
-                'entities_with_start_year' => DB::table('political_entities')->whereNull('deleted_at')->whereNotNull('start_year')->count(),
-                'entities_with_sources' => DB::table('political_entities as p')->whereNull('p.deleted_at')
+                'people_with_birth_year' => DB::table('historical_people')->whereNull('deleted_at')->where('status', 1)->whereNotNull('birth_year')->count(),
+                'people_with_birth_coords' => DB::table('historical_people')->whereNull('deleted_at')->where('status', 1)->whereNotNull('birth_latitude')->count(),
+                'entities_with_start_year' => DB::table('political_entities')->whereNull('deleted_at')->where('status', 1)->whereNotNull('start_year')->count(),
+                'entities_with_sources' => DB::table('political_entities as p')->whereNull('p.deleted_at')->where('p.status', 1)
                     ->whereExists(fn ($q) => $q->select(DB::raw(1))->from('entity_sources as s')
                         ->where('s.entity_type', 'political_entity')->whereColumn('s.entity_id', 'p.id'))->count(),
-                'places_with_coords' => DB::table('historical_places')->whereNotNull('latitude')->whereNotNull('longitude')->count(),
+                'places_with_coords' => DB::table('historical_places')->whereNull('deleted_at')->where('status', 1)->whereNotNull('latitude')->whereNotNull('longitude')->count(),
                 'regions_with_events' => count(array_unique($regionRows->pluck('name')->all())),
                 'themes_covered' => count($themes),
-                'people_missing_birth_year' => DB::table('historical_people')->whereNull('deleted_at')->whereNull('birth_year')->count(),
-                'places_missing_coords' => DB::table('historical_places')->where(fn ($q) => $q->whereNull('latitude')->orWhereNull('longitude'))->count(),
+                'people_missing_birth_year' => DB::table('historical_people')->whereNull('deleted_at')->where('status', 1)->whereNull('birth_year')->count(),
+                'places_missing_coords' => DB::table('historical_places')->whereNull('deleted_at')->where('status', 1)->where(fn ($q) => $q->whereNull('latitude')->orWhereNull('longitude'))->count(),
             ],
             'computed_at' => now()->toDateTimeString(),
         ];

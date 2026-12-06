@@ -11,8 +11,9 @@ use Illuminate\Console\Command;
 class ImportWikidata extends Command
 {
     protected $signature = 'history:wikidata:import
-        {--preset=people : 预设类型：people/places/entities}
+        {--preset=people : 预设类型：people/places/polities/works/events}
         {--limit=20 : 本次最多处理多少条}
+        {--year=1900 : 年份型预设的查询年份}
         {--check : 只检测连通性，不导入}';
 
     protected $description = '从 Wikidata SPARQL 导入试点数据（原始层 + 标准化层）';
@@ -22,6 +23,7 @@ class ImportWikidata extends Command
         $source = DataSource::where('key', 'wikidata')->firstOrFail();
         $preset = (string) $this->option('preset');
         $limit = max(1, min((int) $this->option('limit'), 200));
+        $year = max(1800, min((int) $this->option('year'), 2026));
 
         if ($this->option('check')) {
             $ok = $connector->isReachable();
@@ -51,7 +53,7 @@ class ImportWikidata extends Command
                 );
             }
 
-            $stats = $importer->import($source, $run, $preset, $limit);
+            $stats = $importer->import($source, $run, $preset, $limit, $year);
 
             $run->update([
                 'status' => $stats['failed'] > 0 ? 'partial' : 'success',
@@ -62,10 +64,10 @@ class ImportWikidata extends Command
 
             $this->table(array_keys($stats), [array_values($stats)]);
             $this->info('Wikidata 试点导入完成，使用端点：' . $connector->endpoint());
-            if ($preset === 'people') {
-                $this->line('新建人物为草稿状态（status=0），不会直接公开。');
+            if ($stats['normalized'] > 0) {
+                $this->line('新建实体为草稿状态（status=0），不会直接公开。');
             } else {
-                $this->line('该预设当前只写入原始层，标准化映射待后续阶段实现。');
+                $this->line('本次未产生可标准化实体，仅记录原始层。');
             }
 
             return self::SUCCESS;

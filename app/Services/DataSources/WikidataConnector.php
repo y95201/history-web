@@ -84,10 +84,18 @@ class WikidataConnector
         throw new \RuntimeException('所有 Wikidata SPARQL 端点均不可用：' . implode('；', $errors));
     }
 
-    /** 预置查询：先做小规模试点。语句同时兼容 WDQS 与 QLever。 */
-    public function preset(string $preset, int $limit = 20): string
+    /**
+     * 预置查询：语句同时兼容 WDQS 与 QLever。
+     *
+     * 年份型数据集（people/polities/works/events）按 $year 过滤，便于 1800—2026 逐年分批；
+     * places 不带年份，用 $offset 分页。
+     */
+    public function preset(string $preset, int $limit = 20, ?int $year = null, int $offset = 0): string
     {
-        $limit = max(1, min($limit, 200));
+        $limit = max(1, min($limit, 500));
+        $offset = max(0, $offset);
+        $tail = $offset > 0 ? "ORDER BY ?item\nLIMIT {$limit} OFFSET {$offset}" : "ORDER BY ?item\nLIMIT {$limit}";
+        $year = $year ?? 1900;
 
         return match ($preset) {
             'people' => <<<SPARQL
@@ -100,7 +108,7 @@ SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?itemDescriptionEn ?dob ?d
         wdt:P569 ?dob;
         wdt:P570 ?dod;
         wdt:P27 ?country.
-  FILTER(YEAR(?dob) >= 1800 && YEAR(?dob) <= 2026)
+  FILTER(YEAR(?dob) = {$year})
   OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
   OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
   OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
@@ -108,8 +116,54 @@ SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?itemDescriptionEn ?dob ?d
   OPTIONAL { ?item wdt:P19 ?birthPlace. OPTIONAL { ?birthPlace rdfs:label ?birthPlaceLabel. FILTER(LANG(?birthPlaceLabel) = "zh") } }
   OPTIONAL { ?country rdfs:label ?countryLabel. FILTER(LANG(?countryLabel) = "zh") }
 }
-ORDER BY ?item
-LIMIT {$limit}
+{$tail}
+SPARQL,
+            'polities' => <<<SPARQL
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?inception ?dissolved ?capital ?capitalLabel WHERE {
+  ?item wdt:P31/wdt:P279* wd:Q7275; wdt:P571 ?inception.
+  FILTER(YEAR(?inception) = {$year})
+  OPTIONAL { ?item wdt:P576 ?dissolved. }
+  OPTIONAL { ?item wdt:P36 ?capital. OPTIONAL { ?capital rdfs:label ?capitalLabel. FILTER(LANG(?capitalLabel) = "zh") } }
+  OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
+  OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
+  OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
+}
+{$tail}
+SPARQL,
+            'works' => <<<SPARQL
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?pub ?creator ?creatorLabel WHERE {
+  ?item wdt:P31 wd:Q571; wdt:P577 ?pub.
+  FILTER(YEAR(?pub) = {$year})
+  OPTIONAL { ?item wdt:P50 ?creator. OPTIONAL { ?creator rdfs:label ?creatorLabel. FILTER(LANG(?creatorLabel) = "zh") } }
+  OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
+  OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
+  OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
+}
+{$tail}
+SPARQL,
+            'events' => <<<SPARQL
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?start ?end ?location ?locationLabel WHERE {
+  ?item wdt:P31/wdt:P279* wd:Q178561; wdt:P580 ?start.
+  FILTER(YEAR(?start) = {$year})
+  OPTIONAL { ?item wdt:P582 ?end. }
+  OPTIONAL { ?item wdt:P276 ?location. OPTIONAL { ?location rdfs:label ?locationLabel. FILTER(LANG(?locationLabel) = "zh") } }
+  OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
+  OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
+  OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
+}
+{$tail}
 SPARQL,
             'places' => <<<SPARQL
 PREFIX wd: <http://www.wikidata.org/entity/>
@@ -117,34 +171,13 @@ PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
 SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?country ?countryLabel ?coord WHERE {
-  ?item wdt:P31/wdt:P279* wd:Q515;
-        wdt:P17 ?country;
-        wdt:P625 ?coord.
+  ?item wdt:P31/wdt:P279* wd:Q515; wdt:P17 ?country; wdt:P625 ?coord.
   OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
   OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
   OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
   OPTIONAL { ?country rdfs:label ?countryLabel. FILTER(LANG(?countryLabel) = "zh") }
 }
-ORDER BY ?item
-LIMIT {$limit}
-SPARQL,
-            'entities' => <<<SPARQL
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX schema: <http://schema.org/>
-SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?inception ?dissolved ?capital ?capitalLabel WHERE {
-  ?item wdt:P31/wdt:P279* wd:Q7275;
-        wdt:P571 ?inception.
-  FILTER(YEAR(?inception) >= 1800 && YEAR(?inception) <= 2026)
-  OPTIONAL { ?item wdt:P576 ?dissolved. }
-  OPTIONAL { ?item wdt:P36 ?capital. OPTIONAL { ?capital rdfs:label ?capitalLabel. FILTER(LANG(?capitalLabel) = "zh") } }
-  OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
-  OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
-  OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
-}
-ORDER BY ?item
-LIMIT {$limit}
+{$tail}
 SPARQL,
             default => throw new \InvalidArgumentException('未知 Wikidata 预设：' . $preset),
         };
