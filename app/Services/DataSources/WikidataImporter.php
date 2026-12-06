@@ -329,7 +329,25 @@ class WikidataImporter
 
     private function normalizeEvent(DataSource $source, array $binding, string $qid): array
     {
-        if ($mapped = $this->mapped($source, 'event', $qid)) {
+        $mapped = $this->mapped($source, 'event', $qid);
+        if ($mapped) {
+            // 已存在的草稿在重新导入时补全坐标，不覆盖已有值
+            $event = HistoricalEvent::find($mapped);
+            if ($event && $event->latitude === null) {
+                [$lat, $lng] = $this->point($binding['coord']['value'] ?? null);
+                $own = $lat !== null;
+                if ($lat === null) {
+                    [$lat, $lng] = $this->point($binding['locationCoord']['value'] ?? null);
+                }
+                if ($lat !== null && $lng !== null) {
+                    $event->update([
+                        'latitude' => $lat,
+                        'longitude' => $lng,
+                        'is_representative_location' => $own,
+                    ]);
+                }
+            }
+
             return ['status' => 'matched', 'entity_id' => $mapped];
         }
 
@@ -338,6 +356,12 @@ class WikidataImporter
         $startYear = $this->year($binding['start']['value'] ?? null);
         if (!$title || !$startYear) {
             return ['status' => 'skipped', 'entity_id' => null];
+        }
+
+        [$lat, $lng] = $this->point($binding['coord']['value'] ?? null);
+        $isEventPoint = $lat !== null;
+        if ($lat === null) {
+            [$lat, $lng] = $this->point($binding['locationCoord']['value'] ?? null);
         }
 
         $event = HistoricalEvent::create([
@@ -349,6 +373,9 @@ class WikidataImporter
             'end_year' => $this->year($binding['end']['value'] ?? null),
             'year_precision' => 'year',
             'location_name' => $binding['locationLabel']['value'] ?? null,
+            'latitude' => $lat,
+            'longitude' => $lng,
+            'is_representative_location' => $isEventPoint,
             'summary' => $binding['itemDescription']['value'] ?? null,
             'importance' => 3,
             'status' => 0,

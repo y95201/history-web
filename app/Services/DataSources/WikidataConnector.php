@@ -154,11 +154,12 @@ PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
-SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?start ?end ?location ?locationLabel WHERE {
+SELECT ?item ?itemLabel ?itemLabelEn ?itemDescription ?start ?end ?coord ?location ?locationLabel ?locationCoord WHERE {
   ?item wdt:P31/wdt:P279* wd:Q178561; wdt:P580 ?start.
   FILTER(YEAR(?start) = {$year})
   OPTIONAL { ?item wdt:P582 ?end. }
-  OPTIONAL { ?item wdt:P276 ?location. OPTIONAL { ?location rdfs:label ?locationLabel. FILTER(LANG(?locationLabel) = "zh") } }
+  OPTIONAL { ?item wdt:P625 ?coord. }
+  OPTIONAL { ?item wdt:P276 ?location. OPTIONAL { ?location rdfs:label ?locationLabel. FILTER(LANG(?locationLabel) = "zh") } OPTIONAL { ?location wdt:P625 ?locationCoord. } }
   OPTIONAL { ?item rdfs:label ?itemLabel. FILTER(LANG(?itemLabel) = "zh") }
   OPTIONAL { ?item rdfs:label ?itemLabelEn. FILTER(LANG(?itemLabelEn) = "en") }
   OPTIONAL { ?item schema:description ?itemDescription. FILTER(LANG(?itemDescription) = "zh") }
