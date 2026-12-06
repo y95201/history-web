@@ -61,10 +61,11 @@ const historyStore = useHistoryStore()
     <!-- 调试信息 -->
     <div class="debug-section">
       <el-switch
-        v-model="historyStore.mockMode"
+        :model-value="historyStore.mockMode"
         active-text="Mock 数据"
         inactive-text="真实 API"
         size="small"
+        @change="historyStore.setMockMode"
       />
     </div>
   </div>

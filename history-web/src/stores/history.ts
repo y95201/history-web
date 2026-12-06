@@ -60,8 +60,8 @@ export const useHistoryStore = defineStore('history', () => {
   /** 加载状态 */
   const loading = ref(false)
 
-  /** 模拟数据模式（默认 true，不依赖后端也能跑） */
-  const mockMode = ref(true)
+  /** 模拟数据模式（默认关闭：生产环境使用真实 API） */
+  const mockMode = ref(false)
 
   // ============ 计算属性 ============
 

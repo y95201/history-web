@@ -4,9 +4,9 @@ import { useHistoryStore } from '@/stores/history'
 
 const historyStore = useHistoryStore()
 
-// 时间轴范围：公元前 1000 年到公元 2000 年
+// 时间轴范围：公元前 1000 年到公元 2026 年
 const MIN_YEAR = -1000
-const MAX_YEAR = 2000
+const MAX_YEAR = 2026
 const RANGE = MAX_YEAR - MIN_YEAR
 
 // 拖动态
@@ -90,12 +90,7 @@ function updateYearFromMouse(e: MouseEvent) {
   historyStore.setYear(year)
 }
 
-/** 点击预设年份按钮 */
-function goToYear(year: number) {
-  historyStore.setYear(year)
-}
-
-/** 时间刻度（每 200 年一个主刻度） */
+/** 时间刻度（每 100 年一个刻度） */
 const tickMarks = computed(() => {
   const marks: { year: number; label: string; isMajor: boolean }[] = []
   for (let y = MIN_YEAR; y <= MAX_YEAR; y += 100) {
@@ -123,19 +118,6 @@ watch(
   <div class="timeline-wrapper">
     <!-- 顶部控制栏 -->
     <div class="top-bar">
-      <!-- 预设年份快捷按钮 -->
-      <div class="preset-years">
-        <button
-          v-for="y in historyStore.availableYears"
-          :key="y"
-          class="year-btn"
-          :class="{ active: historyStore.currentYear === y }"
-          @click="goToYear(y)"
-        >
-          {{ y < 0 ? `前${Math.abs(y)}` : y }}
-        </button>
-      </div>
-
       <!-- 年份显示 + 前后切换 -->
       <div class="year-display">
         <button class="nav-btn" @click="historyStore.prevYear()" :disabled="!hasPrevYear" title="上一个年份">
@@ -201,37 +183,8 @@ watch(
 .top-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
-}
-
-.preset-years {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.year-btn {
-  padding: 4px 12px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.year-btn:hover {
-  background: var(--border-color);
-  color: var(--text-primary);
-}
-
-.year-btn.active {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--bg-primary);
 }
 
 .year-display {
