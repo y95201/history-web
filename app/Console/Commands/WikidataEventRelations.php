@@ -96,9 +96,11 @@ class WikidataEventRelations extends Command
                 };
                 $grouped[$qid][$bucket][$target] ??= [
                     'label' => $label,
+                    'label_en' => $row[$key . 'LabelEn']['value'] ?? null,
                     'coord' => $row['locationCoord']['value'] ?? null,
                     'human' => isset($row['isHuman']),
                     'start' => $row['partOfStart']['value'] ?? null,
+                    'countryStart' => $row['countryStart']['value'] ?? null,
                 ];
             }
         }
@@ -154,8 +156,16 @@ class WikidataEventRelations extends Command
                 $polity = PoliticalEntity::where('external_id', 'wikidata:' . $targetQid)->first()
                     ?? PoliticalEntity::where('name', $info['label'])->first();
                 if (!$polity) {
-                    $stats['skipped']++;
-                    continue;
+                    // 用 Wikidata 起始年（P571）作为建国年，缺失则留空，不做推测
+                    $polity = PoliticalEntity::create([
+                        'external_id' => 'wikidata:' . $targetQid,
+                        'name' => $info['label'],
+                        'name_en' => $info['label_en'],
+                        'type' => 'country',
+                        'start_year' => $this->year($info['countryStart'] ?? null),
+                        'confidence_level' => 'probable',
+                        'status' => $publishTargets ? 1 : 0,
+                    ]);
                 }
                 if ($publishTargets && !$polity->status) {
                     $polity->update(['status' => 1]);
@@ -413,12 +423,13 @@ SPARQL;
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?item ?participant ?participantLabel ?participantLabelEn ?isHuman ?location ?locationLabel ?locationCoord ?country ?countryLabel ?countryLabelEn ?partOf ?partOfLabel ?partOfLabelEn ?partOfStart WHERE {
+SELECT ?item ?participant ?participantLabel ?participantLabelEn ?isHuman ?location ?locationLabel ?locationCoord ?country ?countryLabel ?countryLabelEn ?countryStart ?partOf ?partOfLabel ?partOfLabelEn ?partOfStart WHERE {
   VALUES ?item { {$values} }
   OPTIONAL {
     ?item wdt:P17 ?country.
     OPTIONAL { ?country rdfs:label ?countryLabel. FILTER(LANG(?countryLabel) = "zh") }
     OPTIONAL { ?country rdfs:label ?countryLabelEn. FILTER(LANG(?countryLabelEn) = "en") }
+    OPTIONAL { ?country wdt:P571 ?countryStart. }
   }
   OPTIONAL {
     ?item wdt:P710 ?participant.
