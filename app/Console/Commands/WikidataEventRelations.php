@@ -25,6 +25,8 @@ class WikidataEventRelations extends Command
     protected $signature = 'history:wikidata:relations
         {--from=1939 : 起始年份}
         {--to=1945 : 结束年份}
+        {--link-titles : 尝试用事件标题匹配 Wikidata 条目，为无 QID 的事件补关系}
+        {--map=* : 手工指定映射，格式 事件ID:QID，可重复传入}
         {--publish-targets : 一并发布被引用的目标实体（默认只关联，不改变其发布状态）}';
 
     protected $description = '补齐 Wikidata 事件的人物/地点/政权/所属冲突关系';
@@ -37,19 +39,39 @@ class WikidataEventRelations extends Command
         $source = DataSource::where('key', 'wikidata')->firstOrFail();
 
         $this->line('查询 Wikidata 关系数据…');
-        $qids = HistoricalEvent::query()
-            ->where('external_id', 'like', 'wikidata:%')
+        $events = HistoricalEvent::query()
+            ->whereNull('deleted_at')
             ->whereBetween('start_year', [$from, $to])
-            ->pluck('external_id')
-            ->map(fn ($v) => str_replace('wikidata:', '', $v))
-            ->filter(fn ($v) => preg_match('/^Q\d+$/', $v))
-            ->values()
-            ->all();
+            ->get();
 
+        $eventByQid = [];
+        foreach ($events as $event) {
+            if (preg_match('/^wikidata:(Q\d+)$/', (string) $event->external_id, $m)) {
+                $eventByQid[$m[1]] = $event;
+            }
+        }
+
+        if ($this->option('link-titles')) {
+            $this->linkByTitle($connector, $events, $eventByQid);
+        }
+
+        foreach ((array) $this->option('map') as $pair) {
+            if (!preg_match('/^(\d+):(Q\d+)$/', (string) $pair, $m)) {
+                continue;
+            }
+            $event = $events->firstWhere('id', (int) $m[1]);
+            if ($event && !isset($eventByQid[$m[2]])) {
+                $eventByQid[$m[2]] = $event;
+                $this->saveMap($event->id, $m[2], 'manual', 1.000);
+                $this->line("手工映射：事件 {$event->id} → {$m[2]}");
+            }
+        }
+
+        $qids = array_keys($eventByQid);
         $rows = [];
-        foreach (array_chunk($qids, 40) as $chunk) {
+        foreach (array_chunk($qids, 20) as $chunk) {
             $rows = array_merge($rows, $this->fetchRows($connector, $chunk));
-            usleep(300000);
+            sleep(1);
         }
         $this->line('涉及事件 ' . count($qids) . ' 个，返回 ' . count($rows) . ' 行，开始聚合…');
 
@@ -59,14 +81,20 @@ class WikidataEventRelations extends Command
             if (!$qid) {
                 continue;
             }
-            $grouped[$qid] ??= ['participants' => [], 'locations' => [], 'partOf' => []];
-            foreach (['participant', 'location', 'partOf'] as $key) {
+            $grouped[$qid] ??= ['participants' => [], 'locations' => [], 'partOf' => [], 'countries' => []];
+            foreach (['participant', 'location', 'partOf', 'country'] as $key) {
                 $target = $this->qid($row[$key]['value'] ?? '');
                 if (!$target) {
                     continue;
                 }
                 $label = $row[$key . 'Label']['value'] ?? ($row[$key . 'LabelEn']['value'] ?? null);
-                $grouped[$qid][$key === 'participant' ? 'participants' : ($key === 'location' ? 'locations' : 'partOf')][$target] ??= [
+                $bucket = match ($key) {
+                    'participant' => 'participants',
+                    'location' => 'locations',
+                    'country' => 'countries',
+                    default => 'partOf',
+                };
+                $grouped[$qid][$bucket][$target] ??= [
                     'label' => $label,
                     'coord' => $row['locationCoord']['value'] ?? null,
                     'human' => isset($row['isHuman']),
@@ -78,7 +106,7 @@ class WikidataEventRelations extends Command
         $stats = ['events' => 0, 'people' => 0, 'polities' => 0, 'places' => 0, 'part_of' => 0, 'skipped' => 0];
 
         foreach ($grouped as $qid => $data) {
-            $event = HistoricalEvent::where('external_id', 'wikidata:' . $qid)->first();
+            $event = $eventByQid[$qid] ?? null;
             if (!$event) {
                 continue;
             }
@@ -115,6 +143,25 @@ class WikidataEventRelations extends Command
                     $this->relate('event', $event->id, 'political_entity', $polity->id, 'involved_political_entity', $event, $sourceRefId);
                     $stats['polities']++;
                 }
+            }
+
+            // 事件所属国家（P17）也作为政权关联
+            foreach ($data['countries'] as $targetQid => $info) {
+                if (!$info['label']) {
+                    $stats['skipped']++;
+                    continue;
+                }
+                $polity = PoliticalEntity::where('external_id', 'wikidata:' . $targetQid)->first()
+                    ?? PoliticalEntity::where('name', $info['label'])->first();
+                if (!$polity) {
+                    $stats['skipped']++;
+                    continue;
+                }
+                if ($publishTargets && !$polity->status) {
+                    $polity->update(['status' => 1]);
+                }
+                $this->relate('event', $event->id, 'political_entity', $polity->id, 'involved_political_entity', $event, $sourceRefId);
+                $stats['polities']++;
             }
 
             foreach ($data['locations'] as $targetQid => $info) {
@@ -222,10 +269,105 @@ class WikidataEventRelations extends Command
         );
     }
 
-    /** @param array<int, string> $qids */
-    private function fetchRows(WikidataConnector $connector, array $qids): array
+    private function saveMap(int $eventId, string $qid, string $method, float $confidence): void
     {
-        $sparql = $this->sparql($qids);
+        DB::table('external_entity_maps')->updateOrInsert(
+            [
+                'data_source_id' => DataSource::where('key', 'wikidata')->value('id'),
+                'entity_type' => 'event',
+                'external_id' => $qid,
+            ],
+            [
+                'entity_id' => $eventId,
+                'external_url' => 'https://www.wikidata.org/wiki/' . $qid,
+                'match_method' => $method,
+                'match_confidence' => $confidence,
+                'is_primary' => $method === 'manual',
+                'updated_at' => now(),
+                'created_at' => now(),
+            ]
+        );
+    }
+
+    /**
+     * 用中文标题/英文标题与 Wikidata 精确标签匹配，匹配结果唯一的才建立映射。
+     *
+     * @param  \Illuminate\Support\Collection<int, HistoricalEvent>  $events
+     * @param  array<string, HistoricalEvent>  $eventByQid
+     */
+    private function linkByTitle(WikidataConnector $connector, $events, array &$eventByQid): void
+    {
+        $labelLang = [];
+        foreach ($events as $event) {
+            if (preg_match('/^wikidata:Q\d+$/', (string) $event->external_id)) {
+                continue;
+            }
+            if ($event->title) {
+                $labelLang[$event->title] = 'zh';
+            }
+            if ($event->title_en) {
+                $labelLang[$event->title_en] = 'en';
+            }
+        }
+
+        if (!$labelLang) {
+            return;
+        }
+
+        $qidsByLabel = [];
+        foreach (array_chunk(array_keys($labelLang), 30) as $labels) {
+            $values = implode(' ', array_map(
+                fn ($label) => '"' . $this->escape($label) . '"@' . $labelLang[$label],
+                $labels
+            ));
+
+            $sparql = <<<SPARQL
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?item ?label WHERE {
+  VALUES ?label { {$values} }
+  ?item rdfs:label ?label.
+}
+LIMIT 2000
+SPARQL;
+
+            foreach ($this->queryWithRetry($connector, $sparql) as $row) {
+                $qid = $this->qid($row['item']['value'] ?? '');
+                $label = $row['label']['value'] ?? null;
+                if ($qid && $label) {
+                    $qidsByLabel[$label][$qid] = true;
+                }
+            }
+            usleep(300000);
+        }
+
+        $linked = 0;
+        foreach ($events as $event) {
+            $found = [];
+            foreach (array_filter([$event->title, $event->title_en]) as $label) {
+                foreach (array_keys($qidsByLabel[$label] ?? []) as $qid) {
+                    $found[$qid] = true;
+                }
+            }
+
+            if (count($found) !== 1) {
+                continue;
+            }
+
+            $qid = array_key_first($found);
+            if (isset($eventByQid[$qid])) {
+                continue;
+            }
+
+            $eventByQid[$qid] = $event;
+            $this->saveMap($event->id, $qid, 'title_match', 0.750);
+            $linked++;
+        }
+
+        $this->line('按标题匹配到 ' . $linked . ' 个 Wikidata 条目（仅取唯一匹配）。');
+    }
+
+    private function queryWithRetry(WikidataConnector $connector, string $sparql): array
+    {
         try {
             return $connector->query($sparql);
         } catch (\Throwable $e) {
@@ -238,6 +380,30 @@ class WikidataEventRelations extends Command
         }
     }
 
+    private function escape(string $value): string
+    {
+        return str_replace(['\\', '"'], ['\\\\', '\\"'], $value);
+    }
+
+    /** @param array<int, string> $qids */
+    private function fetchRows(WikidataConnector $connector, array $qids): array
+    {
+        $sparql = $this->sparql($qids);
+        $waits = [10, 20, 30];
+        foreach ($waits as $i => $wait) {
+            try {
+                return $connector->query($sparql);
+            } catch (\Throwable $e) {
+                if (!str_contains($e->getMessage(), '429') || $i === count($waits) - 1) {
+                    throw $e;
+                }
+                sleep($wait);
+            }
+        }
+
+        return [];
+    }
+
     /** @param array<int, string> $qids */
     private function sparql(array $qids): string
     {
@@ -247,8 +413,13 @@ class WikidataEventRelations extends Command
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?item ?participant ?participantLabel ?participantLabelEn ?isHuman ?location ?locationLabel ?locationCoord ?partOf ?partOfLabel ?partOfLabelEn ?partOfStart WHERE {
+SELECT ?item ?participant ?participantLabel ?participantLabelEn ?isHuman ?location ?locationLabel ?locationCoord ?country ?countryLabel ?countryLabelEn ?partOf ?partOfLabel ?partOfLabelEn ?partOfStart WHERE {
   VALUES ?item { {$values} }
+  OPTIONAL {
+    ?item wdt:P17 ?country.
+    OPTIONAL { ?country rdfs:label ?countryLabel. FILTER(LANG(?countryLabel) = "zh") }
+    OPTIONAL { ?country rdfs:label ?countryLabelEn. FILTER(LANG(?countryLabelEn) = "en") }
+  }
   OPTIONAL {
     ?item wdt:P710 ?participant.
     OPTIONAL { ?participant rdfs:label ?participantLabel. FILTER(LANG(?participantLabel) = "zh") }
