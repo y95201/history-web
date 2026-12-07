@@ -25,4 +25,5 @@ Laravel 13 + Vue3 的历史知识库（atlas 数据集）。数据以 JSON 为�
 ## 当前状态（2026-12-07）
 - 英文主标题中文化完成：8612 条人工精修译名（22 个分片），本地库 `history:zh-labels` 回填 8377 条，五张历史表中文覆盖 100%、英文残留 0、繁体残留 0。已推送 origin/main（`a68301b`）。
 - 线上部署顺序：`git pull` → `history:enrich` → `history:enrich --file=focus-005.json --overwrite` → `history:zh-labels`。
-- 待办建议：把 `history-web/public/` 构建产物移出 git；`data/enrich` 与 `data/modern` 增补事件时保持 detail 400–600 字 + sources 溯源。
+- **已核实事项**：`history-web/public/` 下 6 个文件（favicon.svg / icons.svg / textures/earth_*.jpg|png，共 1.3M）是 **genuine static assets**，被 `Globe3D.vue` 第 95–100 行真实引用，应继续 tracked。真正的构建产物 `history-web/dist/`（4.0M）已被 `.gitignore` 的 `dist` 规则正确排除，未被 git 追踪。上一阶段「移出 git」的建议前提不成立，无需处理。
+- 增补 `data/enrich` / `data/modern` 事件时保持 detail 400–600 字 + sources 溯源。
