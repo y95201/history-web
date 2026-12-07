@@ -65,13 +65,14 @@ class PublishWikidataDrafts extends Command
             return self::SUCCESS;
         }
 
-        $updated = $query->update([
-            'status' => 1,
-            'confidence_level' => 'probable',
-            'updated_at' => now(),
-        ]);
+        $fields = ['status' => 1, 'updated_at' => now()];
+        if ($dataset !== 'works') {
+            // historical_works 没有 confidence_level 列
+            $fields['confidence_level'] = 'probable';
+        }
+        $updated = $query->update($fields);
 
-        $this->info("已发布 {$updated} 条；confidence 仍为 probable，未标记为已核实。");
+        $this->info("已发布 {$updated} 条；未标记为已核实。");
 
         return self::SUCCESS;
     }
