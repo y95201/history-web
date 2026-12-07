@@ -144,6 +144,8 @@ def translate(text, email=None):
     if data.get("quotaFinished"):
         return None, "QUOTA"
     zh = (data.get("responseData") or {}).get("translatedText") or ""
+    if zh.upper().startswith("MYMEMORY WARNING"):
+        return None, "quota-daily"
     zh = clean(zh)
     if not zh or not CJK.search(zh):
         return None, "no-chinese"
@@ -184,7 +186,8 @@ def main():
             key = e.split(":")[-1] if g != "works" else k
             if not key:
                 continue
-            if key in cache.get(g, {}):
+            # 只跳过已成功翻译的条目；失败项保留待重试（免费额度每日恢复）
+            if (cache.get(g, {}).get(key) or {}).get("zh"):
                 continue
             pending.append((key, k))
         # 去重
@@ -209,9 +212,9 @@ def main():
             futures = [pool.submit(work, item) for item in uniq]
             for fut in as_completed(futures):
                 key, original, zh, err = fut.result()
-                if err == "QUOTA":
+                if err in ("QUOTA", "quota-daily"):
+                    # 免费额度耗尽：跳过该条（不写缓存，便于额度恢复后重试）
                     counter["quota"] = True
-                    cache.setdefault(g, {})[key] = {"zh": None, "error": "quota"}
                     continue
                 if err:
                     cache.setdefault(g, {})[key] = {"zh": None, "error": err}
@@ -229,7 +232,8 @@ def main():
         with open(args.output, "w", encoding="utf-8") as fh:
             json.dump(cache, fh, ensure_ascii=False, indent=2)
         if counter["quota"]:
-            print("!! %s 组配额用尽，进度已保存，可稍后续跑。" % g)
+            print("!! %s 组：MyMemory 免费额度已用尽（每日恢复），进度已保存，稍后重跑可续。" % g)
+            break
         if args.limit and done >= args.limit:
             print("达到 --limit=%d，停止。" % args.limit)
             break
