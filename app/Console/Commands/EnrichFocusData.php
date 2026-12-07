@@ -113,10 +113,12 @@ class EnrichFocusData extends Command
             // 默认只补空白字段；--overwrite 时用更完整的版本覆盖旧内容
             $overwrite = (bool) $this->option('overwrite');
             $fill = [];
-            if (!empty($row['summary']) && ($overwrite || empty($event->summary))) {
+            if (!empty($row['summary']) && $event->summary !== $row['summary']
+                && ($overwrite || empty($event->summary))) {
                 $fill['summary'] = $row['summary'];
             }
-            if (!empty($row['detail']) && ($overwrite || empty($event->detail))) {
+            if (!empty($row['detail']) && $event->detail !== $row['detail']
+                && ($overwrite || empty($event->detail))) {
                 $fill['detail'] = $row['detail'];
             }
             if ($fill) {
