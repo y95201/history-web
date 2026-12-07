@@ -90,12 +90,13 @@ let animationId = 0
 let texturesLoaded = 0
 const TOTAL_TEXTURES = 4
 
-// ============ 纹理资源（Three.js 官方示例，公开授权）============
+// ============ 纹理资源（Three.js 官方示例，公开授权，已随项目本地打包）============
+const TEXTURE_BASE = `${import.meta.env.BASE_URL}textures/`
 const TEXTURE_URLS = {
-  earthMap: 'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
-  earthNormal: 'https://threejs.org/examples/textures/planets/earth_normal_2048.jpg',
-  clouds: 'https://threejs.org/examples/textures/planets/earth_clouds_1024.png',
-  specular: 'https://threejs.org/examples/textures/planets/earth_specular_2048.jpg',
+  earthMap: `${TEXTURE_BASE}earth_atmos_2048.jpg`,
+  earthNormal: `${TEXTURE_BASE}earth_normal_2048.jpg`,
+  clouds: `${TEXTURE_BASE}earth_clouds_1024.png`,
+  specular: `${TEXTURE_BASE}earth_specular_2048.jpg`,
 }
 
 function loadTexture(url: string): Promise<THREE.Texture> {
@@ -212,6 +213,10 @@ async function initScene() {
     metalness: 0.0,
     bumpMap: earthNormal ?? undefined,
     bumpScale: 0.02,
+    // 纹理加载失败时兜底为深蓝色，避免整颗地球变成纯黑
+    color: earthMap ? 0xffffff : 0x1b3f7a,
+    emissive: earthMap ? 0x000000 : 0x0a1a33,
+    emissiveIntensity: earthMap ? 0 : 0.6,
   })
 
   globe.value = new THREE.Mesh(earthGeo, earthMat)
