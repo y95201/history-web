@@ -23,6 +23,7 @@ class ZhLabelsCommand extends Command
         {--wikidata= : Wikidata 镜像抓取的中文标签文件（QID => 标签）}
         {--machine= : 机器翻译结果文件（分组 => 标识 => 译文）}
         {--curated= : 人工精修译名文件（优先级最高）}
+        {--curated-dir= : 人工精修译名分片目录（读取其中所有 json）}
         {--works-map= : 著作英文标题 => 中文标题 映射文件}
         {--dry-run : 只报告，不写库}
         {--only= : 只处理指定表，如 events}';
@@ -94,8 +95,14 @@ class ZhLabelsCommand extends Command
         // 3) 机器翻译结果（分组 => 标识 => 译文）
         $this->loadGroupedFile($machineFile, $map, ['events', 'people', 'entities', 'works']);
 
-        // 4) 人工精修（优先级最高，覆盖前面的结果）
+        // 4) 人工精修（优先级最高，覆盖前面的结果）；支持目录下的多个分片
         $this->loadGroupedFile($curatedFile, $map, ['events', 'people', 'entities', 'works']);
+        $curatedDir = $this->option('curated-dir') ?: $root . '/database/data/labels/curated';
+        if (is_dir($curatedDir)) {
+            foreach (glob($curatedDir . '/*.json') ?: [] as $shard) {
+                $this->loadGroupedFile($shard, $map, ['events', 'people', 'entities', 'works']);
+            }
+        }
 
         // 5) 著作等无 QID 实体的标题映射（按分组：works => {id 或 英文标题 => 中文}）
         $this->loadGroupedFile($worksMapFile, $map, ['works']);
