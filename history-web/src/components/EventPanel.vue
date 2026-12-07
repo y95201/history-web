@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHistoryStore } from '@/stores/history'
 import { useRouter } from 'vue-router'
+import { isUntranslated } from '@/utils/title'
 
 const historyStore = useHistoryStore()
 const router = useRouter()
@@ -38,7 +39,10 @@ function goToEvent(id: number) {
         @click="goToEvent(event.id)"
       >
         <div class="event-year">{{ event.year_display || formatYear(event.start_year, event.end_year) }}</div>
-        <div class="event-title">{{ event.title }}</div>
+        <div class="event-title">
+          {{ event.title }}
+          <span v-if="isUntranslated(event.title)" class="event-lang-tag">待译</span>
+        </div>
         <div v-if="event.location" class="event-location">
           <el-icon><Location /></el-icon>
           {{ event.location }}
@@ -150,6 +154,19 @@ function formatYear(start: number, end?: number): string {
   font-size: 12px;
   color: var(--accent-secondary);
   margin-bottom: 6px;
+}
+
+.event-lang-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #b98900;
+  background: rgba(255, 196, 0, 0.14);
+  border: 1px solid rgba(255, 196, 0, 0.3);
+  vertical-align: middle;
 }
 
 .event-summary {

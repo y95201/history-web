@@ -7,6 +7,7 @@ import type { PersonDetail } from '@/api/knowledge'
 import { getPersonRoutes, routeYearText } from '@/api/routes'
 import type { HistoricalRoute } from '@/api/routes'
 import KnowledgeRelations from '@/components/KnowledgeRelations.vue'
+import { isUntranslated } from '@/utils/title'
 import '@/styles/detail.css'
 
 const route = useRoute()
@@ -100,6 +101,9 @@ function exploreRoute(r: HistoricalRoute) {
             <div class="dp-hero-main">
               <div class="dp-kicker">历史人物</div>
               <h1 class="dp-title">{{ person.name }}</h1>
+              <div v-if="isUntranslated(person.name)" class="dp-untranslated">
+                该条目暂无中文译名，暂显示原文姓名
+              </div>
               <div class="dp-subtitle">
                 <template v-if="person.name_en">{{ person.name_en }} · </template>
                 {{ lifeSpan }}

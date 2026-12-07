@@ -5,6 +5,7 @@ import { ArrowLeft } from '@element-plus/icons-vue'
 import { getWorkDetail, formatRange } from '@/api/knowledge'
 import type { WorkDetail } from '@/api/knowledge'
 import KnowledgeRelations from '@/components/KnowledgeRelations.vue'
+import { isUntranslated } from '@/utils/title'
 import '@/styles/detail.css'
 
 const route = useRoute()
@@ -95,6 +96,9 @@ function goBack() { router.push('/') }
             <div class="dp-hero-main">
               <div class="dp-kicker">历史作品 · {{ typeName }}</div>
               <h1 class="dp-title">{{ work.title }}</h1>
+              <div v-if="isUntranslated(work.title)" class="dp-untranslated">
+                该条目暂无中文译名，暂显示原书名
+              </div>
               <div class="dp-subtitle">
                 <template v-if="work.title_en">{{ work.title_en }} · </template>
                 创作于 {{ creationText }}

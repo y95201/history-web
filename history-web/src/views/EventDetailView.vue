@@ -5,6 +5,7 @@ import { ArrowLeft, Location } from '@element-plus/icons-vue'
 import { getEventDetail, formatYear } from '@/api/history'
 import type { HistoricalEvent } from '@/api/history'
 import KnowledgeRelations from '@/components/KnowledgeRelations.vue'
+import { isUntranslated } from '@/utils/title'
 import '@/styles/detail.css'
 
 const route = useRoute()
@@ -93,6 +94,9 @@ function locateOnGlobe() {
             <div class="dp-hero-main">
               <div class="dp-kicker">历史事件</div>
               <h1 class="dp-title">{{ event.title }}</h1>
+              <div v-if="isUntranslated(event.title)" class="dp-untranslated">
+                该条目暂无中文译名，暂显示原文标题
+              </div>
               <div class="dp-subtitle">
                 <span class="dp-tag">{{ yearText }}</span>
                 <span v-if="event.period?.name" class="dp-tag muted" style="margin-left: 6px">{{ event.period.name }}</span>

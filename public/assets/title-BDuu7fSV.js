@@ -1,0 +1,1 @@
+function e(e){return e?/[\u4e00-\u9fff]/.test(e):!1}function t(t){if(!t)return!1;let n=t.trim();return n?!e(n):!1}export{t};
