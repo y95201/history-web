@@ -50,6 +50,7 @@ let hoveredMarker: THREE.Group | null = null
 
 const scene = shallowRef<THREE.Scene>()
 const camera = shallowRef<THREE.PerspectiveCamera>()
+const sunLightRef = shallowRef<THREE.DirectionalLight>()
 const renderer = shallowRef<THREE.WebGLRenderer>()
 const controls = shallowRef<OrbitControls>()
 
@@ -167,9 +168,13 @@ async function initScene() {
   const sunLight = new THREE.DirectionalLight(0xfff1d0, 2.8)
   sunLight.position.set(5, 3, 4)
   scene.value.add(sunLight)
+  sunLightRef.value = sunLight
+
+  // 环境光：保证背光面也能看清大陆轮廓（否则转到夜面整颗地球发黑）
+  scene.value.add(new THREE.AmbientLight(0xffffff, 0.45))
 
   // 半球光：天蓝色 + 地面暖色，替代纯 Ambient 让背光面有自然色调
-  const hemiLight = new THREE.HemisphereLight(0x88bbff, 0x334422, 0.55)
+  const hemiLight = new THREE.HemisphereLight(0x88bbff, 0x334422, 0.75)
   scene.value.add(hemiLight)
 
   // 弱补光
@@ -1063,6 +1068,12 @@ function animate() {
 
   if (!isUserInteracting && !isFocusHolding && earthGroup.value) {
     earthGroup.value.rotation.y += dt * 0.03 // 约 2.7 分钟转一圈，自然缓慢
+  }
+
+  // 主光源跟随相机，保证朝向观众的一面始终被照亮
+  if (sunLightRef.value && camera.value) {
+    const dir = camera.value.position.clone().normalize()
+    sunLightRef.value.position.set(dir.x * 10 + 2, dir.y * 10 + 1.5, dir.z * 10)
   }
 
   // 定位环脉冲
