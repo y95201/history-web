@@ -242,6 +242,33 @@
 }
 .dp-tl-item:hover .dp-tl-title { color: var(--accent-primary); }
 
+.dp-empty-hint {
+  background: var(--bg-tertiary);
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.dp-empty-hint h3 {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+.dp-empty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.dp-empty-links a {
+  color: var(--accent-secondary);
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.dp-empty-links a:hover {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
 @media (max-width: 640px) {
   .dp-hero { flex-direction: column; padding: 24px; }
   .dp-body { padding: 22px; }

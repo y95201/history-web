@@ -18,7 +18,9 @@ export interface HistoricalPeriod {
 
 export interface HistoricalEvent {
   id: number
+  external_id?: string
   title: string
+  title_en?: string
   start_year: number
   end_year?: number
   /** 时间精度: exact=精确年份, approximate=大致年代 */

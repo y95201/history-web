@@ -25,6 +25,26 @@ const yearText = computed(() => {
   return e.year_display || formatYear(e.start_year, e.end_year)
 })
 
+// 空壳事件（wikidata 批量导入、无正文）给出前往维基百科的入口
+const noContent = computed(() => {
+  const e = event.value
+  if (!e) return false
+  return !(e.summary?.trim()) && !(e.detail?.trim())
+})
+
+const wikidataUrl = computed(() => {
+  const e = event.value
+  const qid = e?.external_id?.match(/^wikidata:(Q\d+)$/)?.[1]
+  return qid ? `https://www.wikidata.org/wiki/${qid}` : null
+})
+
+const wikiSearchUrl = computed(() => {
+  const e = event.value
+  if (!e) return null
+  const term = (e.title_en?.trim() || e.title).trim()
+  return `https://zh.wikipedia.org/w/index.php?search=${encodeURIComponent(term)}`
+})
+
 async function loadEvent() {
   loading.value = true
   error.value = null
@@ -106,6 +126,18 @@ function locateOnGlobe() {
             <section v-if="event.detail" class="dp-section">
               <h3>详细内容</h3>
               <p class="dp-text">{{ event.detail }}</p>
+            </section>
+
+            <section v-if="noContent" class="dp-section dp-empty-hint">
+              <h3>暂无详细内容</h3>
+              <p class="dp-text">
+                该事件来自 Wikidata 开放数据集，目前仅有基础信息，尚无中文详情。
+                你可以前往维基百科或 Wikidata 查阅资料，帮助补全这条记录。
+              </p>
+              <div class="dp-empty-links">
+                <a v-if="wikiSearchUrl" :href="wikiSearchUrl" target="_blank" rel="noopener">在维基百科搜索 ↗</a>
+                <a v-if="wikidataUrl" :href="wikidataUrl" target="_blank" rel="noopener">查看 Wikidata 条目 ↗</a>
+              </div>
             </section>
 
             <KnowledgeRelations
