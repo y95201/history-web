@@ -170,6 +170,22 @@ function exploreRoute(r: HistoricalRoute) {
               <p class="dp-text">{{ person.biography }}</p>
             </section>
 
+            <section v-if="person.works?.length" class="dp-section">
+              <h3>相关著作</h3>
+              <ul class="dp-work-list">
+                <li
+                  v-for="w in person.works"
+                  :key="w.id"
+                  class="dp-work-item"
+                  @click="router.push(`/work/${w.id}`)"
+                >
+                  <span class="dp-work-icon">书</span>
+                  <span class="dp-work-title">{{ w.title }}</span>
+                  <span v-if="w.work_type" class="dp-tag muted">{{ w.work_type }}</span>
+                </li>
+              </ul>
+            </section>
+
             <section v-if="timeline.length" class="dp-section">
               <h3>人物活动时间轴</h3>
               <ul class="dp-timeline">
@@ -218,6 +234,47 @@ function exploreRoute(r: HistoricalRoute) {
 </template>
 
 <style scoped>
+.dp-work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.dp-work-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.dp-work-item:hover { border-color: rgba(212, 168, 83, 0.4); }
+.dp-work-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--status-info-surface);
+  color: var(--status-info);
+  font-size: 13px;
+}
+.dp-work-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 14px;
+}
 .person-route-list {
   display: flex;
   flex-direction: column;

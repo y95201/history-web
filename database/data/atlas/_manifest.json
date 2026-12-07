@@ -1,0 +1,16 @@
+{
+    "dataset": "atlas",
+    "version": "1.0",
+    "source_database": "history_dump_full_1207",
+    "generated_at": "2026-12-07T03:27:17+00:00",
+    "range": [
+        1800,
+        2026
+    ],
+    "span": 100,
+    "files": [
+        "1800_1899.json",
+        "1900_1999.json",
+        "2000_2099.json"
+    ]
+}

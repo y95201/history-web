@@ -6,6 +6,7 @@ use App\Models\History\HistoricalEvent;
 use App\Models\History\HistoricalPeriod;
 use App\Models\History\HistoricalPerson;
 use App\Models\History\HistoricalPlace;
+use App\Models\History\HistoricalWork;
 use App\Models\History\KnowledgeRelation;
 use App\Models\History\PoliticalEntity;
 use App\Models\History\Region;
@@ -15,25 +16,33 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 /**
- * 近现代历史数据（1800—2026）幂等导入命令。
+ * 历史数据（JSON 数据集）幂等导入命令。
  *
  * 用法：
- *   php artisan history:import                 # 导入全部批次
- *   php artisan history:import --batch=1       # 只导入第一批
- *   php artisan history:import --validate-only # 只做质量检查
- *   php artisan history:import --dry-run       # 只校验 JSON，不写库
+ *   php artisan history:import                       # 导入 modern 数据集（原有行为）
+ *   php artisan history:import --dataset=atlas       # 导入项目内 JSON 全量数据（按世纪分批）
+ *   php artisan history:import --dataset=all         # 两个数据集都导入
+ *   php artisan history:import --dataset=atlas --file=1900_1999.json  # 只导入某世纪
+ *   php artisan history:import --validate-only       # 只做质量检查
+ *   php artisan history:import --dry-run             # 只预览，不写库
  *
- * 数据文件：database/data/modern/common.json + batch-1..4.json
- * 去重键：external_id（稳定 slug），重复执行不会产生重复记录。
+ * 数据集：
+ *   modern  = database/data/modern/  （人工精编批次 common + batch-1..4）
+ *   atlas   = database/data/atlas/   （从数据库导出、按世纪分片的 JSON）
+ *
+ * 去重键：external_id（稳定键，无 external_id 的记录用 auto:xxx 合成键）。
+ * 重复执行不会产生重复记录。atlas 采用两遍导入：先实体后事件，保证跨文件引用可解析。
  */
 class ImportModernHistory extends Command
 {
     protected $signature = 'history:import
-        {--batch=all : all 或 1/2/3/4}
+        {--dataset=modern : modern / atlas / all}
+        {--batch=all : modern 数据集的批次：all 或 1/2/3/4}
+        {--file= : atlas 数据集只导入指定文件名（如 1900_1999.json）}
         {--validate-only : 只执行数据质量检查}
         {--dry-run : 只校验数据文件，不写入数据库}';
 
-    protected $description = '导入 1800—2026 全球近现代历史数据（幂等）';
+    protected $description = '导入历史 JSON 数据集（modern 精编批次 / atlas 全量分片，幂等）';
 
     private string $dataDir;
 
@@ -45,45 +54,38 @@ class ImportModernHistory extends Command
         'place' => [],
         'person' => [],
         'event' => [],
+        'work' => [],
         'source' => [],
     ];
+
+    /** 当前导入的数据集，用于校验报告 */
+    private string $dataset = 'modern';
 
     private array $stats = [];
 
     public function handle(): int
     {
-        $this->dataDir = database_path('data/modern');
-
-        if (!is_dir($this->dataDir)) {
-            $this->error("数据目录不存在：{$this->dataDir}");
+        $dataset = strtolower((string) $this->option('dataset'));
+        if (!in_array($dataset, ['modern', 'atlas', 'all'], true)) {
+            $this->error('未知数据集：' . $dataset . '（可选 modern/atlas/all）');
             return self::FAILURE;
         }
+        $this->dataset = $dataset;
 
         if ($this->option('validate-only')) {
             $this->runValidation();
             return self::SUCCESS;
         }
 
-        $batch = (string) $this->option('batch');
-        $files = $batch === 'all'
-            ? ['common.json', 'batch-1.json', 'batch-2.json', 'batch-3.json', 'batch-4.json']
-            : ['common.json', "batch-{$batch}.json"];
-
         $dryRun = (bool) $this->option('dry-run');
 
         DB::beginTransaction();
         try {
-            foreach ($files as $file) {
-                $path = $this->dataDir . '/' . $file;
-                if (!is_file($path)) {
-                    $this->warn("跳过不存在的文件：{$file}");
-                    continue;
-                }
-                $payload = json_decode(file_get_contents($path), true);
-                if (!is_array($payload)) {
-                    throw new \RuntimeException("JSON 解析失败：{$file}");
-                }
-                $this->importPayload($payload, $file);
+            if ($dataset === 'modern' || $dataset === 'all') {
+                $this->importModernDataset();
+            }
+            if ($dataset === 'atlas' || $dataset === 'all') {
+                $this->importAtlasDataset();
             }
 
             $this->runValidation();
@@ -103,6 +105,103 @@ class ImportModernHistory extends Command
         return self::SUCCESS;
     }
 
+    /** modern 数据集：原有逻辑（common + batch） */
+    private function importModernDataset(): void
+    {
+        $this->dataDir = database_path('data/modern');
+        if (!is_dir($this->dataDir)) {
+            $this->warn("跳过不存在的目录：{$this->dataDir}");
+            return;
+        }
+        $batch = (string) $this->option('batch');
+        $files = $batch === 'all'
+            ? ['common.json', 'batch-1.json', 'batch-2.json', 'batch-3.json', 'batch-4.json']
+            : ['common.json', "batch-{$batch}.json"];
+        foreach ($files as $file) {
+            $payload = $this->readPayload($this->dataDir, $file);
+            if ($payload !== null) {
+                $this->importPayload($payload, $file);
+            }
+        }
+    }
+
+    /** atlas 数据集：两遍导入（先 common + 所有实体，再事件 + 关系） */
+    private function importAtlasDataset(): void
+    {
+        $this->dataDir = database_path('data/atlas');
+        if (!is_dir($this->dataDir)) {
+            $this->warn("跳过不存在的目录：{$this->dataDir}");
+            return;
+        }
+
+        $only = (string) $this->option('file');
+        if ($only !== '') {
+            $files = [$only];
+        } else {
+            $manifest = $this->readPayload($this->dataDir, '_manifest.json') ?? [];
+            $files = $manifest['files'] ?? [];
+            if (!$files) {
+                $files = array_map('basename', glob($this->dataDir . '/*.json') ?: []);
+            }
+            array_unshift($files, 'common.json');
+        }
+
+        // 第一遍：跨世纪共享字典 + 所有实体（人物/政权/地点/著作）
+        foreach ($files as $file) {
+            $payload = $this->readPayload($this->dataDir, $file);
+            if ($payload === null) {
+                continue;
+            }
+            $this->line("→ [实体] {$file}");
+            $this->importRegions($payload['regions'] ?? []);
+            $this->importPeriods($payload['periods'] ?? []);
+            $this->importSources($payload['sources'] ?? []);
+            $this->importEntities($payload['entities'] ?? []);
+            $this->importPlaces($payload['places'] ?? []);
+            $this->importPeople($payload['people'] ?? []);
+            $this->importWorks($payload['works'] ?? []);
+        }
+        // 政权前后继关系在所有政权写入后再解析
+        foreach ($files as $file) {
+            $payload = $this->readPayload($this->dataDir, $file);
+            if ($payload !== null) {
+                $this->linkEntityRelations($payload['entities'] ?? []);
+            }
+        }
+        // 第二遍：事件（此时所有实体都已就位）
+        foreach ($files as $file) {
+            $payload = $this->readPayload($this->dataDir, $file);
+            if ($payload === null) {
+                continue;
+            }
+            $this->line("→ [事件] {$file}");
+            $this->importEvents($payload['events'] ?? []);
+        }
+        // 第三遍：知识关系（此时所有事件也已就位，端点解析不会因文件顺序而缺失）
+        foreach ($files as $file) {
+            $payload = $this->readPayload($this->dataDir, $file);
+            if ($payload === null) {
+                continue;
+            }
+            $this->line("→ [关系] {$file}");
+            $this->importRelations($payload['relations'] ?? []);
+        }
+    }
+
+    private function readPayload(string $dir, string $file): ?array
+    {
+        $path = rtrim($dir, '/') . '/' . $file;
+        if (!is_file($path)) {
+            $this->warn("跳过不存在的文件：{$file}");
+            return null;
+        }
+        $payload = json_decode(file_get_contents($path), true);
+        if (!is_array($payload)) {
+            throw new \RuntimeException("JSON 解析失败：{$file}");
+        }
+        return $payload;
+    }
+
     private function importPayload(array $payload, string $file): void
     {
         $this->line("→ 导入 {$file}");
@@ -113,6 +212,7 @@ class ImportModernHistory extends Command
         $this->importEntities($payload['entities'] ?? []);
         $this->importPlaces($payload['places'] ?? []);
         $this->importPeople($payload['people'] ?? []);
+        $this->importWorks($payload['works'] ?? []);
         $this->importEvents($payload['events'] ?? []);
         $this->linkEntityRelations($payload['entities'] ?? []);
         $this->importRelations($payload['relations'] ?? []);
@@ -136,7 +236,7 @@ class ImportModernHistory extends Command
                 'latitude' => $row['lat'] ?? null,
                 'longitude' => $row['lng'] ?? null,
                 'sort_order' => $row['sort_order'] ?? 0,
-                'status' => 1,
+                'status' => (int) ($row['status'] ?? 1),
             ])->save();
             $this->maps['region'][$key] = $model->id;
             $this->count('region', $isNew);
@@ -159,7 +259,7 @@ class ImportModernHistory extends Command
                 'end_year' => $row['end_year'],
                 'description' => $row['description'] ?? null,
                 'sort_order' => $row['sort_order'] ?? 0,
-                'status' => 1,
+                'status' => (int) ($row['status'] ?? 1),
             ])->save();
             $this->maps['period'][$key] = $model->id;
             $this->count('period', $isNew);
@@ -180,7 +280,7 @@ class ImportModernHistory extends Command
                     'source_type' => $row['source_type'] ?? 'website',
                     'url' => $row['url'] ?? null,
                     'access_notes' => $row['access_notes'] ?? null,
-                    'status' => 1,
+                    'status' => (int) ($row['status'] ?? 1),
                 ]
             );
             $this->maps['source'][$key] = $model->id;
@@ -208,7 +308,7 @@ class ImportModernHistory extends Command
                 'description' => $row['description'] ?? null,
                 'confidence_level' => $row['confidence_level'] ?? 'verified',
                 'sort_order' => $row['sort_order'] ?? 0,
-                'status' => 1,
+                'status' => (int) ($row['status'] ?? 1),
             ])->save();
             $this->maps['entity'][$key] = $model->id;
             $this->linkSources('political_entity', $model->id, $row['sources'] ?? []);
@@ -262,7 +362,7 @@ class ImportModernHistory extends Command
                 'end_year' => $row['end_year'] ?? null,
                 'time_precision' => $row['time_precision'] ?? 'approximate',
                 'confidence_level' => $row['confidence_level'] ?? 'verified',
-                'status' => 1,
+                'status' => (int) ($row['status'] ?? 1),
             ])->save();
             $this->maps['place'][$key] = $model->id;
             $this->linkSources('place', $model->id, $row['sources'] ?? []);
@@ -300,11 +400,75 @@ class ImportModernHistory extends Command
                 'biography' => $row['biography'] ?? null,
                 'importance' => $row['importance'] ?? 3,
                 'confidence_level' => $row['confidence_level'] ?? 'verified',
-                'status' => 1,
+                'status' => (int) ($row['status'] ?? 1),
             ])->save();
             $this->maps['person'][$key] = $model->id;
             $this->linkSources('person', $model->id, $row['sources'] ?? []);
             $this->count('person', $isNew);
+        }
+    }
+
+    /**
+     * 著作导入。historical_works 表没有 external_id 列，
+     * 通过 external_entity_maps（entity_type=work, external_id=QID/合成键）实现幂等去重。
+     */
+    private function importWorks(array $rows): void
+    {
+        $source = DB::table('data_sources')->where('key', 'wikidata')->first();
+        foreach ($rows as $row) {
+            $key = $row['key'];
+            $mapped = DB::table('external_entity_maps')
+                ->where('entity_type', 'work')
+                ->where('external_id', $key)
+                ->first();
+            $model = $mapped
+                ? HistoricalWork::find($mapped->entity_id)
+                : HistoricalWork::where('title', $row['title'])
+                    ->where('created_year', $row['created_year'] ?? null)
+                    ->first();
+            $isNew = !$model || !$model->exists;
+            $model = $model ?: new HistoricalWork();
+            $model->fill([
+                'title' => $row['title'],
+                'title_en' => $row['title_en'] ?? null,
+                'original_title' => $row['original_title'] ?? null,
+                'work_type' => $row['work_type'] ?? 'book',
+                'period_id' => $this->resolvePeriod($row['period'] ?? null, false),
+                'created_year' => $row['created_year'] ?? null,
+                'creation_start_year' => $row['creation_start_year'] ?? null,
+                'creation_end_year' => $row['creation_end_year'] ?? null,
+                'year_precision' => $row['year_precision'] ?? 'exact',
+                'time_precision' => $row['time_precision'] ?? null,
+                'creator_display' => $row['creator_display'] ?? null,
+                'origin_location' => $row['origin_location'] ?? null,
+                'description' => $row['description'] ?? null,
+                'content' => $row['content'] ?? null,
+                'license' => $row['license'] ?? null,
+                'copyright_status' => $row['copyright_status'] ?? null,
+                'source_url' => $row['source_url'] ?? null,
+                'status' => (int) ($row['status'] ?? 1),
+            ])->save();
+            $this->maps['work'][$key] = $model->id;
+
+            if (!$mapped && $source) {
+                DB::table('external_entity_maps')->updateOrInsert(
+                    ['entity_type' => 'work', 'external_id' => $key],
+                    [
+                        'entity_id' => $model->id,
+                        'data_source_id' => $source->id,
+                        'external_url' => str_starts_with($key, 'wikidata:')
+                            ? 'https://www.wikidata.org/wiki/' . substr($key, 9)
+                            : null,
+                        'match_method' => 'external_id',
+                        'match_confidence' => 1,
+                        'is_primary' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]
+                );
+            }
+            $this->linkSources('work', $model->id, $row['sources'] ?? []);
+            $this->count('work', $isNew);
         }
     }
 
@@ -348,7 +512,7 @@ class ImportModernHistory extends Command
                     'consequence' => $row['consequence'] ?? null,
                     'importance' => $row['importance'] ?? 3,
                     'sort_order' => $row['sort_order'] ?? 0,
-                    'status' => 1,
+                    'status' => (int) ($row['status'] ?? 1),
                 ]
             );
             $this->maps['event'][$key] = $model->id;
@@ -427,7 +591,7 @@ class ImportModernHistory extends Command
                     'end_year' => $row['end_year'] ?? null,
                     'confidence_level' => $row['confidence'] ?? 'probable',
                     'source_note' => $row['source_note'] ?? null,
-                    'status' => 1,
+                    'status' => (int) ($row['status'] ?? 1),
                 ]
             );
             $this->count('relation', $relation->wasRecentlyCreated);
@@ -480,6 +644,7 @@ class ImportModernHistory extends Command
             'place' => $this->resolvePlace($key, false),
             'person' => $this->resolvePerson($key, false),
             'event' => $this->resolveEvent($key, false),
+            'work' => $this->resolveWork($key, false),
             default => null,
         };
     }
@@ -519,6 +684,28 @@ class ImportModernHistory extends Command
         return $this->resolveModel($key, 'source', SourceReference::class, $required);
     }
 
+    private function resolveWork(?string $key, bool $required = true): ?int
+    {
+        if (!$key) {
+            return null;
+        }
+        if (isset($this->maps['work'][$key])) {
+            return $this->maps['work'][$key];
+        }
+        $id = DB::table('external_entity_maps')
+            ->where('entity_type', 'work')
+            ->where('external_id', $key)
+            ->value('entity_id');
+        if ($id) {
+            $this->maps['work'][$key] = (int) $id;
+            return (int) $id;
+        }
+        if ($required) {
+            throw new \RuntimeException("找不到 work:{$key}");
+        }
+        return null;
+    }
+
     private function resolveModel(?string $key, string $type, string $modelClass, bool $required): ?int
     {
         if (!$key) {
@@ -554,8 +741,7 @@ class ImportModernHistory extends Command
         $imported = HistoricalEvent::whereNotNull('external_id');
 
         $checks = [
-            '事件总数（本次导入）' => (clone $imported)->count(),
-            '超出 1800—2026 的事件' => (clone $imported)->where(fn($q) => $q->where('start_year', '<', 1800)->orWhere('start_year', '>', 2026))->count(),
+            '事件总数（有 external_id）' => (clone $imported)->count(),
             '无标题事件' => (clone $imported)->where(fn($q) => $q->whereNull('title')->orWhere('title', ''))->count(),
             '开始晚于结束的事件' => (clone $imported)->whereNotNull('end_year')->whereColumn('end_year', '<', 'start_year')->count(),
             '坐标越界事件' => (clone $imported)->where(fn($q) => $q->where('latitude', '>', 90)->orWhere('latitude', '<', -90)->orWhere('longitude', '>', 180)->orWhere('longitude', '<', -180))->count(),
@@ -606,6 +792,7 @@ class ImportModernHistory extends Command
         $this->line('人物：' . HistoricalPerson::whereNotNull('external_id')->count());
         $this->line('政权：' . PoliticalEntity::whereNotNull('external_id')->count());
         $this->line('地点：' . HistoricalPlace::whereNotNull('external_id')->count());
+        $this->line('著作：' . HistoricalWork::count());
         $this->line('地区：' . Region::whereNotNull('external_id')->count());
         $this->line('来源：' . SourceReference::whereNotNull('external_id')->count());
         $this->line('知识关系：' . KnowledgeRelation::count());

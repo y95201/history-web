@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "batch": "focus-001",
+    "title": "高频重点事件与名人著作补全（第一批）",
+    "description": "数据来源：维基百科中文版公开条目（2026-12-07 检索）。仅补全详情正文、参与人物、交战政权与人物-著作关联，不修改标题、年份等既有字段。",
+    "sources": [
+      "https://zh.wikipedia.org/wiki/第二次世界大战",
+      "https://zh.wikipedia.org/wiki/第一次世界大战",
+      "https://zh.wikipedia.org/wiki/阿尔伯特·爱因斯坦"
+    ],
+    "generated_at": "2026-12-07"
+  },
+
+  "events": [
+    {
+      "key": "ww2_1939",
+      "summary": "1939年至1945年的全球军事冲突，交战双方为同盟国与轴心国，是历史上规模最大的战争，造成约6000万至7500万人死亡。",
+      "detail": "1939年9月1日，德国入侵波兰，二战在欧洲全面爆发；1941年6月德国入侵苏联，12月日本偷袭珍珠港，战争扩展为全球规模。战争形成两大阵营：同盟国以美国、苏联、英国、中国、法国等为核心，轴心国以德国、日本、意大利为首。主要战场涵盖欧洲西线、东线、北非、亚洲与太平洋。1942年中途岛海战与斯大林格勒战役成为转折，1944年诺曼底登陆开辟欧洲第二战场。1945年5月8日德国投降，8月15日日本宣布投降，9月2日正式签署投降书。战争造成约6000万至7500万人死亡，上千万人死于屠杀、饥荒与种族灭绝。战后成立联合国，德日战犯接受审判，欧洲格局与殖民体系被彻底重塑。",
+      "belligerents": [
+        { "entity": "nazi_germany", "side": "轴心国", "role": "主要交战国" },
+        { "entity": "empire_of_japan", "side": "轴心国", "role": "主要交战国" },
+        { "entity": "kingdom_of_italy", "side": "轴心国", "role": "主要交战国" },
+        { "entity": "usa", "side": "同盟国", "role": "主要交战国" },
+        { "entity": "soviet_union", "side": "同盟国", "role": "主要交战国" },
+        { "entity": "republic_of_china", "side": "同盟国", "role": "主要交战国" },
+        { "entity": "france_third_republic", "side": "同盟国", "role": "主要交战国" }
+      ],
+      "people": [
+        { "key": "hitler", "side": "轴心国", "role": "德国元首" },
+        { "key": "mussolini", "side": "轴心国", "role": "意大利首相" },
+        { "key": "hirohito", "side": "轴心国", "role": "日本天皇" },
+        { "key": "fdr", "side": "同盟国", "role": "美国总统" },
+        { "key": "stalin", "side": "同盟国", "role": "苏联最高领导人" },
+        { "key": "churchill", "side": "同盟国", "role": "英国首相" },
+        { "key": "chiang", "side": "同盟国", "role": "中国战区最高统帅" }
+      ]
+    },
+    {
+      "key": "ww1_1914",
+      "summary": "1914年至1918年的全球军事冲突，协约国与同盟国两大阵营交战，造成约1000万军人死亡、2000万人受伤，导致四个帝国解体。",
+      "detail": "战争源于德国崛起、巴尔干局势紧张与欧洲列强竞争。1914年6月28日，奥匈帝国皇储斐迪南大公在萨拉热窝遇刺，成为导火索；7月28日奥匈对塞尔维亚宣战，连锁反应使欧洲列强相继参战。协约国以法国、英国、俄罗斯帝国、意大利、美国为核心，同盟国以德意志帝国、奥匈帝国、奥斯曼帝国、保加利亚为核心。西线陷入长期堑壕战，1916年凡尔登战役与索姆河战役伤亡惨重。1917年美国参战，俄国爆发十月革命退出战争。1918年11月11日德国签署停战协定。战争造成军人死亡约1000万、受伤约2000万，另有数百万平民死于种族灭绝、饥荒与流感。德意志、俄罗斯、奥匈、奥斯曼四大帝国解体，战后凡尔赛体系建立，但未能化解矛盾，为二战埋下伏笔。",
+      "belligerents": [
+        { "entity": "german_empire", "side": "同盟国", "role": "主要交战国" },
+        { "entity": "austria_hungary", "side": "同盟国", "role": "主要交战国" },
+        { "entity": "ottoman_empire", "side": "同盟国", "role": "主要交战国" },
+        { "entity": "france_third_republic", "side": "协约国", "role": "主要交战国" },
+        { "entity": "usa", "side": "协约国", "role": "1917年参战" },
+        { "entity": "empire_of_japan", "side": "协约国", "role": "参战国" },
+        { "entity": "republic_of_china", "side": "协约国", "role": "1917年参战" }
+      ],
+      "people": [
+        { "key": "churchill", "side": "协约国", "role": "英国海军大臣" }
+      ]
+    },
+    {
+      "key": "wikidata:Q362",
+      "summary": "1939年至1945年的全球军事冲突，交战双方为同盟国与轴心国，是历史上规模最大的战争，造成约6000万至7500万人死亡。",
+      "detail": "1939年9月1日，德国入侵波兰，二战在欧洲全面爆发；1941年6月德国入侵苏联，12月日本偷袭珍珠港，战争扩展为全球规模。战争形成两大阵营：同盟国以美国、苏联、英国、中国、法国等为核心，轴心国以德国、日本、意大利为首。1942年中途岛海战与斯大林格勒战役成为转折，1944年诺曼底登陆开辟欧洲第二战场。1945年5月8日德国投降，8月15日日本宣布投降，9月2日正式签署投降书。战争造成约6000万至7500万人死亡，战后成立联合国，德日战犯接受审判。",
+      "belligerents": [],
+      "people": []
+    }
+  ],
+
+  "person_works": [
+    { "person": "einstein", "work_title": "狭义与广义相对论浅说", "created_year": 1916, "work_type": "book", "description": "爱因斯坦撰写的相对论普及著作，分为狭义相对论与广义相对论两部分。", "source": "维基百科/商务印书馆书目" },
+    { "person": "einstein", "work_title": "物理学的进化", "created_year": 1938, "work_type": "book", "description": "爱因斯坦与英费尔德合著的科普名著，讲述物理学从伽利略、牛顿到相对论与量子理论的发展历程。", "source": "维基百科/微信读书书目" },
+    { "person": "einstein", "work_title": "我的世界观", "created_year": 1931, "work_type": "book", "description": "爱因斯坦关于科学、社会、宗教与和平主义的自述文集。", "source": "维基百科/百度百科" },
+    { "person": "napoleon", "work_title": "拿破仑法典", "created_year": 1804, "work_type": "legal_code", "description": "拿破仑主持编纂的法国民法典，确立法律面前人人平等原则，对大陆法系影响深远。", "source": "维基百科" },
+    { "person": 1, "work_title": "《论语》", "created_year": -400 },
+    { "person": 4, "work_title": "《理想国》", "created_year": -375 },
+    { "person": 19, "work_title": "《将进酒》", "created_year": 752 }
+  ]
+}
