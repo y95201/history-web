@@ -32,6 +32,7 @@ class PublishWikidataDrafts extends Command
             'events' => ['historical_events', 'start_year'],
             'people' => ['historical_people', 'birth_year'],
             'polities' => ['political_entities', 'start_year'],
+            'works' => ['historical_works', 'created_year'],
             default => [null, null],
         };
 
@@ -44,8 +45,14 @@ class PublishWikidataDrafts extends Command
         $query = DB::table($table)
             ->whereNull('deleted_at')
             ->where('status', 0)
-            ->where('external_id', 'like', 'wikidata:%')
             ->whereBetween($yearColumn, [$from, $to]);
+
+        if ($dataset === 'works') {
+            // 作品表没有 external_id 列，用跨源映射表识别 Wikidata 来源
+            $query->whereIn('id', DB::table('external_entity_maps')->where('entity_type', 'work')->select('entity_id'));
+        } else {
+            $query->where('external_id', 'like', 'wikidata:%');
+        }
 
         if ($requireCoords && $table === 'historical_events') {
             $query->whereNotNull('latitude')->whereNotNull('longitude');
