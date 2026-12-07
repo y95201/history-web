@@ -160,9 +160,13 @@ class EnrichFocusData extends Command
     private function importPersonWorks(array $rows): void
     {
         foreach ($rows as $row) {
-            $person = is_int($row['person'] ?? null)
-                ? HistoricalPerson::find($row['person'])
-                : HistoricalPerson::where('external_id', $row['person'] ?? '')->first();
+            $personRef = $row['person'] ?? null;
+            if (is_int($personRef)) {
+                $person = HistoricalPerson::find($personRef);
+            } else {
+                $person = HistoricalPerson::where('external_id', $personRef ?? '')->first()
+                    ?: HistoricalPerson::where('name', $personRef ?? '')->first();
+            }
             if (!$person) {
                 $this->stats['skipped']++;
                 continue;

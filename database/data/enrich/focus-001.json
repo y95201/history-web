@@ -66,8 +66,8 @@
     { "person": "einstein", "work_title": "物理学的进化", "created_year": 1938, "work_type": "book", "description": "爱因斯坦与英费尔德合著的科普名著，讲述物理学从伽利略、牛顿到相对论与量子理论的发展历程。", "source": "维基百科/微信读书书目" },
     { "person": "einstein", "work_title": "我的世界观", "created_year": 1931, "work_type": "book", "description": "爱因斯坦关于科学、社会、宗教与和平主义的自述文集。", "source": "维基百科/百度百科" },
     { "person": "napoleon", "work_title": "拿破仑法典", "created_year": 1804, "work_type": "legal_code", "description": "拿破仑主持编纂的法国民法典，确立法律面前人人平等原则，对大陆法系影响深远。", "source": "维基百科" },
-    { "person": 1, "work_title": "《论语》", "created_year": -400 },
-    { "person": 4, "work_title": "《理想国》", "created_year": -375 },
-    { "person": 19, "work_title": "《将进酒》", "created_year": 752 }
+    { "person": "孔子", "work_title": "《论语》", "created_year": -400 },
+    { "person": "柏拉图", "work_title": "《理想国》", "created_year": -375 },
+    { "person": "李白", "work_title": "《将进酒》", "created_year": 752 }
   ]
 }
