@@ -2,60 +2,69 @@
 
 namespace App\Admin\Controllers;
 
-use App\Admin\Services\MergeCandidateService;
+use App\Services\Admin\MergeCandidateService;
 use Slowlyo\OwlAdmin\Controllers\AdminController;
 
 /**
+ * 待合并实体
+ *
  * @property MergeCandidateService $service
  */
 class MergeCandidateController extends AdminController
 {
-    protected string $serviceName = MergeCandidateService::class;
+	protected string $serviceName = MergeCandidateService::class;
 
-    public function list()
-    {
-        $crud = $this->baseCRUD()
-            ->headerToolbar($this->baseHeaderToolBar())
-            ->filter($this->baseFilter()->body([
-                amis()->SelectControl('entity_type', '实体类型')->clearable()->options([
-                    ['label' => '人物', 'value' => 'person'],
-                ]),
-                amis()->SelectControl('status', '状态')->clearable()->options([
-                    ['label' => '待审核', 'value' => 'pending'],
-                    ['label' => '已合并', 'value' => 'merged'],
-                    ['label' => '已拒绝', 'value' => 'rejected'],
-                ]),
-            ]))
-            ->columns([
-                amis()->TableColumn('id', 'ID')->sortable(),
-                amis()->TableColumn('entity_type', '实体类型'),
-                amis()->TableColumn('primary_entity_id', '主实体 ID'),
-                amis()->TableColumn('candidate_entity_id', '候选实体 ID'),
-                amis()->TableColumn('score', '相似度'),
-                amis()->TableColumn('reason', '依据'),
-                amis()->TableColumn('status', '状态')->type('mapping')->map([
-                    'pending' => '待审核', 'merged' => '已合并', 'rejected' => '已拒绝',
-                ]),
-                $this->rowActions([$this->rowEditButton(), $this->rowShowButton()]),
-            ]);
+	public function list()
+	{
+		$crud = $this->baseCRUD()
+			->filterTogglable(false)
+			->headerToolbar([
+				$this->createButton('dialog'),
+				...$this->baseHeaderToolBar()
+			])
+			->columns([
+				amis()->TableColumn('id', 'ID')->sortable(),
+				amis()->TableColumn('candidate_entity_id', 'CandidateEntityId'),
+				amis()->TableColumn('entity_type', 'EntityType'),
+				amis()->TableColumn('primary_entity_id', 'PrimaryEntityId'),
+				amis()->TableColumn('reason', 'Reason'),
+				amis()->TableColumn('reviewed_at', 'ReviewedAt'),
+				amis()->TableColumn('score', 'Score'),
+				amis()->TableColumn('status', 'pending/merged/rejected'),
+				amis()->TableColumn('created_at', admin_trans('admin.created_at'))->type('datetime')->sortable(),
+				amis()->TableColumn('updated_at', admin_trans('admin.updated_at'))->type('datetime')->sortable(),
+				$this->rowActions('dialog')
+			]);
 
-        return $this->baseList($crud);
-    }
+		return $this->baseList($crud);
+	}
 
-    public function form()
-    {
-        return $this->baseForm()->body([
-            amis()->SelectControl('status', '审核结果')->options([
-                ['label' => '待审核', 'value' => 'pending'],
-                ['label' => '已合并', 'value' => 'merged'],
-                ['label' => '已拒绝', 'value' => 'rejected'],
-            ])->required(),
-            amis()->TextareaControl('reason', '审核备注')->rows(3),
-        ]);
-    }
+	public function form($isEdit = false)
+	{
+		return $this->baseForm()->body([
+			amis()->TextControl('candidate_entity_id', 'CandidateEntityId'),
+			amis()->TextControl('entity_type', 'EntityType'),
+			amis()->TextControl('primary_entity_id', 'PrimaryEntityId'),
+			amis()->TextControl('reason', 'Reason'),
+			amis()->TextControl('reviewed_at', 'ReviewedAt'),
+			amis()->TextControl('score', 'Score'),
+			amis()->TextControl('status', 'pending/merged/rejected'),
+		]);
+	}
 
-    public function detail()
-    {
-        return $this->baseDetail()->body([]);
-    }
+	public function detail()
+	{
+		return $this->baseDetail()->body([
+			amis()->TextControl('id', 'ID')->static(),
+			amis()->TextControl('candidate_entity_id', 'CandidateEntityId')->static(),
+			amis()->TextControl('entity_type', 'EntityType')->static(),
+			amis()->TextControl('primary_entity_id', 'PrimaryEntityId')->static(),
+			amis()->TextControl('reason', 'Reason')->static(),
+			amis()->TextControl('reviewed_at', 'ReviewedAt')->static(),
+			amis()->TextControl('score', 'Score')->static(),
+			amis()->TextControl('status', 'pending/merged/rejected')->static(),
+			amis()->TextControl('created_at', admin_trans('admin.created_at'))->static(),
+			amis()->TextControl('updated_at', admin_trans('admin.updated_at'))->static(),
+		]);
+	}
 }

@@ -2,48 +2,72 @@
 
 namespace App\Admin\Controllers;
 
-use App\Admin\Services\ImportRunService;
+use App\Services\Admin\ImportRunService;
 use Slowlyo\OwlAdmin\Controllers\AdminController;
 
 /**
+ * 导入运行日志
+ *
  * @property ImportRunService $service
  */
 class ImportRunController extends AdminController
 {
-    protected string $serviceName = ImportRunService::class;
+	protected string $serviceName = ImportRunService::class;
 
-    public function list()
-    {
-        $crud = $this->baseCRUD()
-            ->headerToolbar($this->baseHeaderToolBar())
-            ->filter($this->baseFilter()->body([
-                amis()->TextControl('command', '命令')->clearable(),
-                amis()->SelectControl('status', '状态')->clearable()->options([
-                    ['label' => '运行中', 'value' => 'running'],
-                    ['label' => '成功', 'value' => 'success'],
-                    ['label' => '部分失败', 'value' => 'partial'],
-                    ['label' => '失败', 'value' => 'failed'],
-                ]),
-            ]))
-            ->columns([
-                amis()->TableColumn('id', 'ID')->sortable(),
-                amis()->TableColumn('dataSource.name', '数据源'),
-                amis()->TableColumn('command', '命令'),
-                amis()->TableColumn('status', '状态')->type('mapping')->map([
-                    'running' => '运行中', 'success' => '成功', 'partial' => '部分失败', 'failed' => '失败',
-                ]),
-                amis()->TableColumn('started_at', '开始时间'),
-                amis()->TableColumn('finished_at', '结束时间'),
-                amis()->TableColumn('stats', '统计')->type('json'),
-                amis()->TableColumn('error_message', '错误')->type('tpl')->tpl('<span class="text-danger">${error_message}</span>'),
-                $this->rowActions([$this->rowShowButton()]),
-            ]);
+	public function list()
+	{
+		$crud = $this->baseCRUD()
+			->filterTogglable(false)
+			->headerToolbar([
+				$this->createButton('dialog'),
+				...$this->baseHeaderToolBar()
+			])
+			->columns([
+				amis()->TableColumn('id', 'ID')->sortable(),
+				amis()->TableColumn('command', 'Command'),
+				amis()->TableColumn('data_source_id', 'DataSourceId'),
+				amis()->TableColumn('error_message', 'ErrorMessage'),
+				amis()->TableColumn('finished_at', 'FinishedAt'),
+				amis()->TableColumn('started_at', 'StartedAt'),
+				amis()->TableColumn('stats', 'Stats'),
+				amis()->TableColumn('status', 'running/success/failed/partial'),
+				amis()->TableColumn('triggered_by', 'TriggeredBy'),
+				amis()->TableColumn('created_at', admin_trans('admin.created_at'))->type('datetime')->sortable(),
+				amis()->TableColumn('updated_at', admin_trans('admin.updated_at'))->type('datetime')->sortable(),
+				$this->rowActions('dialog')
+			]);
 
-        return $this->baseList($crud);
-    }
+		return $this->baseList($crud);
+	}
 
-    public function detail()
-    {
-        return $this->baseDetail()->body([]);
-    }
+	public function form($isEdit = false)
+	{
+		return $this->baseForm()->body([
+			amis()->TextControl('command', 'Command'),
+			amis()->TextControl('data_source_id', 'DataSourceId'),
+			amis()->TextControl('error_message', 'ErrorMessage'),
+			amis()->TextControl('finished_at', 'FinishedAt'),
+			amis()->TextControl('started_at', 'StartedAt'),
+			amis()->TextControl('stats', 'Stats'),
+			amis()->TextControl('status', 'running/success/failed/partial'),
+			amis()->TextControl('triggered_by', 'TriggeredBy'),
+		]);
+	}
+
+	public function detail()
+	{
+		return $this->baseDetail()->body([
+			amis()->TextControl('id', 'ID')->static(),
+			amis()->TextControl('command', 'Command')->static(),
+			amis()->TextControl('data_source_id', 'DataSourceId')->static(),
+			amis()->TextControl('error_message', 'ErrorMessage')->static(),
+			amis()->TextControl('finished_at', 'FinishedAt')->static(),
+			amis()->TextControl('started_at', 'StartedAt')->static(),
+			amis()->TextControl('stats', 'Stats')->static(),
+			amis()->TextControl('status', 'running/success/failed/partial')->static(),
+			amis()->TextControl('triggered_by', 'TriggeredBy')->static(),
+			amis()->TextControl('created_at', admin_trans('admin.created_at'))->static(),
+			amis()->TextControl('updated_at', admin_trans('admin.updated_at'))->static(),
+		]);
+	}
 }

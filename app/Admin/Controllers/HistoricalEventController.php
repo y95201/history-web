@@ -2,115 +2,135 @@
 
 namespace App\Admin\Controllers;
 
-use App\Admin\Services\HistoricalEventService;
-use App\Models\History\HistoricalPeriod;
-use App\Models\History\PoliticalEntity;
+use App\Services\Admin\HistoricalEventService;
 use Slowlyo\OwlAdmin\Controllers\AdminController;
 
 /**
+ * 历史事件
+ *
  * @property HistoricalEventService $service
  */
 class HistoricalEventController extends AdminController
 {
-    protected string $serviceName = HistoricalEventService::class;
+	protected string $serviceName = HistoricalEventService::class;
 
-    public function list()
-    {
-        $periods = HistoricalPeriod::query()->active()->pluck('name', 'id')->toArray();
+	public function list()
+	{
+		$crud = $this->baseCRUD()
+			->filterTogglable(false)
+			->headerToolbar([
+				$this->createButton('dialog'),
+				...$this->baseHeaderToolBar()
+			])
+			->columns([
+				amis()->TableColumn('id', 'ID')->sortable(),
+				amis()->TableColumn('background', '历史背景'),
+				amis()->TableColumn('confidence_level', 'verified/probable/disputed/uncertain'),
+				amis()->TableColumn('consequence', '历史影响'),
+				amis()->TableColumn('controversy_note', '历史争议说明'),
+				amis()->TableColumn('date_controversy', '时间争议说明'),
+				amis()->TableColumn('detail', '详细内容'),
+				amis()->TableColumn('end_day', 'EndDay')->sortable(),
+				amis()->TableColumn('end_month', 'EndMonth')->sortable(),
+				amis()->TableColumn('end_year', 'EndYear')->sortable(),
+				amis()->TableColumn('event_type', 'politics/war/colonial_independence/international/economy/science/society_culture/disaster_health'),
+				amis()->TableColumn('external_id', '稳定导入键'),
+				amis()->TableColumn('importance', '重要性 1-5'),
+				amis()->TableColumn('is_representative_location', '坐标是否为代表性位置'),
+				amis()->TableColumn('latitude', 'Latitude'),
+				amis()->TableColumn('location_name', '发生地点名称'),
+				amis()->TableColumn('longitude', 'Longitude'),
+				amis()->TableColumn('period_id', 'PeriodId'),
+				amis()->TableColumn('place_id', '关联历史地点（无外键约束以避免循环依赖）'),
+				amis()->TableColumn('political_entity_id', 'PoliticalEntityId'),
+				amis()->TableColumn('sort_order', 'SortOrder'),
+				amis()->TableColumn('start_day', '开始日 1-31')->sortable(),
+				amis()->TableColumn('start_month', '开始月份 1-12')->sortable(),
+				amis()->TableColumn('start_year', '开始年份（负数=公元前）')->sortable(),
+				amis()->TableColumn('status', 'Status'),
+				amis()->TableColumn('summary', '事件简介'),
+				amis()->TableColumn('title', '事件标题'),
+				amis()->TableColumn('title_en', 'TitleEn'),
+				amis()->TableColumn('view_count', 'ViewCount')->sortable(),
+				amis()->TableColumn('year_precision', '时间精度：exact/decade/century/approximate/unknown'),
+				amis()->TableColumn('created_at', admin_trans('admin.created_at'))->type('datetime')->sortable(),
+				amis()->TableColumn('updated_at', admin_trans('admin.updated_at'))->type('datetime')->sortable(),
+				$this->rowActions('dialog')
+			]);
 
-        $crud = $this->baseCRUD()
-            ->headerToolbar([
-                $this->createButton(),
-                ...$this->baseHeaderToolBar(),
-            ])
-            ->filter($this->baseFilter()->body([
-                amis()->TextControl('title', '事件标题')->clearable(),
-                amis()->NumberControl('start_year', '开始年份'),
-                amis()->SelectControl('period_id', '历史时期')->clearable()->options($periods),
-            ]))
-            ->columns([
-                amis()->TableColumn('id', 'ID')->sortable(),
-                amis()->TableColumn('title', '事件标题')->width(200),
-                amis()->TableColumn('period.name', '历史时期'),
-                amis()->TableColumn('start_year', '开始年份')->sortable(),
-                amis()->TableColumn('end_year', '结束年份'),
-                amis()->TableColumn('location_name', '地点'),
-                amis()->TableColumn('summary', '简介')->type('tpl')->tpl('${summary | raw}')->width(250),
-                amis()->TableColumn('importance', '重要性')->type('mapping')->map([1=>'一般',2=>'次要',3=>'重要',4=>'重大',5=>'关键']),
-                amis()->TableColumn('status', '状态')->type('mapping')->map(['0' => '下线', '1' => '发布']),
-                $this->rowActions([
-                    $this->rowEditButton(),
-                    $this->rowDeleteButton(),
-                ]),
-            ]);
+		return $this->baseList($crud);
+	}
 
-        return $this->baseList($crud);
-    }
+	public function form($isEdit = false)
+	{
+		return $this->baseForm()->body([
+			amis()->TextControl('background', '历史背景'),
+			amis()->TextControl('confidence_level', 'verified/probable/disputed/uncertain'),
+			amis()->TextControl('consequence', '历史影响'),
+			amis()->TextControl('controversy_note', '历史争议说明'),
+			amis()->TextControl('date_controversy', '时间争议说明'),
+			amis()->TextControl('detail', '详细内容'),
+			amis()->TextControl('end_day', 'EndDay'),
+			amis()->TextControl('end_month', 'EndMonth'),
+			amis()->TextControl('end_year', 'EndYear'),
+			amis()->TextControl('event_type', 'politics/war/colonial_independence/international/economy/science/society_culture/disaster_health'),
+			amis()->TextControl('external_id', '稳定导入键'),
+			amis()->TextControl('importance', '重要性 1-5'),
+			amis()->TextControl('is_representative_location', '坐标是否为代表性位置'),
+			amis()->TextControl('latitude', 'Latitude'),
+			amis()->TextControl('location_name', '发生地点名称'),
+			amis()->TextControl('longitude', 'Longitude'),
+			amis()->TextControl('period_id', 'PeriodId'),
+			amis()->TextControl('place_id', '关联历史地点（无外键约束以避免循环依赖）'),
+			amis()->TextControl('political_entity_id', 'PoliticalEntityId'),
+			amis()->TextControl('sort_order', 'SortOrder'),
+			amis()->TextControl('start_day', '开始日 1-31'),
+			amis()->TextControl('start_month', '开始月份 1-12'),
+			amis()->TextControl('start_year', '开始年份（负数=公元前）'),
+			amis()->TextControl('status', 'Status'),
+			amis()->TextControl('summary', '事件简介'),
+			amis()->TextControl('title', '事件标题'),
+			amis()->TextControl('title_en', 'TitleEn'),
+			amis()->TextControl('view_count', 'ViewCount'),
+			amis()->TextControl('year_precision', '时间精度：exact/decade/century/approximate/unknown'),
+		]);
+	}
 
-    public function form()
-    {
-        $periods = HistoricalPeriod::query()->active()->pluck('name', 'id')->toArray();
-        $entities = PoliticalEntity::query()->pluck('name', 'id')->toArray();
-
-        return $this->baseForm()->body([
-            amis()->Group()->body([
-                amis()->TextControl('title', '事件标题')->required(),
-                amis()->TextControl('title_en', '英文标题'),
-            ]),
-
-            amis()->Group()->body([
-                amis()->SelectControl('period_id', '历史时期')->options($periods),
-                amis()->SelectControl('political_entity_id', '所属政权')->options($entities),
-            ]),
-
-            amis()->Group()->body([
-                amis()->NumberControl('start_year', '开始年份（负数=公元前）')->required(),
-                amis()->NumberControl('start_month', '开始月份')->min(1)->max(12),
-                amis()->NumberControl('start_day', '开始日')->min(1)->max(31),
-            ]),
-            amis()->Group()->body([
-                amis()->NumberControl('end_year', '结束年份'),
-                amis()->NumberControl('end_month', '结束月份')->min(1)->max(12),
-                amis()->NumberControl('end_day', '结束日')->min(1)->max(31),
-            ]),
-            amis()->SelectControl('year_precision', '时间精度')->options([
-                ['label' => '精确', 'value' => 'exact'],
-                ['label' => '约略', 'value' => 'approximate'],
-                ['label' => '年代', 'value' => 'decade'],
-                ['label' => '世纪', 'value' => 'century'],
-                ['label' => '未知', 'value' => 'unknown'],
-            ])->value('year'),
-
-            amis()->Group()->body([
-                amis()->TextControl('location_name', '发生地点名称'),
-                amis()->NumberControl('latitude', '纬度'),
-                amis()->NumberControl('longitude', '经度'),
-            ]),
-
-            amis()->TextareaControl('summary', '事件简介')->rows(3),
-            amis()->RichTextControl('detail', '详细内容'),
-            amis()->RichTextControl('background', '历史背景'),
-            amis()->RichTextControl('consequence', '历史影响'),
-            amis()->TextareaControl('date_controversy', '时间争议说明')->rows(2),
-
-            amis()->Group()->body([
-                amis()->SelectControl('importance', '重要性')->options([
-                    ['label' => '一般', 'value' => 1],
-                    ['label' => '次要', 'value' => 2],
-                    ['label' => '重要', 'value' => 3],
-                    ['label' => '重大', 'value' => 4],
-                    ['label' => '关键', 'value' => 5],
-                ])->value(3),
-                amis()->SelectControl('status', '状态')->options([
-                    ['label' => '发布', 'value' => 1],
-                    ['label' => '下线', 'value' => 0],
-                ])->value(1),
-            ]),
-        ]);
-    }
-
-    public function detail()
-    {
-        return $this->baseDetail()->body([]);
-    }
+	public function detail()
+	{
+		return $this->baseDetail()->body([
+			amis()->TextControl('id', 'ID')->static(),
+			amis()->TextControl('background', '历史背景')->static(),
+			amis()->TextControl('confidence_level', 'verified/probable/disputed/uncertain')->static(),
+			amis()->TextControl('consequence', '历史影响')->static(),
+			amis()->TextControl('controversy_note', '历史争议说明')->static(),
+			amis()->TextControl('date_controversy', '时间争议说明')->static(),
+			amis()->TextControl('detail', '详细内容')->static(),
+			amis()->TextControl('end_day', 'EndDay')->static(),
+			amis()->TextControl('end_month', 'EndMonth')->static(),
+			amis()->TextControl('end_year', 'EndYear')->static(),
+			amis()->TextControl('event_type', 'politics/war/colonial_independence/international/economy/science/society_culture/disaster_health')->static(),
+			amis()->TextControl('external_id', '稳定导入键')->static(),
+			amis()->TextControl('importance', '重要性 1-5')->static(),
+			amis()->TextControl('is_representative_location', '坐标是否为代表性位置')->static(),
+			amis()->TextControl('latitude', 'Latitude')->static(),
+			amis()->TextControl('location_name', '发生地点名称')->static(),
+			amis()->TextControl('longitude', 'Longitude')->static(),
+			amis()->TextControl('period_id', 'PeriodId')->static(),
+			amis()->TextControl('place_id', '关联历史地点（无外键约束以避免循环依赖）')->static(),
+			amis()->TextControl('political_entity_id', 'PoliticalEntityId')->static(),
+			amis()->TextControl('sort_order', 'SortOrder')->static(),
+			amis()->TextControl('start_day', '开始日 1-31')->static(),
+			amis()->TextControl('start_month', '开始月份 1-12')->static(),
+			amis()->TextControl('start_year', '开始年份（负数=公元前）')->static(),
+			amis()->TextControl('status', 'Status')->static(),
+			amis()->TextControl('summary', '事件简介')->static(),
+			amis()->TextControl('title', '事件标题')->static(),
+			amis()->TextControl('title_en', 'TitleEn')->static(),
+			amis()->TextControl('view_count', 'ViewCount')->static(),
+			amis()->TextControl('year_precision', '时间精度：exact/decade/century/approximate/unknown')->static(),
+			amis()->TextControl('created_at', admin_trans('admin.created_at'))->static(),
+			amis()->TextControl('updated_at', admin_trans('admin.updated_at'))->static(),
+		]);
+	}
 }

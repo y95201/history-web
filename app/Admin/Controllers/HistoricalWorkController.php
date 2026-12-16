@@ -2,94 +2,117 @@
 
 namespace App\Admin\Controllers;
 
-use App\Admin\Services\HistoricalWorkService;
-use App\Models\History\Civilization;
+use App\Services\Admin\HistoricalWorkService;
 use Slowlyo\OwlAdmin\Controllers\AdminController;
 
 /**
+ * 历史作品
+ *
  * @property HistoricalWorkService $service
  */
 class HistoricalWorkController extends AdminController
 {
-    protected string $serviceName = HistoricalWorkService::class;
+	protected string $serviceName = HistoricalWorkService::class;
 
-    public function list()
-    {
-        $crud = $this->baseCRUD()
-            ->headerToolbar([
-                $this->createButton(),
-                ...$this->baseHeaderToolBar(),
-            ])
-            ->filter($this->baseFilter()->body([
-                amis()->TextControl('title', '标题')->clearable(),
-            ]))
-            ->columns([
-                amis()->TableColumn('id', 'ID')->sortable(),
-                amis()->TableColumn('title', '作品名称'),
-                amis()->TableColumn('work_type', '类型'),
-                amis()->TableColumn('creator_display', '创作者'),
-                amis()->TableColumn('created_year', '创作年份'),
-                amis()->TableColumn('civilization.name', '所属文明'),
-                amis()->TableColumn('status', '状态')->type('mapping')->map(['0' => '下线', '1' => '发布']),
-                $this->rowActions([
-                    $this->rowEditButton(),
-                    $this->rowDeleteButton(),
-                ]),
-            ]);
+	public function list()
+	{
+		$crud = $this->baseCRUD()
+			->filterTogglable(false)
+			->headerToolbar([
+				$this->createButton('dialog'),
+				...$this->baseHeaderToolBar()
+			])
+			->columns([
+				amis()->TableColumn('id', 'ID')->sortable(),
+				amis()->TableColumn('alternative_titles', 'AlternativeTitles'),
+				amis()->TableColumn('civilization_id', 'CivilizationId'),
+				amis()->TableColumn('content', '作品内容/歌词/剧情等'),
+				amis()->TableColumn('copyright_status', 'public_domain/copyrighted/unknown'),
+				amis()->TableColumn('created_year', 'CreatedYear')->sortable(),
+				amis()->TableColumn('creation_end_year', 'CreationEndYear')->sortable(),
+				amis()->TableColumn('creation_start_year', 'CreationStartYear')->sortable(),
+				amis()->TableColumn('creator_display', '创作者显示名（冗余字段）'),
+				amis()->TableColumn('description', 'Description'),
+				amis()->TableColumn('license', '授权类型：公有领域/CC BY 等'),
+				amis()->TableColumn('media_asset_id', 'MediaAssetId'),
+				amis()->TableColumn('origin_location', 'OriginLocation'),
+				amis()->TableColumn('original_title', 'OriginalTitle'),
+				amis()->TableColumn('period_id', 'PeriodId'),
+				amis()->TableColumn('source_reference_id', 'SourceReferenceId'),
+				amis()->TableColumn('source_url', 'SourceUrl'),
+				amis()->TableColumn('status', 'Status'),
+				amis()->TableColumn('time_precision', 'TimePrecision'),
+				amis()->TableColumn('title', 'Title'),
+				amis()->TableColumn('title_en', 'TitleEn'),
+				amis()->TableColumn('view_count', 'ViewCount')->sortable(),
+				amis()->TableColumn('work_type', '类型：书籍/绘画/雕塑/建筑/音乐/电影等'),
+				amis()->TableColumn('year_precision', 'YearPrecision'),
+				amis()->TableColumn('created_at', admin_trans('admin.created_at'))->type('datetime')->sortable(),
+				amis()->TableColumn('updated_at', admin_trans('admin.updated_at'))->type('datetime')->sortable(),
+				$this->rowActions('dialog')
+			]);
 
-        return $this->baseList($crud);
-    }
+		return $this->baseList($crud);
+	}
 
-    public function form()
-    {
-        $civilizations = Civilization::query()->pluck('name', 'id')->toArray();
+	public function form($isEdit = false)
+	{
+		return $this->baseForm()->body([
+			amis()->TextControl('alternative_titles', 'AlternativeTitles'),
+			amis()->TextControl('civilization_id', 'CivilizationId'),
+			amis()->TextControl('content', '作品内容/歌词/剧情等'),
+			amis()->TextControl('copyright_status', 'public_domain/copyrighted/unknown'),
+			amis()->TextControl('created_year', 'CreatedYear'),
+			amis()->TextControl('creation_end_year', 'CreationEndYear'),
+			amis()->TextControl('creation_start_year', 'CreationStartYear'),
+			amis()->TextControl('creator_display', '创作者显示名（冗余字段）'),
+			amis()->TextControl('description', 'Description'),
+			amis()->TextControl('license', '授权类型：公有领域/CC BY 等'),
+			amis()->TextControl('media_asset_id', 'MediaAssetId'),
+			amis()->TextControl('origin_location', 'OriginLocation'),
+			amis()->TextControl('original_title', 'OriginalTitle'),
+			amis()->TextControl('period_id', 'PeriodId'),
+			amis()->TextControl('source_reference_id', 'SourceReferenceId'),
+			amis()->TextControl('source_url', 'SourceUrl'),
+			amis()->TextControl('status', 'Status'),
+			amis()->TextControl('time_precision', 'TimePrecision'),
+			amis()->TextControl('title', 'Title'),
+			amis()->TextControl('title_en', 'TitleEn'),
+			amis()->TextControl('view_count', 'ViewCount'),
+			amis()->TextControl('work_type', '类型：书籍/绘画/雕塑/建筑/音乐/电影等'),
+			amis()->TextControl('year_precision', 'YearPrecision'),
+		]);
+	}
 
-        return $this->baseForm()->body([
-            amis()->Group()->body([
-                amis()->TextControl('title', '作品名称')->required(),
-                amis()->TextControl('title_en', '外文名称'),
-            ]),
-            amis()->TextControl('original_title', '原始名称'),
-            amis()->TextControl('alternative_titles', '其他译名（逗号分隔）'),
-            amis()->SelectControl('work_type', '作品类型')->options([
-                ['label' => '书籍', 'value' => 'book'],
-                ['label' => '绘画', 'value' => 'painting'],
-                ['label' => '雕塑', 'value' => 'sculpture'],
-                ['label' => '建筑', 'value' => 'architecture'],
-                ['label' => '音乐', 'value' => 'music'],
-                ['label' => '诗歌', 'value' => 'poetry'],
-                ['label' => '文物', 'value' => 'artifact'],
-                ['label' => '其他', 'value' => 'other'],
-            ])->value('other'),
-
-            amis()->Group()->body([
-                amis()->NumberControl('creation_start_year', '创作起始年'),
-                amis()->NumberControl('creation_end_year', '创作结束年'),
-            ]),
-            amis()->Group()->body([
-                amis()->TextControl('creator_display', '创作者（展示文本）'),
-                amis()->TextControl('origin_location', '创作地'),
-            ]),
-            amis()->SelectControl('civilization_id', '所属文明')->options($civilizations),
-
-            amis()->TextareaControl('description', '作品介绍')->rows(3),
-            amis()->TextareaControl('content', '作品内容/摘要')->rows(3),
-            amis()->TextControl('license', '授权说明'),
-            amis()->SelectControl('copyright_status', '版权状态')->options([
-                ['label' => '公有领域', 'value' => 'public_domain'],
-                ['label' => '受版权保护', 'value' => 'copyrighted'],
-                ['label' => '未知', 'value' => 'unknown'],
-            ]),
-
-            amis()->SelectControl('status', '状态')->options([
-                ['label' => '发布', 'value' => 1],
-                ['label' => '下线', 'value' => 0],
-            ])->value(1),
-        ]);
-    }
-
-    public function detail()
-    {
-        return $this->baseDetail()->body([]);
-    }
+	public function detail()
+	{
+		return $this->baseDetail()->body([
+			amis()->TextControl('id', 'ID')->static(),
+			amis()->TextControl('alternative_titles', 'AlternativeTitles')->static(),
+			amis()->TextControl('civilization_id', 'CivilizationId')->static(),
+			amis()->TextControl('content', '作品内容/歌词/剧情等')->static(),
+			amis()->TextControl('copyright_status', 'public_domain/copyrighted/unknown')->static(),
+			amis()->TextControl('created_year', 'CreatedYear')->static(),
+			amis()->TextControl('creation_end_year', 'CreationEndYear')->static(),
+			amis()->TextControl('creation_start_year', 'CreationStartYear')->static(),
+			amis()->TextControl('creator_display', '创作者显示名（冗余字段）')->static(),
+			amis()->TextControl('description', 'Description')->static(),
+			amis()->TextControl('license', '授权类型：公有领域/CC BY 等')->static(),
+			amis()->TextControl('media_asset_id', 'MediaAssetId')->static(),
+			amis()->TextControl('origin_location', 'OriginLocation')->static(),
+			amis()->TextControl('original_title', 'OriginalTitle')->static(),
+			amis()->TextControl('period_id', 'PeriodId')->static(),
+			amis()->TextControl('source_reference_id', 'SourceReferenceId')->static(),
+			amis()->TextControl('source_url', 'SourceUrl')->static(),
+			amis()->TextControl('status', 'Status')->static(),
+			amis()->TextControl('time_precision', 'TimePrecision')->static(),
+			amis()->TextControl('title', 'Title')->static(),
+			amis()->TextControl('title_en', 'TitleEn')->static(),
+			amis()->TextControl('view_count', 'ViewCount')->static(),
+			amis()->TextControl('work_type', '类型：书籍/绘画/雕塑/建筑/音乐/电影等')->static(),
+			amis()->TextControl('year_precision', 'YearPrecision')->static(),
+			amis()->TextControl('created_at', admin_trans('admin.created_at'))->static(),
+			amis()->TextControl('updated_at', admin_trans('admin.updated_at'))->static(),
+		]);
+	}
 }

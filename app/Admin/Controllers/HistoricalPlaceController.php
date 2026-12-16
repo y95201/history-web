@@ -2,93 +2,123 @@
 
 namespace App\Admin\Controllers;
 
-use App\Admin\Services\HistoricalPlaceService;
-use App\Models\History\Civilization;
+use App\Services\Admin\HistoricalPlaceService;
 use Slowlyo\OwlAdmin\Controllers\AdminController;
 
 /**
+ * 历史地点
+ *
  * @property HistoricalPlaceService $service
  */
 class HistoricalPlaceController extends AdminController
 {
-    protected string $serviceName = HistoricalPlaceService::class;
+	protected string $serviceName = HistoricalPlaceService::class;
 
-    public function list()
-    {
-        $crud = $this->baseCRUD()
-            ->headerToolbar([
-                $this->createButton(),
-                ...$this->baseHeaderToolBar(),
-            ])
-            ->filter($this->baseFilter()->body([
-                amis()->TextControl('name', '名称')->clearable(),
-            ]))
-            ->columns([
-                amis()->TableColumn('id', 'ID')->sortable(),
-                amis()->TableColumn('name', '名称'),
-                amis()->TableColumn('place_type', '类型'),
-                amis()->TableColumn('modern_location', '现代位置'),
-                amis()->TableColumn('latitude', '纬度'),
-                amis()->TableColumn('longitude', '经度'),
-                amis()->TableColumn('civilization.name', '所属文明'),
-                amis()->TableColumn('status', '状态')->type('mapping')->map(['0' => '下线', '1' => '发布']),
-                $this->rowActions([
-                    $this->rowEditButton(),
-                    $this->rowDeleteButton(),
-                ]),
-            ]);
+	public function list()
+	{
+		$crud = $this->baseCRUD()
+			->filterTogglable(false)
+			->headerToolbar([
+				$this->createButton('dialog'),
+				...$this->baseHeaderToolBar()
+			])
+			->columns([
+				amis()->TableColumn('id', 'ID')->sortable(),
+				amis()->TableColumn('alternative_names', 'AlternativeNames'),
+				amis()->TableColumn('civilization_id', 'CivilizationId'),
+				amis()->TableColumn('confidence_level', 'ConfidenceLevel'),
+				amis()->TableColumn('description', 'Description'),
+				amis()->TableColumn('destroyed_year', 'DestroyedYear')->sortable(),
+				amis()->TableColumn('elevation', '海拔（米）')->sortable(),
+				amis()->TableColumn('end_year', 'EndYear')->sortable(),
+				amis()->TableColumn('external_id', '稳定导入键'),
+				amis()->TableColumn('founded_year', 'FoundedYear')->sortable(),
+				amis()->TableColumn('historical_region', '历史区域/古地名说明'),
+				amis()->TableColumn('historical_significance', 'HistoricalSignificance'),
+				amis()->TableColumn('latitude', 'Latitude'),
+				amis()->TableColumn('longitude', 'Longitude'),
+				amis()->TableColumn('modern_location', '现代地理对应位置'),
+				amis()->TableColumn('name', 'Name'),
+				amis()->TableColumn('name_en', 'NameEn'),
+				amis()->TableColumn('original_name', 'OriginalName'),
+				amis()->TableColumn('place_type', '类型：城市/建筑/遗址/山脉/河流等'),
+				amis()->TableColumn('political_entity_id', 'PoliticalEntityId'),
+				amis()->TableColumn('region_id', 'RegionId'),
+				amis()->TableColumn('source_reference_id', 'SourceReferenceId'),
+				amis()->TableColumn('start_year', '作为该历史地名的起始年')->sortable(),
+				amis()->TableColumn('status', 'Status'),
+				amis()->TableColumn('time_precision', 'TimePrecision'),
+				amis()->TableColumn('view_count', 'ViewCount')->sortable(),
+				amis()->TableColumn('created_at', admin_trans('admin.created_at'))->type('datetime')->sortable(),
+				amis()->TableColumn('updated_at', admin_trans('admin.updated_at'))->type('datetime')->sortable(),
+				$this->rowActions('dialog')
+			]);
 
-        return $this->baseList($crud);
-    }
+		return $this->baseList($crud);
+	}
 
-    public function form()
-    {
-        $civilizations = Civilization::query()->pluck('name', 'id')->toArray();
+	public function form($isEdit = false)
+	{
+		return $this->baseForm()->body([
+			amis()->TextControl('alternative_names', 'AlternativeNames'),
+			amis()->TextControl('civilization_id', 'CivilizationId'),
+			amis()->TextControl('confidence_level', 'ConfidenceLevel'),
+			amis()->TextControl('description', 'Description'),
+			amis()->TextControl('destroyed_year', 'DestroyedYear'),
+			amis()->TextControl('elevation', '海拔（米）'),
+			amis()->TextControl('end_year', 'EndYear'),
+			amis()->TextControl('external_id', '稳定导入键'),
+			amis()->TextControl('founded_year', 'FoundedYear'),
+			amis()->TextControl('historical_region', '历史区域/古地名说明'),
+			amis()->TextControl('historical_significance', 'HistoricalSignificance'),
+			amis()->TextControl('latitude', 'Latitude'),
+			amis()->TextControl('longitude', 'Longitude'),
+			amis()->TextControl('modern_location', '现代地理对应位置'),
+			amis()->TextControl('name', 'Name'),
+			amis()->TextControl('name_en', 'NameEn'),
+			amis()->TextControl('original_name', 'OriginalName'),
+			amis()->TextControl('place_type', '类型：城市/建筑/遗址/山脉/河流等'),
+			amis()->TextControl('political_entity_id', 'PoliticalEntityId'),
+			amis()->TextControl('region_id', 'RegionId'),
+			amis()->TextControl('source_reference_id', 'SourceReferenceId'),
+			amis()->TextControl('start_year', '作为该历史地名的起始年'),
+			amis()->TextControl('status', 'Status'),
+			amis()->TextControl('time_precision', 'TimePrecision'),
+			amis()->TextControl('view_count', 'ViewCount'),
+		]);
+	}
 
-        return $this->baseForm()->body([
-            amis()->Group()->body([
-                amis()->TextControl('name', '历史名称')->required(),
-                amis()->TextControl('name_en', '外文名称'),
-            ]),
-            amis()->TextControl('original_name', '原始文字名称'),
-            amis()->TextControl('alternative_names', '其他译名（逗号分隔）'),
-            amis()->SelectControl('place_type', '地点类型')->options([
-                ['label' => '古代城市', 'value' => 'ancient_city'],
-                ['label' => '都城', 'value' => 'capital'],
-                ['label' => '战场', 'value' => 'battlefield'],
-                ['label' => '历史建筑/纪念物', 'value' => 'monument'],
-                ['label' => '考古遗址', 'value' => 'archaeological_site'],
-                ['label' => '出生地', 'value' => 'birthplace'],
-                ['label' => '宗教场所', 'value' => 'religious_site'],
-                ['label' => '贸易中心', 'value' => 'trade_center'],
-                ['label' => '其他', 'value' => 'other'],
-            ])->value('other'),
-
-            amis()->Group()->body([
-                amis()->NumberControl('latitude', '纬度')->step(0.0001),
-                amis()->NumberControl('longitude', '经度')->step(0.0001),
-            ]),
-            amis()->TextControl('modern_location', '现代地理对应（如：今陕西省西安市）'),
-            amis()->TextControl('historical_region', '历史区域/古地名说明'),
-            amis()->SelectControl('civilization_id', '所属文明')->options($civilizations),
-
-            amis()->Group()->body([
-                amis()->NumberControl('start_year', '起始年份（负数=公元前）'),
-                amis()->NumberControl('end_year', '结束年份'),
-            ]),
-
-            amis()->TextareaControl('description', '地点简介')->rows(3),
-            amis()->TextareaControl('historical_significance', '历史意义')->rows(2),
-
-            amis()->SelectControl('status', '状态')->options([
-                ['label' => '发布', 'value' => 1],
-                ['label' => '下线', 'value' => 0],
-            ])->value(1),
-        ]);
-    }
-
-    public function detail()
-    {
-        return $this->baseDetail()->body([]);
-    }
+	public function detail()
+	{
+		return $this->baseDetail()->body([
+			amis()->TextControl('id', 'ID')->static(),
+			amis()->TextControl('alternative_names', 'AlternativeNames')->static(),
+			amis()->TextControl('civilization_id', 'CivilizationId')->static(),
+			amis()->TextControl('confidence_level', 'ConfidenceLevel')->static(),
+			amis()->TextControl('description', 'Description')->static(),
+			amis()->TextControl('destroyed_year', 'DestroyedYear')->static(),
+			amis()->TextControl('elevation', '海拔（米）')->static(),
+			amis()->TextControl('end_year', 'EndYear')->static(),
+			amis()->TextControl('external_id', '稳定导入键')->static(),
+			amis()->TextControl('founded_year', 'FoundedYear')->static(),
+			amis()->TextControl('historical_region', '历史区域/古地名说明')->static(),
+			amis()->TextControl('historical_significance', 'HistoricalSignificance')->static(),
+			amis()->TextControl('latitude', 'Latitude')->static(),
+			amis()->TextControl('longitude', 'Longitude')->static(),
+			amis()->TextControl('modern_location', '现代地理对应位置')->static(),
+			amis()->TextControl('name', 'Name')->static(),
+			amis()->TextControl('name_en', 'NameEn')->static(),
+			amis()->TextControl('original_name', 'OriginalName')->static(),
+			amis()->TextControl('place_type', '类型：城市/建筑/遗址/山脉/河流等')->static(),
+			amis()->TextControl('political_entity_id', 'PoliticalEntityId')->static(),
+			amis()->TextControl('region_id', 'RegionId')->static(),
+			amis()->TextControl('source_reference_id', 'SourceReferenceId')->static(),
+			amis()->TextControl('start_year', '作为该历史地名的起始年')->static(),
+			amis()->TextControl('status', 'Status')->static(),
+			amis()->TextControl('time_precision', 'TimePrecision')->static(),
+			amis()->TextControl('view_count', 'ViewCount')->static(),
+			amis()->TextControl('created_at', admin_trans('admin.created_at'))->static(),
+			amis()->TextControl('updated_at', admin_trans('admin.updated_at'))->static(),
+		]);
+	}
 }
