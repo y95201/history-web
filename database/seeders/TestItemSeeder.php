@@ -1,0 +1,270 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\TestItem;
+use Illuminate\Database\Seeder;
+
+class TestItemSeeder extends Seeder
+{
+    /**
+     * 写入测试数据，可重复执行（upsert）。
+     */
+    public function run(): void
+    {
+        $items = [
+            [
+                'title' => '拿破仑退位与滑铁卢战役',
+                'category' => 'war',
+                'year' => 1815,
+                'description' => '拿破仑重返法国建立百日王朝，在滑铁卢战役中被英普联军击败，再次退位并流放圣赫勒拿岛。',
+                'source' => 'Wikidata Q2634783',
+                'importance' => 0.95,
+                'status' => true,
+            ],
+            [
+                'title' => '第一次鸦片战争爆发',
+                'category' => 'war',
+                'year' => 1840,
+                'description' => '英国借口林则徐虎门销烟，派遣舰队封锁广州，中英第一次鸦片战争爆发。',
+                'source' => 'Wikidata Q16587',
+                'importance' => 0.92,
+                'status' => true,
+            ],
+            [
+                'title' => '达尔文《物种起源》出版',
+                'category' => 'science',
+                'year' => 1859,
+                'description' => '查尔斯·达尔文出版《物种起源》，提出自然选择理论，引发生物学革命。',
+                'source' => 'Wikidata Q43226',
+                'importance' => 0.88,
+                'status' => true,
+            ],
+            [
+                'title' => '日本明治维新开始',
+                'category' => 'politics',
+                'year' => 1868,
+                'description' => '明治天皇颁布《五条誓文》，江户幕府倒台，日本开始近代化改革。',
+                'source' => 'Wikidata Q163975',
+                'importance' => 0.90,
+                'status' => true,
+            ],
+            [
+                'title' => '巴黎公社成立',
+                'category' => 'politics',
+                'year' => 1871,
+                'description' => '巴黎工人阶级武装起义，建立人类历史上第一个无产阶级政权，仅存续 72 天。',
+                'source' => 'Wikidata Q202462',
+                'importance' => 0.85,
+                'status' => true,
+            ],
+            [
+                'title' => '电话发明',
+                'category' => 'science',
+                'year' => 1876,
+                'description' => '亚历山大·贝尔获得电话发明专利，开启现代通信时代。',
+                'source' => 'Wikidata Q81048835',
+                'importance' => 0.90,
+                'status' => true,
+            ],
+            [
+                'title' => '第一次世界大战爆发',
+                'category' => 'war',
+                'year' => 1914,
+                'description' => '奥匈帝国皇储斐迪南大公在萨拉热窝遇刺，引发第一次世界大战，持续四年，约 1700 万人死亡。',
+                'source' => 'Wikidata Q12379',
+                'importance' => 0.98,
+                'status' => true,
+            ],
+            [
+                'title' => '俄国十月革命',
+                'category' => 'politics',
+                'year' => 1917,
+                'description' => '布尔什维克在列宁领导下发动武装起义，推翻临时政府，建立世界上第一个社会主义国家。',
+                'source' => 'Wikidata Q10847',
+                'importance' => 0.95,
+                'status' => true,
+            ],
+            [
+                'title' => '五四运动',
+                'category' => 'society_culture',
+                'year' => 1919,
+                'description' => '北京学生发起反帝反封建爱国运动，标志着中国新民主主义革命的开端。',
+                'source' => 'Wikidata Q33352',
+                'importance' => 0.88,
+                'status' => true,
+            ],
+            [
+                'title' => '第二次世界大战爆发',
+                'category' => 'war',
+                'year' => 1939,
+                'description' => '德国入侵波兰，英法对德宣战，第二次世界大战全面爆发，是人类历史上规模最大的战争。',
+                'source' => 'Wikidata Q36210',
+                'importance' => 0.99,
+                'status' => true,
+            ],
+            [
+                'title' => '珍珠港事件',
+                'category' => 'war',
+                'year' => 1941,
+                'description' => '日本偷袭美国夏威夷珍珠港海军基地，美国对日宣战，太平洋战争爆发。',
+                'source' => 'Wikidata Q15468',
+                'importance' => 0.93,
+                'status' => true,
+            ],
+            [
+                'title' => '联合国成立',
+                'category' => 'international',
+                'year' => 1945,
+                'description' => '《联合国宪章》生效，联合国正式成立，总部设于美国纽约。',
+                'source' => 'Wikidata Q1065',
+                'importance' => 0.92,
+                'status' => true,
+            ],
+            [
+                'title' => '原子弹首次实战',
+                'category' => 'war',
+                'year' => 1945,
+                'description' => '美国在日本广岛、长崎投下原子弹，数十万人遇难，加速二战结束，开启核时代。',
+                'source' => 'Wikidata Q194108',
+                'importance' => 0.94,
+                'status' => true,
+            ],
+            [
+                'title' => '中华人民共和国成立',
+                'category' => 'politics',
+                'year' => 1949,
+                'description' => '毛泽东在北京天安门城楼宣告中华人民共和国中央人民政府成立。',
+                'source' => 'Wikidata Q7596',
+                'importance' => 0.97,
+                'status' => true,
+            ],
+            [
+                'title' => 'DNA 双螺旋结构发现',
+                'category' => 'science',
+                'year' => 1953,
+                'description' => '沃森和克里克在《自然》杂志发表 DNA 双螺旋结构论文，现代分子生物学奠基。',
+                'source' => 'Wikidata Q186020',
+                'importance' => 0.90,
+                'status' => true,
+            ],
+            [
+                'title' => '古巴导弹危机',
+                'category' => 'war',
+                'year' => 1962,
+                'description' => '美苏两国因古巴导弹部署爆发核危机，是冷战期间最危险的时刻。',
+                'source' => 'Wikidata Q17935',
+                'importance' => 0.92,
+                'status' => true,
+            ],
+            [
+                'title' => '人类首次登月',
+                'category' => 'science',
+                'year' => 1969,
+                'description' => '阿波罗 11 号飞船登月，阿姆斯特朗成为第一位踏上月球的人类。',
+                'source' => 'Wikidata Q15423',
+                'importance' => 0.96,
+                'status' => true,
+            ],
+            [
+                'title' => '第四次中东战争',
+                'category' => 'war',
+                'year' => 1973,
+                'description' => '埃及、叙利亚在犹太人赎罪日对以色列发动突然袭击，引发第四次中东战争。',
+                'source' => 'Wikidata Q172274',
+                'importance' => 0.80,
+                'status' => true,
+            ],
+            [
+                'title' => '微软公司成立',
+                'category' => 'economy',
+                'year' => 1975,
+                'description' => '比尔·盖茨和保罗·艾伦在美国新墨西哥州阿尔伯克基创立微软公司。',
+                'source' => 'Wikidata Q2283',
+                'importance' => 0.91,
+                'status' => true,
+            ],
+            [
+                'title' => '中国改革开放开始',
+                'category' => 'economy',
+                'year' => 1978,
+                'description' => '中共十一届三中全会召开，确立改革开放政策，中国经济进入高速增长期。',
+                'source' => 'Wikidata Q2049815',
+                'importance' => 0.95,
+                'status' => true,
+            ],
+            [
+                'title' => '伊朗人质危机',
+                'category' => 'politics',
+                'year' => 1979,
+                'description' => '伊朗革命学生冲进美国驻德黑兰大使馆，扣押 66 名美国人质，持续 444 天。',
+                'source' => 'Wikidata Q11054',
+                'importance' => 0.82,
+                'status' => true,
+            ],
+            [
+                'title' => '万维网发明',
+                'category' => 'science',
+                'year' => 1989,
+                'description' => '蒂姆·伯纳斯-李在 CERN 提出万维网构想，现代互联网诞生。',
+                'source' => 'Wikidata Q88774108',
+                'importance' => 0.95,
+                'status' => true,
+            ],
+            [
+                'title' => '柏林墙倒塌',
+                'category' => 'politics',
+                'year' => 1989,
+                'description' => '东德宣布开放边境，民众推倒柏林墙，冷战即将终结。',
+                'source' => 'Wikidata Q179270',
+                'importance' => 0.93,
+                'status' => true,
+            ],
+            [
+                'title' => '苏联解体',
+                'category' => 'politics',
+                'year' => 1991,
+                'description' => '戈尔巴乔夫宣布辞去苏联总统职务，存在 70 年的超级大国正式解体。',
+                'source' => 'Wikidata Q167250',
+                'importance' => 0.96,
+                'status' => true,
+            ],
+            [
+                'title' => '欧元正式流通',
+                'category' => 'economy',
+                'year' => 2002,
+                'description' => '欧元区 12 国正式启用欧元纸币和硬币，成为世界第二大货币。',
+                'source' => 'Wikidata Q1214',
+                'importance' => 0.85,
+                'status' => true,
+            ],
+            [
+                'title' => '汶川大地震',
+                'category' => 'disaster_health',
+                'year' => 2008,
+                'description' => '中国四川汶川发生 8.0 级地震，约 69000 人遇难，18000 人失踪。',
+                'source' => 'Wikidata Q786267',
+                'importance' => 0.90,
+                'status' => true,
+            ],
+            [
+                'title' => '新冠疫情全球大流行',
+                'category' => 'disaster_health',
+                'year' => 2020,
+                'description' => 'WHO 宣布 COVID-19 构成全球大流行，对全球健康、经济和社会造成深远影响。',
+                'source' => 'Wikidata Q820695',
+                'importance' => 0.94,
+                'status' => true,
+            ],
+        ];
+
+        foreach ($items as $item) {
+            TestItem::updateOrCreate(
+                ['title' => $item['title']],
+                $item
+            );
+        }
+
+        $this->command->info(sprintf('TestItemSeeder 已写入/更新 %d 条测试数据。', count($items)));
+    }
+}
