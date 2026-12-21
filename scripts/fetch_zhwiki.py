@@ -16,6 +16,13 @@ from urllib.parse import urlparse
 HOST = 'dumps.wikimedia.org'
 PATH = '/zhwiki/latest/zhwiki-latest-pages-articles-multistream.xml.bz2'
 
+
+def set_language(lang):
+    """切换目标 wiki（zhwiki / enwiki 等）"""
+    global PATH
+    if lang and lang != 'zh':
+        PATH = f'/{lang}wiki/latest/{lang}wiki-latest-pages-articles-multistream.xml.bz2'
+
 RE_PAGE = re.compile(r'<page>.*?</page>', re.S)
 RE_TITLE = re.compile(r'<title>(.*?)</title>', re.S)
 RE_TEXT = re.compile(r'<text[^>]*>(.*?)</text>', re.S)
@@ -93,7 +100,10 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--workers', type=int, default=12)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--lang', default='zh', help='目标 wiki：zh / en 等')
     args = ap.parse_args()
+
+    set_language(args.lang)
 
     # 载入索引：title -> offset，并建立 offset -> next_offset
     title_off = {}
