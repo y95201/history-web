@@ -79,19 +79,33 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--max-batch-tokens', type=int, default=4096)
-    ap.add_argument('--device', default='cpu')
+    ap.add_argument('--device', default='mps')
     ap.add_argument('--compute-type', default='int8')
+    ap.add_argument('--beam', type=int, default=1,
+                    help='beam 宽度。MPS 上 beam>=2 会退化为极慢路径，1 反而最快')
+    ap.add_argument('--max-decoding-length', type=int, default=640)
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--resume', action='store_true')
+    ap.add_argument('--shard', type=int, default=0, help='分片编号（0 表示不分片）')
+    ap.add_argument('--of-shards', type=int, default=1, help='分片总数')
+    ap.add_argument('--out-dir', default='', help='分片模式下的输出目录')
+    ap.add_argument('--intra-threads', type=int, default=0,
+                    help='单进程内线程数；0=自动(吃满所有核)。多进程并行时应设 1')
     args = ap.parse_args()
+
+    if args.shard and args.of_shards > 1:
+        args.out = os.path.join(args.out_dir or os.path.dirname(args.out),
+                                f'part-{args.shard:02d}.jsonl')
 
     model_dir = os.path.join(args.model, 'model')
     sp_path = os.path.join(args.model, 'sentencepiece.model')
     sp = spm.SentencePieceProcessor(model_file=sp_path)
 
     translator = ctranslate2.Translator(model_dir, device=args.device,
-                                        compute_type=args.compute_type)
-    print(f'model loaded device={args.device} type={args.compute_type}', flush=True)
+                                        compute_type=args.compute_type,
+                                        intra_threads=args.intra_threads)
+    print(f'model loaded device={args.device} type={args.compute_type} '
+          f'intra_threads={args.intra_threads or "auto"}', flush=True)
 
     done = set()
     if args.resume and os.path.exists(args.out):
@@ -115,8 +129,8 @@ def main():
         srcs = [sp.encode(it[1], out_type=str) for it in items]
         srcs = [['</s>'] + s for s in srcs]
         results = translator.translate_batch(
-            srcs, beam_size=4, max_batch_size=args.batch,
-            max_decoding_length=1024,
+            srcs, beam_size=args.beam, max_batch_size=args.batch,
+            max_decoding_length=args.max_decoding_length,
             replace_unknowns=True,
         )
         for (rid, _), res in zip(items, results):
@@ -127,9 +141,11 @@ def main():
         out.flush()
 
     with open(args.inp, encoding='utf-8') as f:
-        for line in f:
+        for idx, line in enumerate(f):
             line = line.strip()
             if not line:
+                continue
+            if args.shard and args.of_shards > 1 and (idx % args.of_shards) != args.shard:
                 continue
             try:
                 rec = json.loads(line)
