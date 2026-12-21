@@ -14,8 +14,6 @@ import sys
 RE_REF = re.compile(r'<ref[^>]*?/>|<ref[^>]*?>.*?</ref>', re.S | re.I)
 RE_COMMENT = re.compile(r'<!--.*?-->', re.S)
 RE_HTML_TAG = re.compile(r'<[^>]+>')
-RE_FILE = re.compile(r'\[\[(?:File|Image|文件|档案|图像|圖像|档案):[^\]]*\]\]', re.I)
-RE_CAT = re.compile(r'\[\[(?:Category|分类|分類):[^\]]*\]\]', re.I)
 RE_MATH = re.compile(r'<math[^>]*>.*?</math>', re.S | re.I)
 RE_TOC = re.compile(r'\{\{\s*(?:TOC|TOCright|目录|目錄)[^}]*\}\}', re.I)
 RE_WS = re.compile(r'[ \t]+')
@@ -24,6 +22,8 @@ RE_HEADING = re.compile(r'^\s*(={2,4})\s*(.+?)\s*\1\s*$', re.M)
 RE_TABLE_ROW = re.compile(r'^\s*\|.*$', re.M)
 RE_LIST = re.compile(r'^\s*[#*:;].*$', re.M)
 RE_EFN = re.compile(r'\{\{efn[^}]*\}\}|\{\{efn\|[^}]*\}\}', re.I)
+RE_FILE_PREFIX = re.compile(r'^\s*(?:File|Image|文件|档案|图像|圖像)\s*:', re.I)
+RE_CAT_PREFIX = re.compile(r'^\s*(?:Category|分类|分類)\s*:', re.I)
 
 
 def strip_braces(t):
@@ -35,6 +35,40 @@ def strip_braces(t):
     return t
 
 
+def remove_links_with_prefix(text, prefix_re):
+    """删除 [[Prefix:...]] 链接。
+
+    MediaWiki 链接内可嵌套 [[...]]，正则无法配平，因此手工扫描方括号深度。
+    """
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text.startswith('[[', i):
+            # 找到匹配的 ]]（考虑嵌套）
+            depth = 1
+            j = i + 2
+            while j < n and depth:
+                if text.startswith('[[', j):
+                    depth += 1
+                    j += 2
+                elif text.startswith(']]', j):
+                    depth -= 1
+                    j += 2
+                else:
+                    j += 1
+            inner = text[i + 2:j - 2] if depth == 0 else text[i + 2:]
+            if prefix_re.match(inner):
+                i = j
+                continue
+            out.append(text[i:j])
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return ''.join(out)
+
+
 def clean(text):
     if not text:
         return ''
@@ -42,8 +76,8 @@ def clean(text):
     t = RE_COMMENT.sub('', t)
     t = RE_MATH.sub('', t)
     t = RE_TOC.sub('', t)
-    t = RE_FILE.sub('', t)
-    t = RE_CAT.sub('', t)
+    t = remove_links_with_prefix(t, RE_FILE_PREFIX)
+    t = remove_links_with_prefix(t, RE_CAT_PREFIX)
     t = RE_EFN.sub('', t)
     t = RE_REF.sub('', t)
     t = strip_braces(t)

@@ -23,6 +23,7 @@ class ZhwikiFillCommand extends Command
 {
     protected $signature = 'history:zhwiki-fill
         {--file= : 回填数据 JSON（events/people/entities/works 四组）}
+        {--overwrite : 覆盖已有内容（默认只补空白）}
         {--dry-run : 只预览，不写入数据库}';
 
     protected $description = '用中文维基百科正文回填缺失的事件/人物/政权/著作简介详情（幂等）';
@@ -34,6 +35,8 @@ class ZhwikiFillCommand extends Command
         'work_filled' => 0,
         'skipped' => 0,
     ];
+
+    private bool $overwrite = false;
 
     public function handle(): int
     {
@@ -54,6 +57,7 @@ class ZhwikiFillCommand extends Command
         }
 
         $dryRun = (bool) $this->option('dry-run');
+        $this->overwrite = (bool) $this->option('overwrite');
 
         DB::beginTransaction();
         try {
@@ -96,10 +100,10 @@ class ZhwikiFillCommand extends Command
                 continue;
             }
             $fill = [];
-            if (!empty($row['summary']) && empty($event->summary)) {
+            if (!empty($row['summary']) && ($this->overwrite || empty($event->summary))) {
                 $fill['summary'] = $row['summary'];
             }
-            if (!empty($row['detail']) && empty($event->detail)) {
+            if (!empty($row['detail']) && ($this->overwrite || empty($event->detail))) {
                 $fill['detail'] = $row['detail'];
             }
             if ($fill) {
@@ -123,10 +127,10 @@ class ZhwikiFillCommand extends Command
                 continue;
             }
             $fill = [];
-            if (!empty($row['summary']) && empty($person->summary)) {
+            if (!empty($row['summary']) && ($this->overwrite || empty($person->summary))) {
                 $fill['summary'] = $row['summary'];
             }
-            if (!empty($row['detail']) && empty($person->biography)) {
+            if (!empty($row['detail']) && ($this->overwrite || empty($person->biography))) {
                 $fill['biography'] = $row['detail'];
             }
             if ($fill) {
@@ -149,7 +153,7 @@ class ZhwikiFillCommand extends Command
                 $this->stats['skipped']++;
                 continue;
             }
-            if (!empty($row['detail']) && empty($entity->description)) {
+            if (!empty($row['detail']) && ($this->overwrite || empty($entity->description))) {
                 $entity->description = $row['detail'];
                 $entity->save();
                 $this->stats['entity_filled']++;
@@ -170,7 +174,7 @@ class ZhwikiFillCommand extends Command
                 $this->stats['skipped']++;
                 continue;
             }
-            if (!empty($row['detail']) && empty($work->description)) {
+            if (!empty($row['detail']) && ($this->overwrite || empty($work->description))) {
                 $work->description = $row['detail'];
                 $work->save();
                 $this->stats['work_filled']++;
