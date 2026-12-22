@@ -161,7 +161,9 @@ def is_garbled(text: str) -> bool:
     if not text:
         return True
     t = text
-    if t.count('{') + t.count('}') >= 4:
+    # 只判「未配对的花括号」——正常正文出现两对括号是常事，
+    # 用「总数 >= 4」会把好内容误杀（实测误杀 57/497 条政权正文）。
+    if t.count('{') != t.count('}'):
         return True
     if re.search(r"[=｜|]\s*'[^']{0,20}'", t):
         return True

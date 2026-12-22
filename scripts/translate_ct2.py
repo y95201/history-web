@@ -73,6 +73,25 @@ def fix_t2s(t):
     return t
 
 
+_RE_BROKEN_COMMA = re.compile(r'[，,、]{6,}')
+_RE_BROKEN_PUNCT = re.compile(r'^[\s，,。、；;：:！!？?（）()\[\]]*$')
+
+
+def _is_broken(text: str) -> bool:
+    """判断译文是否是模型崩坏产物（整串逗号/纯标点）。
+
+    实测：输入含「(, , )」这类剥模板残留时，OPUS-MT 会吐出上百个逗号。
+    这类译文必须丢弃，否则会写进详情页。
+    """
+    if not text:
+        return False
+    if _RE_BROKEN_COMMA.search(text):
+        return True
+    if len(text) > 20 and _RE_BROKEN_PUNCT.match(text):
+        return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', required=True)
@@ -137,6 +156,11 @@ def main():
         for (rid, _), res in zip(items, results):
             hyp = sp.decode(res.hypotheses[0]).strip()
             hyp = fix_t2s(fix_punct(hyp))
+            # 输出守卫：模型遇到异常输入（如残留的「(, , )」空括号）时会
+            # 吐出整串逗号。这类译文必须判失败，不能写进结果文件。
+            if _is_broken(hyp):
+                print(f'  broken output, dropped: {rid}', flush=True)
+                hyp = ''
             out.write(json.dumps({'id': rid, 'zh': hyp}, ensure_ascii=False) + '\n')
             n += 1
         out.flush()

@@ -32,6 +32,9 @@ RE_PAREN_SEMI = re.compile(r'\(\s*;[^()]{0,300}\)')
 # 母语名注释：含中日韩字符的括注（如 "Confucius (孔丘, 孔丘, 孔夫子; 551–479 BCE)"），
 # 清洗后只剩空括号，译文里会变成「（，）」这种噪声，整段去掉。
 RE_PAREN_CJK = re.compile(r'\([^()]{0,300}[\u3040-\u30ff\u3400-\u9fff][^()]{0,300}\)')
+# 只含分隔符的空括号：模板被剥除后留下，如 {{lang|it|Guerra Bianca}} -> "()"
+# 这类噪声会让翻译模型输出崩坏（实测 White War 条目译文变成一串逗号）。
+RE_PAREN_EMPTY = re.compile(r'\(\s*[,;、:：\s]*\)')
 
 SKIP_SECTION = re.compile(
     r'^(See also|References?|Notes?|Further reading|External links|Bibliography|'
@@ -137,6 +140,12 @@ def clean(text: str) -> str:
     t = RE_PAREN_COLON.sub(' ', t)
     t = RE_PAREN_SEMI.sub(' ', t)
     t = RE_PAREN_CJK.sub(' ', t)
+    # 循环清理嵌套空括号：("(, )") 这类剥模板残留
+    for _ in range(4):
+        t2 = RE_PAREN_EMPTY.sub(' ', t)
+        if t2 == t:
+            break
+        t = t2
     t = html.unescape(t)
     t = RE_WS.sub(' ', t)
     t = re.sub(r' *\n *', '\n', t)

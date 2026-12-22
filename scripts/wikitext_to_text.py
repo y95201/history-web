@@ -24,15 +24,103 @@ RE_LIST = re.compile(r'^\s*[#*:;].*$', re.M)
 RE_EFN = re.compile(r'\{\{efn[^}]*\}\}|\{\{efn\|[^}]*\}\}', re.I)
 RE_FILE_PREFIX = re.compile(r'^\s*(?:File|Image|文件|档案|图像|圖像)\s*:', re.I)
 RE_CAT_PREFIX = re.compile(r'^\s*(?:Category|分类|分類)\s*:', re.I)
+# 语言变体标记 -{zh-hans:简;zh-hant:繁}-，剥掉后应取变体值，
+# 这里直接整体删除（保留默认写法即可）。
+# 变体标记常被粗斜体包裹（《'''-{zh-hant:...;zh-hans:...;}-'''》），所以允许外围有 ''' 或 ''。
+RE_VARIANT = re.compile(
+    r"(?:'{2,5})?-\{(?:[a-z-]+:[^;{}]*;?)+[a-z-]+:[^;{}]*;?\}-(?:'{2,5})?", re.I)
+RE_VARIANT_PART = re.compile(r"(?:'{2,5})?-\{[^{}]*\}(?:'{2,5})?", re.I)
+
+
+def replace_variant(t):
+    """把语言变体标记 -{zh-hans:简;zh-hant:繁}- 换成简体变体值。
+
+    直接整体删除会把书名变成空的（《》），所以优先取 zh-hans / zh-cn，
+    没有则退回 zh / 原文，最后才整体删除。
+    """
+    def rep(m):
+        body = m.group(0)
+        inner = re.search(r'-\{(.*?)\}', body, re.S)
+        if not inner:
+            return ''
+        parts = inner.group(1).split(';')
+        val = None
+        for lang in ('zh-hans', 'zh-cn', 'zh', 'zh-sg'):
+            for p in parts:
+                if p.strip().lower().startswith(lang + ':'):
+                    v = p.split(':', 1)[1].strip()
+                    if v:
+                        val = v
+                        break
+            if val:
+                break
+        if val is None:
+            return ''
+        # 保留外围的粗斜体标记
+        pre = body[:body.index('-{')]
+        post = body[body.index('}-') + 2:] if '}-' in body else body[body.rindex('}') + 1:]
+        return pre + val + post
+
+    return RE_VARIANT.sub(rep, t)
 
 
 def strip_braces(t):
-    """反复剥离最内层 {{...}} 模板"""
-    prev = None
-    while prev != t:
-        prev = t
-        t = re.sub(r'\{\{[^{}]*\}\}', '', t)
-    return t
+    """剥离所有 {{...}} 模板（括号配平扫描，支持嵌套）。
+
+    早期版本用正则反复剥最内层，遇到 {{Infobox country|{{lang|...}}}} 这类
+    嵌套模板会残留 {{Infoboxcountry}} 开头的壳，94/386 条正文被污染。
+    配平扫描能把整棵模板树一次性剥掉。
+    """
+    out = []
+    i = 0
+    n = len(t)
+    while i < n:
+        if t.startswith('{{', i):
+            depth = 0
+            j = i
+            while j < n:
+                if t.startswith('{{', j):
+                    depth += 1
+                    j += 2
+                    continue
+                if t.startswith('}}', j):
+                    depth -= 1
+                    j += 2
+                    if depth == 0:
+                        break
+                    continue
+                j += 1
+            if depth != 0:            # 未配平，剩余当普通文本
+                out.append(t[i:])
+                break
+            i = j
+            continue
+        out.append(t[i])
+        i += 1
+    return ''.join(out)
+
+
+def strip_tables(t):
+    """剥离维基表格 {| ... |}。
+
+    表格起始标记是 {| 而不是 {{，模板剥离器不认它，会在正文里留下
+    「{|class="wikitable"!排名!都会区名稱」这样的碎片（实测 45 条正文受影响）。
+    这里按配平扫描把整张表连带其中的行一起去掉。
+    """
+    out = []
+    i = 0
+    n = len(t)
+    while i < n:
+        if t.startswith('{|', i):
+            j = t.find('|}', i)
+            if j == -1:
+                out.append(t[i:])
+                break
+            i = j + 2
+            continue
+        out.append(t[i])
+        i += 1
+    return ''.join(out)
 
 
 def remove_links_with_prefix(text, prefix_re):
@@ -80,8 +168,16 @@ def clean(text):
     t = remove_links_with_prefix(t, RE_CAT_PREFIX)
     t = RE_EFN.sub('', t)
     t = RE_REF.sub('', t)
+    # 语言变体标记 -{zh-hans:...}- ：整体删除，否则会残留单边花括号
+    t = replace_variant(t)
+    t = RE_VARIANT_PART.sub('', t)
     t = strip_braces(t)
+    # 源文里存在破损模板（{{ 与 }} 不配对），配平扫描会把它当普通文本留下。
+    # 这里再清一遍残留的模板壳与孤立花括号。
+    t = re.sub(r'\{\{[^{}]{0,80}\}\}', '', t)
+    t = re.sub(r'\{\{|\}\}', '', t)
     t = RE_HTML_TAG.sub('', t)
+    t = strip_tables(t)
     t = RE_TABLE_ROW.sub('', t)
     t = RE_LIST.sub('', t)
     # 内部链接
@@ -104,6 +200,11 @@ def split_sections(wikitext):
     body = re.sub(r'^<text[^>]*>\s*', '', wikitext)
     body = re.sub(r'\s*</text>\s*$', '', body)
     body = html.unescape(body)
+    # 先剥模板再切分标题：标题行里常嵌模板（如 "=== 宗教{{anchor|宗教}}==="），
+    # 不先剥会让标题残留 {{...}} 壳，且被当成正文的一部分。
+    body = replace_variant(body)
+    body = RE_VARIANT_PART.sub('', body)
+    body = strip_braces(body)
     parts = RE_HEADING.split(body)
     sections = []
     if parts and parts[0].strip():
@@ -146,6 +247,9 @@ def build(wikitext):
 
 def summarize(lead, sections):
     flat_lead = re.sub(r'\s+', '', lead).strip()
+    # 外语音译模板 {{lang|xx|...}} 剥除后会留下空壳（如「埃拉特（，；）是…」），
+    # 这里清掉空括号与只含分隔符的括号。
+    flat_lead = re.sub(r'[（(][，,；;、：:\s]*[）)]', '', flat_lead)
     m = re.match(r'(.{25,220}?[。！？；])', flat_lead)
     summary = (m.group(1) if m else flat_lead[:200]).strip()
 
@@ -154,10 +258,13 @@ def summarize(lead, sections):
         if title == '':
             continue
         t = re.sub(r'\s+', '', txt)
+        t = re.sub(r'[（(][，,；;、：:\s]*[）)]', '', t)
         if len(t) < 20:
             continue
         parts.append(f'{title}：{t}')
     detail = ''.join(parts).strip()
+    # 段落之间若只靠空括号分隔，会出现「（）正文」这类断裂
+    detail = re.sub(r'[（(][，,；;、：:\s]*[）)]', '', detail)
     if len(detail) > 1500:
         detail = detail[:1500].rstrip('，、,；; ') + '。'
     return summary, detail
@@ -177,7 +284,7 @@ def main():
                 continue
             lead, sections = build(rec.get('text', ''))
             summary, detail = summarize(lead, sections)
-            if len(detail) < 60:
+            if len(detail) < 40:
                 short += 1
                 continue
             fo.write(json.dumps({
