@@ -27,3 +27,6 @@ Homestead.yaml
 Thumbs.db
 __pycache__/
 *.pyc
+# 测试镜像库的本地快照（可从线上导出的 dump 重建，不入库）
+/backups/myapp_online_test_*.sql
+/backups/myapp_prod_check_*.sql

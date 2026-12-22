@@ -41,6 +41,7 @@ class ZhwikiFillCommand extends Command
         'skipped' => 0,
         'not_found' => 0,
         'id_fallback' => 0,
+        'artifacts_cleaned' => 0,
     ];
 
     private bool $overwrite = false;
@@ -68,6 +69,8 @@ class ZhwikiFillCommand extends Command
 
         DB::beginTransaction();
         try {
+            // 先清洗库里的转义残渣，再回填——两边形态一致才能精确匹配
+            $this->cleanArtifacts();
             $this->fillEvents($payload['events'] ?? []);
             $this->fillPeople($payload['people'] ?? []);
             $this->fillEntities($payload['entities'] ?? []);
@@ -91,6 +94,87 @@ class ZhwikiFillCommand extends Command
             $this->line("  {$k}: {$v}");
         }
         return self::SUCCESS;
+    }
+
+    /**
+     * 归一化「JSON 往返残留的转义反斜杠」。
+     *
+     * 载荷构建链上曾有一次把引号写成 PHP 风格（\" / \'），
+     * 线上库同一条记录也可能带着同样的残渣，两边形态不同就匹配不上。
+     * 这里统一剥掉引号前的孤立反斜杠，让两种形态可以互相匹配。
+     */
+    private function normalizeText(?string $s): ?string
+    {
+        if ($s === null || $s === '') {
+            return $s;
+        }
+        $out = preg_replace('/\\\\([\'"])/', '$1', $s);
+        return $out ?? $s;
+    }
+
+    /**
+     * 按取值查候选。
+     *
+     * 快路径：精确匹配（走索引）。慢路径：库列里带转义残渣时，
+     * 归一化后再比一次——只有精确匹配落空时才触发，且预筛出含反斜杠的行。
+     *
+     * @param array $extra 附加条件（如 created_year）
+     */
+    private function matchValue(string $table, string $col, string $val, array $extra = [])
+    {
+        $q = DB::table($table);
+        foreach ($extra as $k => $v) {
+            $q->where($k, $v);
+        }
+        $cands = $q->where($col, $val)->limit(50)->get();
+        if ($cands->isNotEmpty()) {
+            return $cands;
+        }
+
+        // 库列可能仍带残渣（清洗前/未清洗的库），归一化后再比一次
+        $norm = $this->normalizeText($val);
+        $q2 = DB::table($table);
+        foreach ($extra as $k => $v) {
+            $q2->where($k, $v);
+        }
+        return $q2->whereRaw(
+            'LOCATE(CHAR(92), ' . $col . ') > 0'
+            . ' AND REPLACE(REPLACE(' . $col . ', CONCAT(CHAR(92), CHAR(34)), CHAR(34)),'
+            . ' CONCAT(CHAR(92), CHAR(39)), CHAR(39)) = ?',
+            [$norm]
+        )->limit(50)->get();
+    }
+
+    /**
+     * 清洗库里标题类字段残留的转义反斜杠（幂等）。
+     *
+     * 只动「引号前有孤立反斜杠」这种明确的残渣，不改标题本身。
+     */
+    private function cleanArtifacts(): void
+    {
+        $targets = [
+            'historical_events'  => ['title', 'title_en', 'summary', 'detail'],
+            'historical_people'  => ['name', 'name_en', 'summary', 'biography'],
+            'political_entities'  => ['name', 'name_en', 'description'],
+            'historical_works'   => ['title', 'title_en', 'original_title', 'description'],
+        ];
+        foreach ($targets as $table => $cols) {
+            foreach ($cols as $col) {
+                if (!$this->hasColumn($table, $col)) {
+                    continue;
+                }
+                $affected = DB::table($table)->whereRaw('LOCATE(CHAR(92), ' . $col . ') > 0')->count();
+                if ($affected === 0) {
+                    continue;
+                }
+                $sql = "UPDATE {$table} SET {$col} = REPLACE(REPLACE({$col},"
+                    . " CONCAT(CHAR(92), CHAR(34)), CHAR(34)),"
+                    . " CONCAT(CHAR(92), CHAR(39)), CHAR(39))"
+                    . " WHERE LOCATE(CHAR(92), {$col}) > 0";
+                DB::statement($sql);
+                $this->stats['artifacts_cleaned'] += $affected;
+            }
+        }
     }
 
     /**
@@ -143,8 +227,7 @@ class ZhwikiFillCommand extends Command
             }
             // 同名作品用创作年份区分；标题与年份都相同即同一部作品，空白的一并填
             if (!empty($row['created_year']) && $col === 'title') {
-                $cands = DB::table($table)->where($col, $val)
-                    ->where('created_year', $row['created_year'])->limit(50)->get();
+                $cands = $this->matchValue($table, $col, $val, ['created_year' => $row['created_year']]);
                 $blanks = $this->blankOnes($cands, $targetFields);
                 if ($blanks) {
                     return $blanks;
@@ -154,7 +237,7 @@ class ZhwikiFillCommand extends Command
                     $fallback = $fallback ?: $rec;
                 }
             }
-            $cands = DB::table($table)->where($col, $val)->limit(50)->get();
+            $cands = $this->matchValue($table, $col, $val);
             $rec = $this->pickBest($cands, $targetFields);
             if ($rec) {
                 if ($this->isBlank($rec, $targetFields)) {
@@ -167,7 +250,7 @@ class ZhwikiFillCommand extends Command
         // 第 3 级：英文原名（用同一张表的英文列）
         $enCol = $this->hasColumn($table, 'title_en') ? 'title_en' : 'name_en';
         if (!empty($row['title_en']) && $this->hasColumn($table, $enCol)) {
-            $cands = DB::table($table)->where($enCol, $row['title_en'])->limit(50)->get();
+            $cands = $this->matchValue($table, $enCol, $row['title_en']);
             $rec = $this->pickBest($cands, $targetFields);
             if ($rec) {
                 if ($this->isBlank($rec, $targetFields)) {
@@ -271,10 +354,10 @@ class ZhwikiFillCommand extends Command
             foreach ($events as $event) {
                 $fill = [];
                 if (!empty($row['summary']) && ($this->overwrite || empty($event->summary))) {
-                    $fill['summary'] = $row['summary'];
+                    $fill['summary'] = $this->normalizeText($row['summary']);
                 }
                 if (!empty($row['detail']) && ($this->overwrite || empty($event->detail))) {
-                    $fill['detail'] = $row['detail'];
+                    $fill['detail'] = $this->normalizeText($row['detail']);
                 }
                 if ($fill) {
                     DB::table('historical_events')->where('id', $event->id)->update($fill);
@@ -295,10 +378,10 @@ class ZhwikiFillCommand extends Command
             foreach ($people as $person) {
                 $fill = [];
                 if (!empty($row['summary']) && ($this->overwrite || empty($person->summary))) {
-                    $fill['summary'] = $row['summary'];
+                    $fill['summary'] = $this->normalizeText($row['summary']);
                 }
                 if (!empty($row['detail']) && ($this->overwrite || empty($person->biography))) {
-                    $fill['biography'] = $row['detail'];
+                    $fill['biography'] = $this->normalizeText($row['detail']);
                 }
                 if ($fill) {
                     DB::table('historical_people')->where('id', $person->id)->update($fill);
@@ -319,7 +402,7 @@ class ZhwikiFillCommand extends Command
             foreach ($entities as $entity) {
                 if (!empty($row['detail']) && ($this->overwrite || empty($entity->description))) {
                     DB::table('political_entities')->where('id', $entity->id)
-                        ->update(['description' => $row['detail']]);
+                        ->update(['description' => $this->normalizeText($row['detail'])]);
                     $this->stats['entity_filled']++;
                 }
             }
@@ -337,7 +420,7 @@ class ZhwikiFillCommand extends Command
             foreach ($works as $work) {
                 if (!empty($row['detail']) && ($this->overwrite || empty($work->description))) {
                     DB::table('historical_works')->where('id', $work->id)
-                        ->update(['description' => $row['detail']]);
+                        ->update(['description' => $this->normalizeText($row['detail'])]);
                     $this->stats['work_filled']++;
                 }
             }
