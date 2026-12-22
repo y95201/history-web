@@ -21,6 +21,7 @@ import time
 
 import ctranslate2
 import sentencepiece as spm
+WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
 # OPUS-MT 输出偏半角标点，转成中文习惯
 _PUNCT = {

@@ -19,12 +19,14 @@ import urllib.request
 API = "https://www.wikidata.org/w/api.php"
 UA = "myapp-history/1.0 (historical dataset enrichment; local research)"
 BATCH = 50
-OUT = "/tmp/wikidata_meta.json"
+# 工作目录：默认持久缓存目录（/tmp 会被系统清理）
+WORK = os.environ.get('ENRICH_WORK', '/Users/y9520/.cache/myapp-enrich/work')
+OUT = os.path.join(WORK, 'wikidata_meta.json')
 
 GAP_FILES = [
-    ('/tmp/gaps.tsv', 1),
-    ('/tmp/gaps_people.tsv', 1),
-    ('/tmp/gaps_entities.tsv', 1),
+    (os.path.join(WORK, 'gaps.tsv'), 1),
+    (os.path.join(WORK, 'gaps_people.tsv'), 1),
+    (os.path.join(WORK, 'gaps_entities.tsv'), 1),
 ]
 
 # 需要的属性
@@ -115,19 +117,39 @@ def parse_entity(e):
                 vals.append(v)
         if vals:
             claims[prop] = vals[:3]
-    return {'zh': zh, 'en': en, 'desc_en': d_en, 'desc_zh': d_zh, 'claims': claims}
+
+    # sitelink：条目在各语言维基的标题（决定正文抓取目标）
+    sitelinks = {}
+    for site, sl in (e.get('sitelinks') or {}).items():
+        t = sl.get('title')
+        if t and site in ('enwiki', 'zhwiki'):
+            sitelinks[site] = t
+
+    return {'zh': zh, 'en': en, 'desc_en': d_en, 'desc_zh': d_zh,
+            'claims': claims, 'sitelinks': sitelinks}
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--shard', type=int, default=0)
+    ap.add_argument('--of-shards', type=int, default=1)
+    ap.add_argument('--out', default=OUT)
+    a = ap.parse_args()
+    out_path = a.out if a.out != OUT else (
+        OUT if a.of_shards <= 1 else OUT.replace('.json', f'.s{a.shard}.json'))
+
     qids = load_gap_qids()
     print(f'缺口 QID: {len(qids)}', flush=True)
     batches = [qids[i:i + BATCH] for i in range(0, len(qids), BATCH)]
+    if a.of_shards > 1:
+        batches = [b for j, b in enumerate(batches) if j % a.of_shards == a.shard]
     print(f'批次: {len(batches)}', flush=True)
 
     out = {}
-    if os.path.exists(OUT):
+    if os.path.exists(out_path):
         try:
-            out = json.load(open(OUT, encoding='utf-8'))
+            out = json.load(open(out_path, encoding='utf-8'))
         except Exception:
             out = {}
     print(f'已有: {len(out)}', flush=True)
@@ -135,13 +157,14 @@ def main():
     todo = [b for b in batches if not set(b) <= set(out)]
     for i, b in enumerate(todo):
         d = api_get({'action': 'wbgetentities', 'ids': '|'.join(b),
-                     'props': 'labels|descriptions|claims',
+                     'props': 'labels|descriptions|claims|sitelinks',
                      'languages': LABEL_LANGS,
+                     'sitefilter': 'enwiki|zhwiki',
                      'format': 'json'})
         if d and 'entities' in d:
             for q, e in d['entities'].items():
                 out[q] = parse_entity(e)
-            with open(OUT, 'w', encoding='utf-8') as fo:
+            with open(out_path, 'w', encoding='utf-8') as fo:
                 json.dump(out, fo, ensure_ascii=False)
         if (i + 1) % 10 == 0 or i + 1 == len(todo):
             print(f'  {i+1}/{len(todo)} 批次, 已存 {len(out)}', flush=True)
@@ -150,7 +173,10 @@ def main():
     n_zh = sum(1 for v in out.values() if v['zh'])
     n_d = sum(1 for v in out.values() if v['desc_en'] or v['desc_zh'])
     n_c = sum(1 for v in out.values() if v['claims'])
-    print(f'DONE {len(out)} 条 | 有中文标签 {n_zh} | 有描述 {n_d} | 有结构化声明 {n_c}')
+    n_en = sum(1 for v in out.values() if v.get('sitelinks', {}).get('enwiki'))
+    n_zhsl = sum(1 for v in out.values() if v.get('sitelinks', {}).get('zhwiki'))
+    print(f'DONE {len(out)} 条 | 中文标签 {n_zh} | 描述 {n_d} | 声明 {n_c} | '
+          f'enwiki条目 {n_en} | zhwiki条目 {n_zhsl}')
 
 
 if __name__ == '__main__':

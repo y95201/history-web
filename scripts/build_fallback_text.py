@@ -10,6 +10,7 @@
 """
 import json
 import os
+WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
 EVENT_TYPE_ZH = {
     'war': '战争',
@@ -72,7 +73,7 @@ def year_span(a, b):
 
 def build_events():
     out = []
-    for r in load('/tmp/gaps_rich.tsv'):
+    for r in load(WORK + '/gaps_rich.tsv'):
         parts = []
         tz = EVENT_TYPE_ZH.get(r.get('event_type'), '历史')
         span = year_span(r.get('start_year'), r.get('end_year'))
@@ -104,7 +105,7 @@ def build_events():
 
 def build_people():
     out = []
-    for r in load('/tmp/gaps_people_rich.tsv'):
+    for r in load(WORK + '/gaps_people_rich.tsv'):
         parts = []
         name = r['name']
         b, d = r.get('birth_year'), r.get('death_year')
@@ -136,7 +137,7 @@ def build_people():
 
 def build_entities():
     out = []
-    for r in load('/tmp/gaps_entities_rich.tsv'):
+    for r in load(WORK + '/gaps_entities_rich.tsv'):
         parts = []
         tz = TYPE_ZH.get(r.get('type'), '政治实体')
         span = year_span(r.get('start_year'), r.get('end_year'))
@@ -160,7 +161,7 @@ def build_entities():
 
 def build_works():
     out = []
-    for r in load('/tmp/gaps_works_rich.tsv'):
+    for r in load(WORK + '/gaps_works_rich.tsv'):
         parts = []
         tz = WORK_TYPE_ZH.get(r.get('work_type'), '文献')
         y = r.get('created_year') or r.get('creation_start_year')
@@ -169,13 +170,17 @@ def build_works():
             title = title[1:-1]
         lead = f"《{title}》是一部创作于{y}年的{tz}。" if y else f"《{title}》是一部{tz}。"
         parts.append(lead)
+        # 冷门著作往往没有中文条目，英文原名是重要的检索线索
+        en = (r.get('title_en') or '').strip()
+        if en and en != title:
+            parts.append(f"英文原名：{en}。")
         if r.get('creator_display'):
             parts.append(f"作者或编者：{r['creator_display']}。")
         if r.get('origin_location'):
             parts.append(f"成书或出版地：{r['origin_location']}。")
         if r.get('source_url'):
             parts.append(f"来源链接：{r['source_url']}。")
-        parts.append("当前条目尚未经过史学人工核验，作品内容简介有待补充。")
+        parts.append("本条目目前仅有结构化元数据，尚未经过史学人工核验，作品内容简介有待补充。")
         out.append({
             'id': r['id'],
             'detail': ''.join(parts),
@@ -187,6 +192,6 @@ def build_works():
 if __name__ == '__main__':
     for name, data in (('events', build_events()), ('people', build_people()),
                        ('entities', build_entities()), ('works', build_works())):
-        path = f'/tmp/fallback_{name}.json'
+        path = f'{WORK}/fallback_{name}.json'
         json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print(f'{name}: {len(data)} -> {path}')

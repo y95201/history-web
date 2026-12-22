@@ -5,20 +5,22 @@
       /tmp/wanted_titles.txt (每行一个标题)
 输出: /tmp/en_title_offset.tsv   title \t offset \t pageid
 """
+import os
 import re
 import sys
+WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
 RE = re.compile(r"^(\d+):(\d+):(.*)$")
 
 wanted = set()
-for line in open("/tmp/wanted_titles.txt", encoding="utf-8"):
+for line in open(WORK + "/wanted_titles.txt", encoding="utf-8"):
     t = line.rstrip("\n")
     if t:
         wanted.add(t)
 
 print("wanted:", len(wanted), flush=True)
 hits = {}
-with open("/tmp/en_mirror_index.txt", encoding="utf-8", errors="replace") as f:
+with open(WORK + "/en_mirror_index.txt", encoding="utf-8", errors="replace") as f:
     for line in f:
         i = line.find(":")
         j = line.find(":", i + 1)
@@ -30,7 +32,7 @@ with open("/tmp/en_mirror_index.txt", encoding="utf-8", errors="replace") as f:
             if len(hits) == len(wanted):
                 break
 
-with open("/tmp/en_title_offset.tsv", "w", encoding="utf-8") as out:
+with open(WORK + "/en_title_offset.tsv", "w", encoding="utf-8") as out:
     for t, (off, pid) in hits.items():
         out.write(f"{t}\t{off}\t{pid}\n")
 print(f"hits: {len(hits)}/{len(wanted)} -> /tmp/en_title_offset.tsv")

@@ -29,6 +29,9 @@ RE_CAT_PREFIX = re.compile(r'^\s*(?:Category)\s*:', re.I)
 # 名称注释：如 "(Afrikaans: ..., lit. '...')" "( ; Greek: ...)"，翻译后会变成噪声
 RE_PAREN_COLON = re.compile(r'\([^()]{0,300}:[^()]{0,300}\)')
 RE_PAREN_SEMI = re.compile(r'\(\s*;[^()]{0,300}\)')
+# 母语名注释：含中日韩字符的括注（如 "Confucius (孔丘, 孔丘, 孔夫子; 551–479 BCE)"），
+# 清洗后只剩空括号，译文里会变成「（，）」这种噪声，整段去掉。
+RE_PAREN_CJK = re.compile(r'\([^()]{0,300}[\u3040-\u30ff\u3400-\u9fff][^()]{0,300}\)')
 
 SKIP_SECTION = re.compile(
     r'^(See also|References?|Notes?|Further reading|External links|Bibliography|'
@@ -133,6 +136,7 @@ def clean(text: str) -> str:
     t = RE_EXTLINK.sub('', t)
     t = RE_PAREN_COLON.sub(' ', t)
     t = RE_PAREN_SEMI.sub(' ', t)
+    t = RE_PAREN_CJK.sub(' ', t)
     t = html.unescape(t)
     t = RE_WS.sub(' ', t)
     t = re.sub(r' *\n *', '\n', t)

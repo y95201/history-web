@@ -10,10 +10,14 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 /**
- * 用中文维基百科正文回填历史库缺失的简介/详情（幂等）。
+ * 用维基百科正文回填历史库缺失的简介/详情（幂等）。
  *
- * 数据来源为 zhwiki multistream dump 抽取的条目正文，经 wikitext 清洗后
- * 按「记录ID -> 条目标题」映射回填。只填空白字段，已有内容不覆盖。
+ * 数据来源为维基百科 dump 抽取的条目正文，经 wikitext 清洗后
+ * 按「记录 -> 条目」映射回填。只填空白字段，已有内容不覆盖。
+ *
+ * 记录定位优先用稳定业务键（external_id / QID、著作标题），
+ * 其次才回退到自增 id——这样同一份回填数据既能用于本地库，也能用于
+ * id 分配不同的线上库。
  *
  * 用法:
  *   php artisan history:zhwiki-fill --file=database/data/zhwiki/fill.json --dry-run
@@ -26,7 +30,7 @@ class ZhwikiFillCommand extends Command
         {--overwrite : 覆盖已有内容（默认只补空白）}
         {--dry-run : 只预览，不写入数据库}';
 
-    protected $description = '用中文维基百科正文回填缺失的事件/人物/政权/著作简介详情（幂等）';
+    protected $description = '用维基百科正文回填缺失的事件/人物/政权/著作简介详情（幂等）';
 
     private array $stats = [
         'event_filled' => 0,
@@ -34,6 +38,7 @@ class ZhwikiFillCommand extends Command
         'entity_filled' => 0,
         'work_filled' => 0,
         'skipped' => 0,
+        'not_found' => 0,
     ];
 
     private bool $overwrite = false;
@@ -86,17 +91,42 @@ class ZhwikiFillCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * 按稳定业务键定位记录：external_id（QID）优先，其次标题，最后自增 id。
+     */
+    private function locate(string $table, array $row, ?string $titleCol = null)
+    {
+        if (!empty($row['external_id'])) {
+            $rec = DB::table($table)->where('external_id', $row['external_id'])->first();
+            if ($rec) {
+                return $rec;
+            }
+        }
+        if ($titleCol && !empty($row['title'])) {
+            $rec = DB::table($table)->where($titleCol, $row['title'])->first();
+            if ($rec) {
+                return $rec;
+            }
+        }
+        if (!empty($row['title_en']) && $titleCol) {
+            $rec = DB::table($table)->where($titleCol, $row['title_en'])->first();
+            if ($rec) {
+                return $rec;
+            }
+        }
+        $id = (int) ($row['id'] ?? 0);
+        if ($id) {
+            return DB::table($table)->where('id', $id)->first();
+        }
+        return null;
+    }
+
     private function fillEvents(array $rows): void
     {
         foreach ($rows as $row) {
-            $id = (int) ($row['id'] ?? 0);
-            if (!$id) {
-                $this->stats['skipped']++;
-                continue;
-            }
-            $event = HistoricalEvent::find($id);
+            $event = $this->locate('historical_events', $row);
             if (!$event) {
-                $this->stats['skipped']++;
+                $this->stats['not_found']++;
                 continue;
             }
             $fill = [];
@@ -107,7 +137,7 @@ class ZhwikiFillCommand extends Command
                 $fill['detail'] = $row['detail'];
             }
             if ($fill) {
-                $event->fill($fill)->save();
+                DB::table('historical_events')->where('id', $event->id)->update($fill);
                 $this->stats['event_filled']++;
             }
         }
@@ -116,14 +146,9 @@ class ZhwikiFillCommand extends Command
     private function fillPeople(array $rows): void
     {
         foreach ($rows as $row) {
-            $id = (int) ($row['id'] ?? 0);
-            if (!$id) {
-                $this->stats['skipped']++;
-                continue;
-            }
-            $person = HistoricalPerson::find($id);
+            $person = $this->locate('historical_people', $row);
             if (!$person) {
-                $this->stats['skipped']++;
+                $this->stats['not_found']++;
                 continue;
             }
             $fill = [];
@@ -134,7 +159,7 @@ class ZhwikiFillCommand extends Command
                 $fill['biography'] = $row['detail'];
             }
             if ($fill) {
-                $person->fill($fill)->save();
+                DB::table('historical_people')->where('id', $person->id)->update($fill);
                 $this->stats['person_filled']++;
             }
         }
@@ -143,19 +168,14 @@ class ZhwikiFillCommand extends Command
     private function fillEntities(array $rows): void
     {
         foreach ($rows as $row) {
-            $id = (int) ($row['id'] ?? 0);
-            if (!$id) {
-                $this->stats['skipped']++;
-                continue;
-            }
-            $entity = PoliticalEntity::find($id);
+            $entity = $this->locate('political_entities', $row);
             if (!$entity) {
-                $this->stats['skipped']++;
+                $this->stats['not_found']++;
                 continue;
             }
             if (!empty($row['detail']) && ($this->overwrite || empty($entity->description))) {
-                $entity->description = $row['detail'];
-                $entity->save();
+                DB::table('political_entities')->where('id', $entity->id)
+                    ->update(['description' => $row['detail']]);
                 $this->stats['entity_filled']++;
             }
         }
@@ -164,19 +184,14 @@ class ZhwikiFillCommand extends Command
     private function fillWorks(array $rows): void
     {
         foreach ($rows as $row) {
-            $id = (int) ($row['id'] ?? 0);
-            if (!$id) {
-                $this->stats['skipped']++;
-                continue;
-            }
-            $work = HistoricalWork::find($id);
+            $work = $this->locate('historical_works', $row, 'title');
             if (!$work) {
-                $this->stats['skipped']++;
+                $this->stats['not_found']++;
                 continue;
             }
             if (!empty($row['detail']) && ($this->overwrite || empty($work->description))) {
-                $work->description = $row['detail'];
-                $work->save();
+                DB::table('historical_works')->where('id', $work->id)
+                    ->update(['description' => $row['detail']]);
                 $this->stats['work_filled']++;
             }
         }

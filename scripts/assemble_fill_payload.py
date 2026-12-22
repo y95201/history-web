@@ -26,12 +26,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import en_wikitext_to_text as E  # noqa: E402
+WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
 GAP_FILES = [
-    ('events', '/tmp/gaps_rich.tsv'),
-    ('people', '/tmp/gaps_people_rich.tsv'),
-    ('entities', '/tmp/gaps_entities_rich.tsv'),
-    ('works', '/tmp/gaps_works_rich.tsv'),
+    ('events', WORK + '/gaps_rich.tsv'),
+    ('people', WORK + '/gaps_people_rich.tsv'),
+    ('entities', WORK + '/gaps_entities_rich.tsv'),
+    ('works', WORK + '/gaps_works_rich.tsv'),
 ]
 
 # Wikidata 结构化声明 -> 中文连接词
@@ -85,6 +86,16 @@ def load_jsonl(path):
     return out
 
 
+def merge_sitelinks():
+    """合并所有 Wikidata 分片，返回 {QID: {zh,en,desc_en,desc_zh,sitelinks}}。"""
+    import glob
+    out = {}
+    for p in sorted(glob.glob(WORK + '/wikidata_sl.s*.json')):
+        d = load_json(p, {})
+        out.update(d)
+    return out
+
+
 def load_lines(path):
     out = {}
     if not os.path.exists(path):
@@ -113,6 +124,12 @@ def clean_zh(t: str) -> str:
         pass
     t = re.sub(r'[ \t]+', ' ', t)
     t = re.sub(r'\n{3,}', '\n\n', t)
+    # 机器翻译/模板剥离后可能残留空括号或只剩标点的括号
+    t = re.sub(r'[（(][，,；;、：:\s]*[）)]', '', t)
+    t = re.sub(r'\s+([，。；：、！？])', r'\1', t)
+    t = re.sub(r'([，。；：、！？])(?=[\u4e00-\u9fff])', r'\1', t)
+    # 数字里的千分位空格："2 203卢比" -> "2203卢比"
+    t = re.sub(r'(?<=\d) (?=\d{3}\b)', '', t)
     return t.strip()
 
 
@@ -134,6 +151,34 @@ def make_summary(detail: str) -> str:
         return ''
     m = re.match(r'(.{20,180}?[。！？])', detail.replace('\n', ''))
     return m.group(1) if m else detail[:180]
+
+
+def fmt_time(raw: str) -> str:
+    """把 Wikidata 的时间字面量格式化成中文。"""
+    m = re.match(r'^([+-]?\d{1,6})-(\d{2})-(\d{2})', raw or '')
+    if not m:
+        return raw or ''
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if y < 0:
+        return f'公元前{abs(y)}年'
+    if mo == 0 or d == 0:
+        return f'{y}年'
+    return f'{y}年{mo}月{d}日'
+
+
+def claim_label(item, refs: dict):
+    """从一条声明里取出中文标签。"""
+    if isinstance(item, dict):
+        if item.get('k') == 'time':
+            return fmt_time(item.get('v', ''))
+        if item.get('zh'):
+            return item['zh']
+        if item.get('en'):
+            return item['en']
+        v = item.get('v', '')
+        return fmt_time(v) if str(v).startswith('+') or re.match(r'^-?\d{4}-', str(v)) else v
+    v = str(item)
+    return ref_label(v, refs) if v.startswith('Q') else v
 
 
 def ref_label(qid: str, refs: dict):
@@ -173,13 +218,13 @@ def build_from_wikidata(rec: dict, meta: dict, refs: dict, trans: dict):
             continue
         label = None
         for v in vals:
-            label = ref_label(v, refs) if str(v).startswith('Q') else v
+            label = claim_label(v, refs)
             if label:
                 break
         if not label:
             continue
         if prop == 'P585':
-            extra.append(f"时间为{label}")
+            extra.append(f"发生于{label}")
         elif prop == 'P580':
             extra.append(f"始于{label}")
         elif prop == 'P582':
@@ -202,20 +247,74 @@ def build_from_wikidata(rec: dict, meta: dict, refs: dict, trans: dict):
 
 
 def main():
-    zh_articles = load_jsonl('/tmp/zh_articles.jsonl')
-    en_clean = load_jsonl('/tmp/en_zh_clean.jsonl')
-    en_trans = load_lines('/tmp/en_trans_out.jsonl')
-    en_trans.update(load_lines('/tmp/desc_trans_out.jsonl'))
-    meta = load_json('/tmp/wikidata_meta.json')
-    refs = load_json('/tmp/wikidata_refs.json')
-    en_qid = {}
+    zh_articles = load_jsonl(WORK + '/zh_articles.jsonl')
+    en_clean = load_jsonl(WORK + '/en_zh_clean.jsonl')
+    en_trans = load_lines(WORK + '/en_trans_out.jsonl')
+    en_trans.update(load_lines(WORK + '/desc_trans_out.jsonl'))
+    meta = load_json(WORK + '/wikidata_meta.json')
+    refs = load_json(WORK + '/wikidata_refs.json')
+    sl = merge_sitelinks()
+    # 合并带 claims 的分片（sitelink 分片不含结构化声明）
+    full_meta = load_json(WORK + '/wikidata_meta.json')
+    for q, m in full_meta.items():
+        if q in sl:
+            sl[q].setdefault('claims', m.get('claims') or {})
+        else:
+            sl[q] = m
+    meta = sl
+
+    # QID -> 维基条目标题（sitelink 是唯一可靠映射；库内译名与维基规范名系统性不同）
+    en_qid, zh_qid = {}, {}
+
+    # 优先用 dump 离线链路（QID -> 标题），比 API 更全
+    def load_qid_titles(path, col=1):
+        m = {}
+        if not os.path.exists(path):
+            return m
+        for line in open(path, encoding='utf-8'):
+            p = line.rstrip('\n').split('\t')
+            if len(p) > col and p[col]:
+                m[p[0]] = p[col]
+        return m
+
+    zh_qid.update(load_qid_titles(WORK + '/zh_qid_offset.tsv', 1))
+    en_qid.update(load_qid_titles(WORK + '/en_qid_offset.tsv', 1))
+
+    # 再用 Wikidata API 的 sitelink 补充
+    for q, m in sl.items():
+        s = m.get('sitelinks') or {}
+        if s.get('enwiki'):
+            en_qid.setdefault(q, s['enwiki'])
+        if s.get('zhwiki'):
+            zh_qid.setdefault(q, s['zhwiki'])
+    # 兜底：老格式的 QID->英文标题表
     try:
-        for line in open('/tmp/gap_qid_en.tsv', encoding='utf-8'):
+        for line in open(WORK + '/gap_qid_en.tsv', encoding='utf-8'):
             q, t = line.rstrip('\n').split('\t')
-            en_qid[q] = t
+            en_qid.setdefault(q, t)
     except FileNotFoundError:
         pass
-    zh_qid = load_json('/tmp/qid2zh.json')
+
+    # enwiki 重定向：库内 title_en -> 正名（正文按正名抓取）
+    redir = {}
+    try:
+        for line in open(WORK + '/en_redirect_map.tsv', encoding='utf-8'):
+            p = line.rstrip('\n').split('\t')
+            if len(p) >= 2:
+                redir[p[0]] = p[1]
+    except FileNotFoundError:
+        pass
+
+    def find_clean(title):
+        """在清洗结果里找正文，必要时跟随重定向。"""
+        if not title:
+            return None
+        if title in en_clean:
+            return en_clean[title]
+        t = redir.get(title)
+        if t and t in en_clean:
+            return en_clean[t]
+        return None
 
     # 记录 -> 维基条目标题
     rec_title = {}
@@ -242,7 +341,7 @@ def main():
 
     payload = {'events': [], 'people': [], 'entities': [], 'works': []}
     src_stat = {}
-    fb = {k: {str(r['id']): r for r in load_json(f'/tmp/fallback_{k}.json', [])}
+    fb = {k: {str(r['id']): r for r in load_json(f'{WORK}/fallback_{k}.json', [])}
           for k in ('events', 'people', 'entities', 'works')}
 
     for kind, path in GAP_FILES:
@@ -266,11 +365,12 @@ def main():
                 detail = clean_zh(d_zh or s_zh)
                 source = 'zhwiki'
             # B. 英文维基条目 -> 机器翻译
-            if not detail and src and src[0] == 'en' and src[1] in en_clean:
-                c = en_clean[src[1]]
-                detail = clean_zh(en_trans.get(c.get('detail', '')) or '')
-                if detail:
-                    source = 'enwiki+mt'
+            if not detail and src and src[0] == 'en':
+                c = find_clean(src[1])
+                if c:
+                    detail = clean_zh(en_trans.get(c.get('detail', '')) or '')
+                    if detail:
+                        source = 'enwiki+mt'
             # C. 仅 Wikidata 元数据
             if not detail:
                 wm = build_from_wikidata(r, meta, refs, en_trans)
@@ -290,10 +390,20 @@ def main():
 
             detail = trim(detail, 2000 if kind != 'events' else 2200)
             summary = make_summary(detail) or trim(detail, 160)
-            payload[kind].append({'id': r['id'], 'summary': summary, 'detail': detail,
-                                  '_source': source})
+            entry = {'id': r['id'], 'summary': summary, 'detail': detail,
+                     '_source': source}
+            # 跨库匹配键：external_id(QID) 优先，著作用标题
+            ext = (r.get('external_id') or '').strip()
+            if ext and ext.lower() != 'null':
+                entry['external_id'] = ext
+            if kind == 'works':
+                if r.get('title'):
+                    entry['title'] = r['title']
+                if r.get('title_en'):
+                    entry['title_en'] = r['title_en']
+            payload[kind].append(entry)
 
-    out = '/tmp/fill_payload.json'
+    out = WORK + '/fill_payload.json'
     json.dump(payload, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
     for k, v in payload.items():
         print(f'{k}: {len(v)}')

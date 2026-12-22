@@ -24,6 +24,9 @@ def main():
     ap.add_argument('--max-batch-tokens', type=int, default=2048)
     ap.add_argument('--intra-threads', type=int, default=1,
                     help='每进程内线程数，默认 1（避免多进程超订 CPU）')
+    ap.add_argument('--device', default='cpu')
+    ap.add_argument('--beam', type=int, default=1)
+    ap.add_argument('--max-decoding-length', type=int, default=640)
     args = ap.parse_args()
 
     tmpdir = args.out + '.parts'
@@ -38,7 +41,10 @@ def main():
                '--out-dir', tmpdir, '--resume',
                '--batch', str(args.batch),
                '--max-batch-tokens', str(args.max_batch_tokens),
-               '--intra-threads', str(args.intra_threads)]
+               '--intra-threads', str(args.intra_threads),
+               '--device', args.device,
+               '--beam', str(args.beam),
+               '--max-decoding-length', str(args.max_decoding_length)]
         procs.append((i, subprocess.Popen(cmd, stdout=subprocess.DEVNULL,
                                           stderr=subprocess.DEVNULL)))
     for i, p in procs:
@@ -46,18 +52,29 @@ def main():
         print(f'  shard {i} rc={rc} ({time.time()-t0:.0f}s)', flush=True)
 
     n = 0
+    seen = set()
+    merged = {}
+    sources = [args.out] + sorted(glob.glob(os.path.join(tmpdir, 'part-*.jsonl')))
+    for part in sources:
+        if not os.path.exists(part):
+            continue
+        for line in open(part, encoding='utf-8'):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            rid = rec.get('id')
+            if rid in seen:
+                continue
+            seen.add(rid)
+            merged[rid] = line
     with open(args.out, 'w', encoding='utf-8') as fo:
-        for part in sorted(glob.glob(os.path.join(tmpdir, 'part-*.jsonl'))):
-            for line in open(part, encoding='utf-8'):
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    json.loads(line)
-                except Exception:
-                    continue
-                fo.write(line + '\n')
-                n += 1
+        for line in merged.values():
+            fo.write(line + '\n')
+            n += 1
     print(f'merged {n} -> {args.out} in {time.time()-t0:.0f}s', flush=True)
 
 

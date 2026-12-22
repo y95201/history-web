@@ -9,18 +9,20 @@
   /tmp/gap_qid_en.tsv   QID \t enwiki 标题
   /tmp/en_extra_title_offset.tsv   标题 \t 偏移   （DB 内 title_en 匹配不到的那些）
 """
+import os
 import gzip
 import json
 import re
 import sys
 import time
+WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
 RE_PP = re.compile(r"^\((\d+),'([^']*)','([^']*)'")
 
 GAP_FILES = [
-    ('/tmp/gaps.tsv', 1),
-    ('/tmp/gaps_people.tsv', 1),
-    ('/tmp/gaps_entities.tsv', 1),
+    (WORK + '/gaps.tsv', 1),
+    (WORK + '/gaps_people.tsv', 1),
+    (WORK + '/gaps_entities.tsv', 1),
 ]
 
 
@@ -49,7 +51,7 @@ def main():
 
     # 1) QID -> pageid（只保留缺口相关的）
     qid2pid = {}
-    with gzip.open('/tmp/en_page_props.sql.gz', 'rt', encoding='utf-8', errors='replace') as f:
+    with gzip.open(WORK + '/en_page_props.sql.gz', 'rt', encoding='utf-8', errors='replace') as f:
         for line in f:
             if "'wikibase_item'" not in line:
                 continue
@@ -66,7 +68,7 @@ def main():
 
     # 2) pageid -> (标题, 偏移)
     pid2 = {}
-    with open('/tmp/en_mirror_index.txt', encoding='utf-8', errors='replace') as f:
+    with open(WORK + '/en_mirror_index.txt', encoding='utf-8', errors='replace') as f:
         for line in f:
             i = line.find(':')
             j = line.find(':', i + 1)
@@ -81,7 +83,7 @@ def main():
     for qid, pid in qid2pid.items():
         if pid in pid2:
             qid_title[qid] = pid2[pid][0]
-    with open('/tmp/gap_qid_en.tsv', 'w', encoding='utf-8') as out:
+    with open(WORK + '/gap_qid_en.tsv', 'w', encoding='utf-8') as out:
         for qid, title in qid_title.items():
             out.write(f'{qid}\t{title}\n')
     print(f'QID->enwiki 标题: {len(qid_title)} / {len(gap_qids)}', flush=True)
@@ -89,14 +91,14 @@ def main():
     # 3) DB 内 title_en 已匹配的标题集合（不重复抓）
     have = set()
     try:
-        with open('/tmp/en_title_offset.tsv', encoding='utf-8') as f:
+        with open(WORK + '/en_title_offset.tsv', encoding='utf-8') as f:
             for line in f:
                 have.add(line.split('\t', 1)[0])
     except FileNotFoundError:
         pass
 
     extra = 0
-    with open('/tmp/en_extra_title_offset.tsv', 'w', encoding='utf-8') as out:
+    with open(WORK + '/en_extra_title_offset.tsv', 'w', encoding='utf-8') as out:
         for qid, title in qid_title.items():
             if title in have:
                 continue

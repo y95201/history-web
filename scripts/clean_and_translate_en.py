@@ -18,11 +18,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import en_wikitext_to_text as E  # noqa: E402
+WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
-RAW_FILES = ['/tmp/en_articles.jsonl', '/tmp/en_redirect_articles.jsonl']
-CLEAN = '/tmp/en_zh_clean.jsonl'
-TIN = '/tmp/en_trans_in.jsonl'
-TOUT = '/tmp/en_trans_out.jsonl'
+RAW_FILES = [WORK + '/en_articles.jsonl', WORK + '/en_redirect_articles.jsonl']
+CLEAN = WORK + '/en_zh_clean.jsonl'
+TIN = WORK + '/en_trans_in.jsonl'
+TOUT = WORK + '/en_trans_out.jsonl'
 MODEL = os.path.expanduser('~/.cache/argos-models/translate-en_zh-1_9')
 
 
