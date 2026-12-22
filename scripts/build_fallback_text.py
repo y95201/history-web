@@ -82,7 +82,10 @@ def build_events():
         parts.append(head + "。")
         loc = r.get('location_name')
         if loc:
-            parts.append(f"事发生地点为{loc}。")
+            parts.append(f"发生地点为{loc}。")
+        en = (r.get('title_en') or '').strip()
+        if en and en != r['title']:
+            parts.append(f"英文原名：{en}。")
         if r.get('external_id'):
             parts.append(f"本条目依据 Wikidata 条目 {r['external_id'].split(':')[-1]} 建立。")
         conf = CONFIDENCE_ZH.get(r.get('confidence_level'), '未标注')

@@ -46,6 +46,23 @@ def load_gap_qids():
     return qids
 
 
+def load_qid_file(path):
+    """从文件读 QID 列表（每行一个，可带其它列，取第一列）。"""
+    qids = set()
+    if not path or not os.path.exists(path):
+        return qids
+    for line in open(path, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        first = line.split('\t')[0].strip()
+        if first.startswith('wikidata:'):
+            first = first.split(':', 1)[1]
+        if re.fullmatch(r'Q\d+', first):
+            qids.add(first)
+    return qids
+
+
 def open_text(path):
     if path.endswith('.gz'):
         return gzip.open(path, 'rt', encoding='utf-8', errors='replace')
@@ -60,9 +77,15 @@ def main():
     ap.add_argument('--index', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--progress', type=int, default=3000000)
+    ap.add_argument('--qids-file', default=None,
+                    help='额外的 QID 清单文件（每行一个），与缺口清单合并')
     a = ap.parse_args()
 
     want = load_gap_qids()
+    if a.qids_file:
+        extra = load_qid_file(a.qids_file)
+        print(f'额外 QID 文件: {len(extra)} 个', flush=True)
+        want |= extra
     print(f'缺口 QID: {len(want)}', flush=True)
 
     # 1) QID -> pageid

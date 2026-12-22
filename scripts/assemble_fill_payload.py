@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import en_wikitext_to_text as E  # noqa: E402
+from wiki_disambig import is_disambig_en, is_disambig_zh  # noqa: E402
 WORK = os.environ.get('ENRICH_WORK', '/tmp')
 
 GAP_FILES = [
@@ -124,13 +125,51 @@ def clean_zh(t: str) -> str:
         pass
     t = re.sub(r'[ \t]+', ' ', t)
     t = re.sub(r'\n{3,}', '\n\n', t)
-    # 机器翻译/模板剥离后可能残留空括号或只剩标点的括号
-    t = re.sub(r'[（(][，,；;、：:\s]*[）)]', '', t)
+    # 模板剥离后可能残留孤立的 {{ 或 }}
+    t = re.sub(r'\{\{|\}\}', '', t)
+    # 缺右括号的左括号 + 分隔符（例如「水晶之夜（，或译为」）
+    t = re.sub(r'[（(]\s*[，,、；;]\s*', '（', t)
+    # 机器翻译/模板剥离后可能残留空括号或只剩标点的括号。
+    # 译文里会出现嵌套的「（（））」，单次替换只能吃掉内层，所以要循环到稳定。
+    for _ in range(4):
+        t2 = re.sub(r'[（(][，,；;、：:\s]*[）)]', '', t)
+        if t2 == t:
+            break
+        t = t2
+    # 残留的脚注/缩写标记：(a) (VC) (1)
+    t = re.sub(r'[（(][A-Za-z]{1,4}[）)]', '', t)
+    t = re.sub(r'[（(]\d{1,2}[）)]', '', t)
     t = re.sub(r'\s+([，。；：、！？])', r'\1', t)
     t = re.sub(r'([，。；：、！？])(?=[\u4e00-\u9fff])', r'\1', t)
     # 数字里的千分位空格："2 203卢比" -> "2203卢比"
     t = re.sub(r'(?<=\d) (?=\d{3}\b)', '', t)
+    # 连续标点与括号配平
+    t = re.sub(r'([，。；：、！？])\1+', r'\1', t)
+    if t.count('（') > t.count('）'):
+        t = t.replace('（', '', t.count('（') - t.count('）'))
+    if t.count('(') > t.count(')'):
+        t = t.replace('(', '', t.count('(') - t.count(')'))
     return t.strip()
+
+
+def is_garbled(text: str) -> bool:
+    """判断正文是否为模板抽取失败产生的垃圾片段。
+
+    典型例子："{一级='wikitable'！国家！澳大利亚} 1963年10月 { {}{{}}{ } } }"
+    这种内容会直接显示在页面上，必须拒掉并降级到下一档取源。
+    """
+    if not text:
+        return True
+    t = text
+    if t.count('{') + t.count('}') >= 4:
+        return True
+    if re.search(r"[=｜|]\s*'[^']{0,20}'", t):
+        return True
+    if re.search(r'[一-鿿]![一-鿿]', t):
+        return True
+    if len(re.findall(r'\{\s*\{', t)) >= 2:
+        return True
+    return False
 
 
 def trim(text: str, limit: int) -> str:
@@ -230,7 +269,7 @@ def build_from_wikidata(rec: dict, meta: dict, refs: dict, trans: dict):
         elif prop == 'P582':
             extra.append(f"终于{label}")
         else:
-            extra.append(f"{PROP_LABEL.get(prop, prop)} {label}")
+            extra.append(f"{PROP_LABEL.get(prop, prop)}{label}")
 
     if not desc and not extra:
         return ''
@@ -250,7 +289,12 @@ def main():
     zh_articles = load_jsonl(WORK + '/zh_articles.jsonl')
     en_clean = load_jsonl(WORK + '/en_zh_clean.jsonl')
     en_trans = load_lines(WORK + '/en_trans_out.jsonl')
+    en_raw = load_jsonl(WORK + '/en_articles.jsonl')
+    en_raw.update(load_jsonl(WORK + '/en_redirect_articles.jsonl'))
     en_trans.update(load_lines(WORK + '/desc_trans_out.jsonl'))
+    # 第二/三批：重译条目 + Wikidata 英文描述的译文
+    en_trans.update(load_lines(WORK + '/batch2_out.jsonl'))
+    en_trans.update(load_lines(WORK + '/batch3_out.jsonl'))
     meta = load_json(WORK + '/wikidata_meta.json')
     refs = load_json(WORK + '/wikidata_refs.json')
     sl = merge_sitelinks()
@@ -261,6 +305,16 @@ def main():
             sl[q].setdefault('claims', m.get('claims') or {})
         else:
             sl[q] = m
+    # 合并 API 分片（sitelinks|labels|descriptions）
+    import glob
+    for p in sorted(glob.glob(WORK + '/wikidata_sl.s*.json')):
+        for q, m in load_json(p, {}).items():
+            cur = sl.setdefault(q, {})
+            for k in ('zh', 'en', 'desc_zh', 'desc_en'):
+                if not cur.get(k) and m.get(k):
+                    cur[k] = m[k]
+            if not cur.get('sitelinks') and m.get('sitelinks'):
+                cur['sitelinks'] = m['sitelinks']
     meta = sl
 
     # QID -> 维基条目标题（sitelink 是唯一可靠映射；库内译名与维基规范名系统性不同）
@@ -316,6 +370,15 @@ def main():
             return en_clean[t]
         return None
 
+    def resolve_title(title):
+        """把标题解析成实际抓到的那个条目标题（跟随重定向）。"""
+        if not title:
+            return title
+        if title in en_raw:
+            return title
+        t = redir.get(title)
+        return t if t and t in en_raw else title
+
     # 记录 -> 维基条目标题
     rec_title = {}
     for kind, path in GAP_FILES:
@@ -362,26 +425,31 @@ def main():
                 raw = zh_articles[src[1]].get('text', '')
                 lead, secs = E.build(raw)
                 s_zh, d_zh = E.summarize(lead, secs)
-                detail = clean_zh(d_zh or s_zh)
-                source = 'zhwiki'
+                cand = clean_zh(d_zh or s_zh)
+                if cand and not is_disambig_zh(raw) and not is_garbled(cand):
+                    detail = cand
+                    source = 'zhwiki'
             # B. 英文维基条目 -> 机器翻译
             if not detail and src and src[0] == 'en':
                 c = find_clean(src[1])
-                if c:
-                    detail = clean_zh(en_trans.get(c.get('detail', '')) or '')
-                    if detail:
+                real_title = resolve_title(src[1])
+                raw_en = en_raw.get(real_title, {}).get('text', '')
+                if c and not is_disambig_en(raw_en):
+                    cand = clean_zh(en_trans.get(c.get('detail', '')) or '')
+                    if cand and not is_garbled(cand):
+                        detail = cand
                         source = 'enwiki+mt'
             # C. 仅 Wikidata 元数据
             if not detail:
                 wm = build_from_wikidata(r, meta, refs, en_trans)
                 if wm:
-                    detail = wm
+                    detail = clean_zh(wm)
                     source = 'wikidata'
             # D. 结构化兜底
             if not detail:
                 f = fb.get(kind, {}).get(str(r['id']))
                 if f:
-                    detail = f.get('detail', '')
+                    detail = clean_zh(f.get('detail', ''))
                     source = 'fallback-structured'
 
             src_stat[source] = src_stat.get(source, 0) + 1
@@ -401,6 +469,8 @@ def main():
                     entry['title'] = r['title']
                 if r.get('title_en'):
                     entry['title_en'] = r['title_en']
+                if r.get('created_year'):
+                    entry['created_year'] = r['created_year']
             payload[kind].append(entry)
 
     out = WORK + '/fill_payload.json'
