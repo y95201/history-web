@@ -89,6 +89,18 @@ Laravel 13 + Vue3 的历史知识库（atlas 数据集）。数据以 JSON 为�
 - **第五轮产出**：政权 518 条（497 本地 + 21 线上独有 QID）全部富化；著作 38 条（9 条中文维基 + 29 条结构化兜底）。线上测试库实测 entities **0 空 0 薄描述**、113/115 达 200 字以上；works 短条目 38→4。
 - **部署命令加 `--overwrite`**：`git pull && php artisan history:zhwiki-fill --file=database/data/zhwiki/fill-deploy.json --overwrite`。不覆盖修不了「已被上一轮填成标签」的 34 条。
 
+### 2026-12-22 补充（第六轮：部署前核验 + 转义残渣 bug）
+- ⭐ **验收必须用「线上导出的原始 dump」建纯净库**：`myapp_online_test` 镜像是「第四轮已回填」状态，不是原始态，拿它当基线会得出错误结论。线上 12-21 原始库真实基线：events 空 6169 / people 空 3601 / entities 空 34 / works 空 338。导入 dump 时必须先 `sed` 掉 `SET @@GLOBAL.GTID_PURGED=...` 那行，否则报 3546。
+- ⭐ **JSON 转义残渣会静默打断匹配**：载荷构建链上把引号写成 PHP 风格（`\"` / `\'`），**线上库同一条记录也带着同样残渣**，两边形态不一致 → 匹配失败（2 条作品）。修法三件套：①`scripts/fix_escape_residue.py` 清载荷（**保持 indent=1**，否则 diff 从 6 行炸到 20 万行）；②命令加 `normalizeText()` 写入归一化 + `matchValue()` 归一化后再比一次；③**回填前先 `cleanArtifacts()` 洗库**——顺序反了（库脏载荷干净）照样匹配不上。
+- ⚠️ **`matchValue()` 的慢路径必须预筛 `LOCATE(CHAR(92), col) > 0`**，否则每次 not_found 都全表扫（13233 次查找 × 6465 行）。快路径精确匹配命中就别走慢路径。
+- ⚠️ **MySQL LIKE 里 `\` 是转义符**：`LIKE '%\%'` 扫不出字面反斜杠，必须用 `LOCATE(CHAR(92), col) > 0`。
+- ⚠️ **Python 正则里 `r'\"'` 匹配的是普通引号**（不是反斜杠+引号）——扫「转义残渣」时要用 `chr(92)`，否则统计出来的全是引号数，结论全错。
+- ⚠️ **PHP 裸 SQL 里写引号转义极易出错**：用 `CHAR(34)` / `CHAR(39)` 表示双/单引号、`CHAR(92)` 表示反斜杠，全无歧义，别用 `'\'"'` 这类嵌套转义。
+- ⚠️ **MySQL `CHAR_LENGTH()` 才是字符数**（`LENGTH()` 是字节数），中文正文统计必须用前者。
+- **第六轮验收（线上原始库 + 本次回填）**：events 6465/空0/<60字184/≥200字3225；people 3604/空0/101/1026；entities 115/空0/**0**/**113**；works 373/空0/**4**/30。转义残渣 0、`id_fallback` 0、幂等。`work_filled 374 > 载荷 373` 是因为库里有两条同名同年快照（id 354/355），两条都填是对的。
+- **`--overwrite` 实测必要性**：不加只能填空，entities 仍剩 81 条薄描述（<60字）、works 38 条；加上后 entities <60字 归 0、works 降到 4 条。
+
+
 ## 当前状态（2026-12-07）
 - 英文主标题中文化完成：8612 条人工精修译名（22 个分片），本地库 `history:zh-labels` 回填 8377 条，五张历史表中文覆盖 100%、英文残留 0、繁体残留 0。已推送 origin/main（`a68301b`）。
 - 线上部署顺序：`git pull` → `history:enrich` → `history:enrich --file=focus-005.json --overwrite` → `history:zh-labels`。
